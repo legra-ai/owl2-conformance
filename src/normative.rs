@@ -36,6 +36,14 @@ impl Normative {
         }
     }
 
+    /// The structural ontology, when the role has one.
+    pub(crate) fn ontology(&self) -> Option<&ParsedOntology> {
+        match self {
+            Self::Ontology(ontology) => Some(ontology),
+            _ => None,
+        }
+    }
+
     /// The erratum that left this role without a readable rendering.
     pub(crate) const fn erratum(&self) -> Option<Erratum> {
         match self {

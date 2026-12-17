@@ -6,9 +6,7 @@ use std::fmt;
 
 use owl_structural_model::Axiom;
 
-use crate::label::Label;
 use crate::ontology::{ParsedOntology, StructuralDifference};
-use crate::test_case::TestCaseId;
 
 /// A known, documented reason a check cannot pass.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -34,6 +32,10 @@ pub(crate) enum Erratum {
     /// `IrreflexiveObjectProperty`; owl-profile-validator abstains, the
     /// test follows the grammar.
     QlIrreflexiveSpecConflict,
+    /// The test labels an ontology OWL 2 QL although an assertion has an
+    /// anonymous individual, which OWL 2 Profiles (2012) §3.2.1 excludes
+    /// ("OWL 2 QL does not support anonymous individuals").
+    QlLabelWithAnonymousIndividual,
     /// A rendering lacks declarations that the normative RDF/XML rendering
     /// of the same ontology has (`New-Feature-Keys-007` non-conclusion).
     RenderingOmitsDeclaration,
@@ -41,20 +43,6 @@ pub(crate) enum Erratum {
     /// rendering of the same ontology lacks (`New-Feature-Keys-007` premise).
     RenderingAddsAxiom,
 }
-
-/// Label errata of individual test cases: (test case, label, erratum).
-const LABEL_ERRATA: [(&str, Label, Erratum); 2] = [
-    (
-        "New-2DFeature-2DReflexiveProperty-2D001",
-        Label::Rl,
-        Erratum::RlLabelWithReflexiveProperty,
-    ),
-    (
-        "New-2DFeature-2DIrreflexiveProperty-2D001",
-        Label::Ql,
-        Erratum::QlIrreflexiveSpecConflict,
-    ),
-];
 
 impl Erratum {
     /// Whether an OWL 2 Functional-Style document declares a standard prefix.
@@ -85,15 +73,6 @@ impl Erratum {
         );
         (undeclared_only && nothing_lost && same_header).then_some(Self::ManchesterFrameDeclares)
     }
-
-    /// The listed label errata of individual test cases.
-    pub(crate) fn of_label(id: &TestCaseId, label: Label) -> Option<Self> {
-        let id = id.to_string();
-        LABEL_ERRATA
-            .iter()
-            .find(|(case, erratum_label, _)| *case == id && *erratum_label == label)
-            .map(|(_, _, erratum)| *erratum)
-    }
 }
 
 impl fmt::Display for Erratum {
@@ -113,6 +92,9 @@ impl fmt::Display for Erratum {
             }
             Self::RlLabelWithReflexiveProperty => {
                 "test labels RL but uses ReflexiveObjectProperty (excluded by OWL 2 Profiles 2012 §4.2.5)"
+            }
+            Self::QlLabelWithAnonymousIndividual => {
+                "test labels QL but asserts an anonymous individual (excluded by OWL 2 Profiles 2012 §3.2.1)"
             }
             Self::QlIrreflexiveSpecConflict => {
                 "OWL 2 Profiles 2012 lists QL irreflexivity in §3.1 but its grammar omits it; validator abstains"

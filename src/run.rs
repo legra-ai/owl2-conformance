@@ -138,7 +138,7 @@ impl TestCase {
         if actual == expected {
             return Check::Pass;
         }
-        if let Some(erratum) = Erratum::of_label(self.id(), label) {
+        if let Some(erratum) = Erratum::of_label(ontologies, label, expected) {
             return Check::Erratum(erratum);
         }
         let reasons: Vec<String> = ontologies // bounded: at most four roles
