@@ -2,17 +2,24 @@
 //!
 //! Usage: `owl2-conformance [MANIFEST] [REPORT]`.
 
+mod anonymous;
+mod axiom_text;
 mod bench;
 mod erratum;
 mod error;
 mod graph;
 mod label;
 mod manifest;
+mod mapping;
+mod normative;
 mod ontology;
 mod outcome;
 mod profile_rules;
+mod rdf_write;
 mod read;
+mod rendering_erratum;
 mod report;
+mod role;
 mod run;
 mod syntax;
 mod test_case;

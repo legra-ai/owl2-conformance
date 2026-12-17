@@ -11,16 +11,17 @@ description = "W3C OWL 2 Test Cases conformance harness for the Legra OWL 2 code
 [dependencies]
 # Pinned before the in-progress async re-architecture of the validator API.
 owl-profile-validator = { git = "https://github.com/legra-ai/owl-profile-validator", rev = "a0bc79375ad3f9fe2661a1a469a93605fdc736fe" }
-owl-functional-codec = "0.0.1"
-owl-xml-codec = "0.0.2"
-owl-manchester-codec = "0.0.1"
-owl-rdf-mapping = "0.0.20"
-# Internal DTD entities (legra-ai/rdf-xml-codec#35) are not yet released.
-rdf-xml-codec = { git = "https://github.com/legra-ai/rdf-xml-codec", rev = "efedecf481f7616a60284ce368131b17d193ae12" }
-rdf-turtle-codec = "0.0.1"
-rdf-line-codec = "0.0.12"
-owl-structural-model = "2.3.29"
-rdf-structural-model = "0.7.32"
+owl-functional-codec = "0.0.3"
+owl-xml-codec = "0.0.5"
+owl-manchester-codec = "0.0.4"
+# The whole-graph reverse mapping (QuadIndex, DocumentReader, indexed graph
+# reader: legra-ai/owl-rdf-mapping#44, #46, #47, #54, #55) is not yet released.
+owl-rdf-mapping = { git = "https://github.com/legra-ai/owl-rdf-mapping", rev = "d22e77e0aac253d30b7a2b79e5bd3d4e0c3d8834" }
+rdf-xml-codec = "0.0.9"
+rdf-turtle-codec = "0.0.2"
+rdf-line-codec = "0.0.13"
+owl-structural-model = "2.3.31"
+rdf-structural-model = "0.7.33"
 iri-rfc3987 = "0.3.22"
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
 tokio = { version = "1", features = ["fs", "io-util", "macros", "rt", "time"] }

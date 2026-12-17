@@ -6,6 +6,8 @@ use std::fmt;
 use iri_rfc3987::Iri;
 use owl_structural_model::{Annotation, Axiom, OntologyId};
 
+use crate::axiom_text::AxiomText;
+
 /// The structural content of one ontology document.
 ///
 /// Conformance documents are small, fixed W3C test inputs; the harness holds
@@ -68,11 +70,25 @@ impl ParsedOntology {
         let extra = first_missing(&other.axioms, &self.axioms);
         match (missing, extra) {
             (None, None) => None,
+            _ if self.axioms_equal_modulo_anonymous(other) => None,
+
             (missing, extra) => Some(StructuralDifference::Axioms {
-                missing: missing.map(|axiom| format!("{axiom:?}")),
-                extra: extra.map(|axiom| format!("{axiom:?}")),
+                missing: missing.map(|axiom| AxiomText(axiom).to_string()),
+                extra: extra.map(|axiom| AxiomText(axiom).to_string()),
             }),
         }
+    }
+}
+
+impl ParsedOntology {
+    /// The axioms of this ontology that `other` lacks.
+    pub(crate) fn axioms_absent_from<'a>(&'a self, other: &Self) -> Vec<&'a Axiom> {
+        // bounded: one test document
+        let present: HashMap<&Axiom, ()> = other.axioms.iter().map(|axiom| (axiom, ())).collect();
+        self.axioms
+            .iter()
+            .filter(|axiom| !present.contains_key(axiom))
+            .collect()
     }
 }
 

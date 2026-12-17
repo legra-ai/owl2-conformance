@@ -52,6 +52,27 @@ impl Graph {
     }
 }
 
+/// One triple in N-Triples-like notation, for report lines.
+pub(crate) struct TripleText<'a>(pub(crate) &'a Triple);
+
+impl std::fmt::Display for TripleText<'_> {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let triple = self.0;
+        match triple.subject() {
+            Subject::Iri(iri) => write!(formatter, "<{}>", iri.as_str())?,
+            Subject::BlankNode(blank) => write!(formatter, "_:{}", blank.label())?,
+            Subject::Extension(_) => formatter.write_str("?")?,
+        }
+        write!(formatter, " <{}> ", triple.predicate().as_str())?;
+        match triple.object() {
+            Term::Iri(iri) => write!(formatter, "<{}>", iri.as_str()),
+            Term::BlankNode(blank) => write!(formatter, "_:{}", blank.label()),
+            Term::Literal(literal) => write!(formatter, "{:?}", literal.lexical()),
+            other => write!(formatter, "{other:?}"),
+        }
+    }
+}
+
 fn shape(triple: &Triple) -> String {
     let subject = match triple.subject() {
         Subject::Iri(iri) => format!("<{}>", iri.as_str()),
