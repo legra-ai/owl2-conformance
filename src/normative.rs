@@ -13,6 +13,10 @@ pub(crate) enum Normative {
     /// The structural ontology, mapped from RDF/XML or read from the only
     /// rendering available.
     Ontology(Box<ParsedOntology>),
+    /// The RDF/XML graph does not map on its own (so it is not OWL 2 DL),
+    /// but maps with declarations borrowed from the premise or another
+    /// rendering of the role.
+    Borrowing(MappingFailure, Box<ParsedOntology>),
     /// The RDF graph does not map to an OWL 2 DL ontology (Mapping §3), so
     /// the document is in OWL 2 Full only.
     NotDl(MappingFailure),
@@ -28,7 +32,7 @@ impl Normative {
     pub(crate) fn verdict(&self, label: Label) -> Verdict {
         match self {
             Self::Ontology(ontology) => ontology.verdict(label),
-            Self::NotDl(failure) => {
+            Self::NotDl(failure) | Self::Borrowing(failure, _) => {
                 Verdict::Excluded(format!("not an OWL 2 DL ontology document: {failure}"))
             }
             Self::Unread | Self::Erratum(_) => {
@@ -51,6 +55,15 @@ impl Normative {
     pub(crate) fn ontology(&self) -> Option<&ParsedOntology> {
         match self {
             Self::Ontology(ontology) => Some(ontology),
+            _ => None,
+        }
+    }
+
+    /// The verdict when borrowed declarations type the RDF/XML graph;
+    /// `None` when nothing is borrowed.
+    pub(crate) fn borrowed_verdict(&self, label: Label) -> Option<Verdict> {
+        match self {
+            Self::Borrowing(_, ontology) => Some(ontology.verdict(label)),
             _ => None,
         }
     }

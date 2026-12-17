@@ -11,7 +11,7 @@ Columns: pass / total | fail | erratum | blocked
 
 ## (b) Renderings agree
 
-| All roles | 39 / 42 | 1 | 2 | 0 |
+| All roles | 39 / 42 | 0 | 3 | 0 |
 
 ## (c) Writer round trip, per syntax
 
@@ -27,10 +27,10 @@ Columns: pass / total | fail | erratum | blocked
 
 | Label | Result |
 | --- | --- |
-| DL | 292 / 355 | 43 | 20 | 0 |
-| EL | 301 / 355 | 34 | 20 | 0 |
+| DL | 292 / 355 | 40 | 23 | 0 |
+| EL | 301 / 355 | 31 | 23 | 0 |
 | QL | 308 / 355 | 24 | 23 | 0 |
-| RL | 303 / 355 | 31 | 21 | 0 |
+| RL | 303 / 355 | 28 | 24 | 0 |
 
 ## Errata (see ERRATA.md)
 
@@ -41,7 +41,8 @@ Columns: pass / total | fail | erratum | blocked
 - 1: test labels RL but uses ReflexiveObjectProperty (excluded by OWL 2 Profiles 2012 §4.2.5)
 - 1: OWL 2 Profiles 2012 lists QL irreflexivity in §3.1 but its grammar omits it; validator abstains
 - 2: test labels QL but asserts an anonymous individual (excluded by OWL 2 Profiles 2012 §3.2.1)
-- 1: a rendering omits a declaration its normative RDF/XML rendering has
+- 2: two renderings of one ontology disagree on its declarations
+- 9: an RDF/XML rendering needs declarations of its premise or another rendering to be OWL 2 DL
 - 1: a rendering has an axiom its normative RDF/XML rendering lacks
 
 ## Blocked checks
@@ -53,20 +54,10 @@ Columns: pass / total | fail | erratum | blocked
 
 ## Failures
 
-- `Chain2trans` (d) DL: DL: expected true, validator says false (Member; Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/#p> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty>: object property declaration required or conflicting: http://example.org/#p"))
-- `Chain2trans` (d) EL: EL: expected true, validator says false (Member; Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/#p> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty>: object property declaration required or conflicting: http://example.org/#p"))
-- `Chain2trans` (d) RL: RL: expected true, validator says false (Member; Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/#p> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#TransitiveProperty>: object property declaration required or conflicting: http://example.org/#p"))
 - `New-2DFeature-2DBottomDataProperty-2D001` (d) DL: DL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/i> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:02: object property declaration required or conflicting: http://www.w3.org/2002/07/owl#bottomDataProperty"))
 - `New-2DFeature-2DBottomDataProperty-2D001` (d) EL: EL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/i> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:02: object property declaration required or conflicting: http://www.w3.org/2002/07/owl#bottomDataProperty"))
 - `New-2DFeature-2DBottomObjectProperty-2D001` (d) DL: DL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/i> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:02: object property declaration required or conflicting: http://www.w3.org/2002/07/owl#bottomObjectProperty"))
 - `New-2DFeature-2DBottomObjectProperty-2D001` (d) EL: EL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/i> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:02: object property declaration required or conflicting: http://www.w3.org/2002/07/owl#bottomObjectProperty"))
-- `New-2DFeature-2DObjectPropertyChain-2D001` (b) conclusion: RDF/XML does not map to OWL: 1 root(s) refused; first <http://example.org/Stewie> <http://example.org/hasAunt> <http://example.org/Carol>: object property declaration required or conflicting: http://example.org/hasAunt
-- `New-2DFeature-2DObjectPropertyChain-2D001` (d) DL: DL: expected true, validator says false (Member; Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/Stewie> <http://example.org/hasAunt> <http://example.org/Carol>: object property declaration required or conflicting: http://example.org/hasAunt"))
-- `New-2DFeature-2DObjectPropertyChain-2D001` (d) EL: EL: expected true, validator says false (Member; Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/Stewie> <http://example.org/hasAunt> <http://example.org/Carol>: object property declaration required or conflicting: http://example.org/hasAunt"))
-- `New-2DFeature-2DObjectPropertyChain-2D001` (d) RL: RL: expected true, validator says false (Member; Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/Stewie> <http://example.org/hasAunt> <http://example.org/Carol>: object property declaration required or conflicting: http://example.org/hasAunt"))
-- `New-2DFeature-2DObjectPropertyChain-2DBJP-2D003` (d) DL: DL: expected true, validator says false (Member; Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/a> <http://example.org/p> <http://example.org/c>: object property declaration required or conflicting: http://example.org/p"))
-- `New-2DFeature-2DObjectPropertyChain-2DBJP-2D003` (d) EL: EL: expected true, validator says false (Member; Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/a> <http://example.org/p> <http://example.org/c>: object property declaration required or conflicting: http://example.org/p"))
-- `New-2DFeature-2DObjectPropertyChain-2DBJP-2D003` (d) RL: RL: expected true, validator says false (Member; Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/a> <http://example.org/p> <http://example.org/c>: object property declaration required or conflicting: http://example.org/p"))
 - `New-2DFeature-2DRational-2D002` (d) DL: DL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:02: malformed or ambiguous RDF mapping: required mapping triple missing"))
 - `New-2DFeature-2DRational-2D003` (d) DL: DL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:02: malformed or ambiguous RDF mapping: required mapping triple missing"))
 - `New-2DFeature-2DTopObjectProperty-2D001` (d) DL: DL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first <http://example.org/i> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:02: object property declaration required or conflicting: http://www.w3.org/2002/07/owl#topObjectProperty"))
