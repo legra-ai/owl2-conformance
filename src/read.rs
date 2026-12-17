@@ -10,7 +10,7 @@ use owl_functional_codec::{Event, FunctionalReader, Limits as FunctionalLimits};
 use owl_manchester_codec::{
     DocumentEvent, DocumentLimits, Limits as ManchesterLimits, ManchesterReader, NameRole,
 };
-use owl_structural_model::{Axiom, EntityKind};
+use owl_structural_model::{Axiom, BuiltInEntity, EntityKind};
 use owl_xml_codec::{Config as OwlXmlConfig, OntologyEvent, OwlXmlReader};
 use rdf_structural_model::{DatasetItem, Triple};
 use rdf_turtle_codec::{RdfVersion, ReadLimits, Syntax as TurtleSyntax, TurtleReader};
@@ -61,16 +61,18 @@ pub(crate) struct ReadFailure(pub(crate) String);
 pub(crate) struct PropertyRoles(Arc<HashSet<(String, EntityKind)>>); // bounded: one test document
 
 impl PropertyRoles {
+    /// The declared entities of `ontology`, plus the built-in entities,
+    /// which every OWL 2 ontology declares implicitly (Structural
+    /// Specification §5.8, Table 5).
     pub(crate) fn of(ontology: &ParsedOntology) -> Self {
-        let roles = ontology
-            .axioms()
-            .iter()
-            .filter_map(|axiom| match axiom {
-                Axiom::Declaration { entity, .. } => {
-                    Some((entity.iri().as_str().to_owned(), entity.kind()))
-                }
-                _ => None,
-            })
+        let declared = ontology.axioms().iter().filter_map(|axiom| match axiom {
+            Axiom::Declaration { entity, .. } => Some(entity.clone()),
+            _ => None,
+        });
+        let built_in = BuiltInEntity::ALL.into_iter().map(BuiltInEntity::entity);
+        let roles = declared
+            .chain(built_in)
+            .map(|entity| (entity.iri().as_str().to_owned(), entity.kind()))
             .collect();
         Self(Arc::new(roles))
     }

@@ -632,7 +632,7 @@ dependencies = [
 [[package]]
 name = "owl-rdf-mapping"
 version = "0.0.22"
-source = "git+https://github.com/legra-ai/owl-rdf-mapping?rev=e379734539dbea95f491cb934358d4cc63516cd2#e379734539dbea95f491cb934358d4cc63516cd2"
+source = "git+https://github.com/legra-ai/owl-rdf-mapping?rev=ca10df13c5b250ba2589e3edf647ccf74f55d00a#ca10df13c5b250ba2589e3edf647ccf74f55d00a"
 dependencies = [
  "async-fs-io",
  "blake3",
