@@ -31,6 +31,7 @@ impl TestCase {
         // bounded: at most four roles per case
         let mut structural: Vec<Normative> = Vec::new();
         let mut borrowed = closure.declarations().clone();
+        let mut owl1_typing = false;
         for role in [
             OntologyRole::Premise,
             OntologyRole::Input,
@@ -56,6 +57,7 @@ impl TestCase {
                 &mut outcome,
             )
             .await?;
+            owl1_typing |= documents.types_properties_by_characteristic_only();
             let normative = documents.into_normative(&borrowed).await;
             if role == OntologyRole::Premise
                 && let Some(premise) = normative.ontology()
@@ -71,7 +73,7 @@ impl TestCase {
         for label in Label::ALL {
             outcome.verdicts.push((
                 label,
-                self.verdict_check(&structural, imports.as_ref().err(), label),
+                self.verdict_check(&structural, imports.as_ref().err(), owl1_typing, label),
             ));
         }
         Ok(outcome)
@@ -171,6 +173,7 @@ impl TestCase {
         &self,
         ontologies: &[Normative],
         imports: Option<&ImportFailure>,
+        owl1_typing: bool,
         label: Label,
     ) -> Check {
         if ontologies.is_empty() {
@@ -198,6 +201,9 @@ impl TestCase {
         }
         if Self::borrowing_agrees(ontologies, label, expected) {
             return Check::Erratum(Erratum::RdfRenderingBorrowsDeclarations);
+        }
+        if !expected && owl1_typing {
+            return Check::Erratum(Erratum::Owl1SpeciesLabel);
         }
         if let Some(erratum) = Erratum::of_label(ontologies, label, expected) {
             return Check::Erratum(erratum);

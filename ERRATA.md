@@ -103,3 +103,18 @@ individual used only inside `ObjectOneOf`, the assertion cannot be written.
 Detection: the writer refuses an annotation assertion whose IRI subject no
 axiom of the ontology frames. The harness writes every other annotation
 assertion right after the axiom that opens its subject's frame.
+
+### Species labels inherited from OWL 1 DL property typing
+
+`WebOnt-SymmetricProperty-003` and `WebOnt-InverseFunctionalProperty-001`
+are labelled not DL (and so in no profile) by explicit negative assertions in
+the manifest. Their RDF/XML graphs type a property only as
+`owl:SymmetricProperty` or `owl:InverseFunctionalProperty`. OWL 1 DL required
+an explicit `owl:ObjectProperty` triple, but OWL 2 adds it for backward
+compatibility (Mapping §3.1.2, Table 6), so OWL 2 reads both graphs as DL
+ontologies. Detection: a negative label disagrees with the validator, and an
+RDF/XML graph with an ontology header types some property with
+`owl:InverseFunctionalProperty`, `owl:TransitiveProperty` or
+`owl:SymmetricProperty` without `owl:ObjectProperty`. Graphs without a header
+are excluded, because they are not OWL 2 DL ontology documents for another
+reason.
