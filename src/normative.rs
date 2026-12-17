@@ -1,0 +1,46 @@
+//! The ontology a role's profile verdicts are taken on.
+
+use crate::erratum::Erratum;
+use crate::label::Label;
+use crate::mapping::MappingFailure;
+use crate::ontology::ParsedOntology;
+use crate::verdict::Verdict;
+
+/// What the normative rendering of one role gave.
+#[derive(Debug)]
+pub(crate) enum Normative {
+    /// The structural ontology, mapped from RDF/XML or read from the only
+    /// rendering available.
+    Ontology(Box<ParsedOntology>),
+    /// The RDF graph does not map to an OWL 2 DL ontology (Mapping §3), so
+    /// the document is in OWL 2 Full only.
+    NotDl(MappingFailure),
+    /// No rendering of the role could be read.
+    Unread,
+    /// No rendering could be read, for a documented erratum.
+    Erratum(Erratum),
+}
+
+impl Normative {
+    /// The verdict for `label`. A graph outside the reverse mapping is in
+    /// no OWL 2 DL profile (OWL 2 Conformance §2.2).
+    pub(crate) fn verdict(&self, label: Label) -> Verdict {
+        match self {
+            Self::Ontology(ontology) => ontology.verdict(label),
+            Self::NotDl(failure) => {
+                Verdict::Excluded(format!("not an OWL 2 DL ontology document: {failure}"))
+            }
+            Self::Unread | Self::Erratum(_) => {
+                Verdict::Undecided("no rendering could be read".to_owned())
+            }
+        }
+    }
+
+    /// The erratum that left this role without a readable rendering.
+    pub(crate) const fn erratum(&self) -> Option<Erratum> {
+        match self {
+            Self::Erratum(erratum) => Some(*erratum),
+            _ => None,
+        }
+    }
+}

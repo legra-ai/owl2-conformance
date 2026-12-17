@@ -4,29 +4,22 @@ use iri_rfc3987::Iri;
 
 use crate::erratum::Erratum;
 use crate::error::HarnessError;
-use crate::graph::Graph;
 use crate::label::Label;
-use crate::ontology::ParsedOntology;
-use crate::outcome::{CaseOutcome, Check, IMPORTS_UNRESOLVED, NO_GRAPH_REVERSE_MAPPING};
+use crate::normative::Normative;
+use crate::outcome::{CaseOutcome, Check, IMPORTS_UNRESOLVED};
 use crate::read::{DocumentScope, Parsed, PropertyRoles};
+use crate::role::RoleDocuments;
 use crate::syntax::{OntologyRole, Syntax};
 use crate::test_case::TestCase;
 use crate::verdict::Verdict;
 use crate::write::{Expected, RoundTrip};
-
-/// The documents parsed from one role of a test case.
-#[derive(Default)]
-struct RoleDocuments {
-    ontologies: Vec<(Syntax, ParsedOntology)>, // bounded: at most five syntaxes
-    graphs: Vec<(Syntax, Graph)>,              // bounded: at most five syntaxes
-}
 
 impl TestCase {
     /// Run every check on this case.
     pub(crate) async fn run(&self) -> Result<CaseOutcome, HarnessError> {
         let mut outcome = CaseOutcome::default();
         // bounded: at most four roles per case
-        let mut structural: Vec<Option<ParsedOntology>> = Vec::new();
+        let mut structural: Vec<Normative> = Vec::new();
         for role in [
             OntologyRole::Premise,
             OntologyRole::Input,
@@ -35,19 +28,16 @@ impl TestCase {
         ] {
             let scope = self.scope(role)?;
             let documents = self.parse_role(role, &scope, &mut outcome).await;
-            if documents.ontologies.is_empty() && documents.graphs.is_empty() {
+            if documents.is_empty() {
+                if let Some(erratum) = documents.unreadable_erratum() {
+                    structural.push(Normative::Erratum(erratum));
+                }
                 continue;
             }
-            outcome.agreements.push((role, documents.agreement()));
+            outcome.agreements.push((role, documents.agreement().await));
             self.round_trip_role(role, &documents, &scope, &mut outcome)
                 .await?;
-            structural.push(
-                documents
-                    .ontologies
-                    .into_iter()
-                    .next()
-                    .map(|(_, ontology)| ontology),
-            );
+            structural.push(documents.into_normative());
         }
         for label in Label::ALL {
             outcome
@@ -78,17 +68,20 @@ impl TestCase {
                 Ok(Parsed::Ontology(ontology)) => {
                     roles = PropertyRoles::of(&ontology);
                     outcome.parses.push((role, syntax, Check::Pass));
-                    documents.ontologies.push((syntax, *ontology));
+                    documents.add_ontology(syntax, *ontology);
                 }
                 Ok(Parsed::Graph(graph)) => {
                     outcome.parses.push((role, syntax, Check::Pass));
-                    documents.graphs.push((syntax, graph));
+                    documents.add_graph(syntax, graph).await;
                 }
                 Err(failure) => {
                     let check = match (syntax, Erratum::redeclares_standard_prefix(text)) {
                         (Syntax::Functional, Some(erratum)) => Check::Erratum(erratum),
                         _ => Check::Fail(failure.0),
                     };
+                    if let Check::Erratum(erratum) = check {
+                        documents.errata.push(erratum);
+                    }
                     outcome.parses.push((role, syntax, check));
                 }
             }
@@ -105,12 +98,12 @@ impl TestCase {
     ) -> Result<(), HarnessError> {
         let mapping =
             Iri::parse_owned(format!("urn:owl2-conformance:{}:{role}:written", self.id()))?;
-        if let Some((_, ontology)) = documents.ontologies.first() {
+        if let Some((_, ontology)) = documents.reference() {
             for syntax in Syntax::ALL {
                 let trip = syntax.round_trip(ontology, scope, &mapping).await;
                 outcome.round_trips.push((role, syntax, trip.check(syntax)));
             }
-        } else if let Some((_, graph)) = documents.graphs.first() {
+        } else if let Some(graph) = documents.graph() {
             for syntax in [Syntax::RdfXml, Syntax::Turtle] {
                 let trip = syntax.graph_round_trip(graph, scope).await;
                 outcome.round_trips.push((role, syntax, trip.check(syntax)));
@@ -121,16 +114,19 @@ impl TestCase {
 
     /// A test is in a profile when every ontology of the test is (OWL 2
     /// Conformance §2.2: premise, conclusion and non-conclusion alike).
-    fn verdict_check(&self, ontologies: &[Option<ParsedOntology>], label: Label) -> Check {
-        if ontologies.is_empty() || ontologies.iter().any(Option::is_none) {
-            return Check::Blocked(NO_GRAPH_REVERSE_MAPPING);
+    fn verdict_check(&self, ontologies: &[Normative], label: Label) -> Check {
+        if ontologies.is_empty() {
+            return Check::Fail(format!("{label}: the case has no ontology to validate"));
         }
         if self.imports_ontologies() {
             return Check::Blocked(IMPORTS_UNRESOLVED);
         }
         let expected = self.expects(label);
+        if let Some(erratum) = ontologies.iter().find_map(Normative::erratum) {
+            return Check::Erratum(erratum);
+        }
         let mut actual = true;
-        for ontology in ontologies.iter().flatten() {
+        for ontology in ontologies {
             match ontology.verdict(label) {
                 Verdict::Member => {}
                 Verdict::Excluded(_) => actual = false,
@@ -147,7 +143,6 @@ impl TestCase {
         }
         let reasons: Vec<String> = ontologies // bounded: at most four roles
             .iter()
-            .flatten()
             .map(|ontology| format!("{:?}", ontology.verdict(label)))
             .collect();
         Check::Fail(format!(
@@ -157,31 +152,12 @@ impl TestCase {
     }
 }
 
-impl RoleDocuments {
-    fn agreement(&self) -> Check {
-        if !self.graphs.is_empty() && self.ontologies.len() + self.graphs.len() > 1 {
-            return Check::Blocked(NO_GRAPH_REVERSE_MAPPING);
-        }
-        let Some(((first_syntax, first), rest)) = self.ontologies.split_first() else {
-            return Check::Blocked("single RDF rendering");
-        };
-        if rest.is_empty() {
-            return Check::Blocked("single rendering");
-        }
-        for (syntax, other) in rest {
-            if let Some(difference) = first.structural_difference(other) {
-                return Check::Fail(format!("{first_syntax} vs {syntax}: {difference}"));
-            }
-        }
-        Check::Pass
-    }
-}
-
 impl RoundTrip {
     fn check(&self, syntax: Syntax) -> Check {
         match self {
             Self::WriteFailed(failure) => Check::Fail(format!("write: {}", failure.0)),
             Self::ReadFailed(failure) => Check::Fail(format!("re-read: {}", failure.0)),
+            Self::MappingFailed(failure) => Check::Fail(format!("re-map: {failure}")),
             Self::Written { expected, actual } => match (expected.as_ref(), actual.as_ref()) {
                 (Expected::Ontology(expected), Parsed::Ontology(actual)) => {
                     match expected.structural_difference(actual) {

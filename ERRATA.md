@@ -22,13 +22,20 @@ The case is labelled `test:profile test:RL` but its premise contains
 ([Profiles §4.2.5](https://www.w3.org/TR/owl2-profiles/#Axioms_3)) does not contain.
 owl-profile-validator reports `ExcludedKind(ReflexiveObjectProperty)`.
 
-### `New-Feature-Keys-007` Functional rendering omits a declaration
+### `New-Feature-Keys-007` renderings disagree
 
 The Functional-Style non-conclusion is `ClassAssertion(:Man :Peter)` without
 `Declaration(Class(:Man))`. The normative RDF/XML non-conclusion declares
-`owl:Class rdf:about="Man"`. The undeclared class is outside OWL 2 DL
-(§5.8.1), so the DL and EL verdicts on the Functional rendering disagree with
-the labels, which were computed from the RDF/XML.
+`owl:Class rdf:about="Man"`. Detection: the rendering lacks only
+declarations that the mapped RDF/XML rendering has.
+
+The Functional-Style premise has `SubClassOf(:Man :Person)`, which the
+normative RDF/XML premise does not state. Detection: every axiom the
+rendering adds forward-maps to a ground main triple (`:Man rdfs:subClassOf
+:Person`) that the RDF/XML graph does not contain.
+
+Profile verdicts are taken on the normative RDF/XML renderings, so they are
+not affected.
 
 ## A conflict inside the Recommendation
 

@@ -13,11 +13,9 @@ pub(crate) enum Check {
     Blocked(&'static str),
     /// Fails for a documented test-case or syntax erratum.
     Erratum(Erratum),
+    /// The check has no subject here; not counted in the totals.
+    NotApplicable(&'static str),
 }
-
-/// Why RDF renderings cannot be compared or validated as OWL.
-pub(crate) const NO_GRAPH_REVERSE_MAPPING: &str =
-    "owl-rdf-mapping has no whole-graph RDF-to-OWL translation (only rooted read_axiom)";
 
 /// Why a case with imported ontologies is not validated alone.
 pub(crate) const IMPORTS_UNRESOLVED: &str =

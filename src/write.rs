@@ -7,31 +7,29 @@ use std::num::NonZeroUsize;
 use iri_rfc3987::Iri;
 use owl_functional_codec::{Event, FunctionalWriter, WriteLimits as FunctionalWriteLimits};
 use owl_manchester_codec::{DocumentEvent, ManchesterWriter, RenderLimits};
-use owl_rdf_mapping::{
-    CancellationToken, Limits as MappingLimits, TripleSink, emit_axiom, map_ontology_header,
-};
-use owl_structural_model::BlankNodeId;
+use owl_rdf_mapping::TripleSink;
 use owl_xml_codec::{OntologyEvent, OwlXmlWriter, WriteLimits as OwlXmlWriteLimits};
-use rdf_structural_model::Triple;
 use rdf_turtle_codec::{RdfVersion, TurtleWriter};
 use rdf_xml_codec::Writer as RdfXmlWriter;
 use tokio::io::{AsyncWrite, AsyncWriteExt, DuplexStream, duplex};
 
 use crate::graph::Graph;
+use crate::mapping::MappingFailure;
 use crate::ontology::ParsedOntology;
+use crate::rdf_write::{RdfSink, RecordingSink};
 use crate::read::{DocumentScope, Parsed, PropertyRoles, ReadFailure};
 use crate::syntax::Syntax;
 
 /// Bytes in flight between a writer and its reader.
 const PIPE_BYTES: usize = 8 * 1024;
-const EVENT_BYTES: NonZeroUsize = NonZeroUsize::new(1024 * 1024).unwrap();
+pub(crate) const EVENT_BYTES: NonZeroUsize = NonZeroUsize::new(1024 * 1024).unwrap();
 const PREFIXES: usize = 1024;
 
 /// A writer failure, rendered for the report.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct WriteFailure(pub(crate) String);
 
-fn failure(error: impl std::fmt::Debug) -> WriteFailure {
+pub(crate) fn failure(error: impl std::fmt::Debug) -> WriteFailure {
     WriteFailure(format!("{error:?}"))
 }
 
@@ -51,6 +49,8 @@ pub(crate) enum RoundTrip {
     },
     WriteFailed(WriteFailure),
     ReadFailed(ReadFailure),
+    /// The RDF writer's output did not map back to an ontology.
+    MappingFailed(MappingFailure),
 }
 
 impl Syntax {
@@ -63,16 +63,24 @@ impl Syntax {
     ) -> RoundTrip {
         let (sink, source) = duplex(PIPE_BYTES);
         let roles = PropertyRoles::of(ontology);
-        let write = self.write(ontology, sink, mapping_scope);
+        let write = self.write(ontology, sink, scope.blank_scope(), mapping_scope);
         let read = self.read(source, scope, &roles);
         let (written, read) = tokio::join!(write, read);
-        match (written, read) {
-            (Err(error), _) => RoundTrip::WriteFailed(error),
-            (Ok(_), Err(error)) => RoundTrip::ReadFailed(error),
-            (Ok(expected), Ok(actual)) => RoundTrip::Written {
-                expected: Box::new(expected),
-                actual: Box::new(actual),
+        let (expected, actual) = match (written, read) {
+            (Err(error), _) => return RoundTrip::WriteFailed(error),
+            (Ok(_), Err(error)) => return RoundTrip::ReadFailed(error),
+            (Ok(expected), Ok(actual)) => (expected, actual),
+        };
+        let actual = match actual {
+            Parsed::Graph(graph) => match graph.to_ontology().await {
+                Ok(ontology) => Parsed::Ontology(Box::new(ontology)),
+                Err(failure) => return RoundTrip::MappingFailed(failure),
             },
+            ontology @ Parsed::Ontology(_) => ontology,
+        };
+        RoundTrip::Written {
+            expected: Box::new(expected),
+            actual: Box::new(actual),
         }
     }
 
@@ -94,15 +102,12 @@ impl Syntax {
                     ))),
                     _ => RdfSink::Xml(Box::new(RdfXmlWriter::new(&mut sink, EVENT_BYTES))),
                 };
-                let mut recording = RecordingSink {
-                    writer,
-                    expected: Graph::default(),
-                };
+                let mut recording = RecordingSink::new(writer);
                 for triple in graph.triples() {
                     recording.emit(triple.clone()).await?;
                 }
                 recording.finish().await?;
-                recording.expected
+                recording.into_expected()
             };
             sink.shutdown().await.map_err(failure)?;
             Ok::<_, WriteFailure>(Expected::Graph(expected))
@@ -127,22 +132,28 @@ impl Syntax {
         sink: DuplexStream,
         mapping_scope: &Iri<String>,
     ) -> Result<(), WriteFailure> {
-        self.write(ontology, sink, mapping_scope).await.map(drop)
+        self.write(ontology, sink, mapping_scope, mapping_scope)
+            .await
+            .map(drop)
     }
 
+    /// `blank_scope` is the scope of the ontology's anonymous individuals.
     async fn write(
         self,
         ontology: &ParsedOntology,
         mut sink: DuplexStream,
+        blank_scope: &Iri<String>,
         mapping_scope: &Iri<String>,
     ) -> Result<Expected, WriteFailure> {
         let expected = match self {
             Self::Functional => write_functional(ontology, &mut sink).await,
             Self::OwlXml => write_owl_xml(ontology, &mut sink).await,
-            Self::Manchester => write_manchester(ontology, &mut sink).await,
+            Self::Manchester => write_manchester(ontology, &mut sink, blank_scope).await,
             Self::RdfXml => {
                 let writer = RdfXmlWriter::new(&mut sink, EVENT_BYTES);
-                write_graph(ontology, RdfSink::Xml(Box::new(writer)), mapping_scope).await
+                RecordingSink::new(RdfSink::Xml(Box::new(writer)))
+                    .write_ontology(ontology, mapping_scope)
+                    .await
             }
             Self::Turtle => {
                 let writer = TurtleWriter::new(
@@ -151,7 +162,9 @@ impl Syntax {
                     RdfVersion::V11,
                     EVENT_BYTES,
                 );
-                write_graph(ontology, RdfSink::Turtle(Box::new(writer)), mapping_scope).await
+                RecordingSink::new(RdfSink::Turtle(Box::new(writer)))
+                    .write_ontology(ontology, mapping_scope)
+                    .await
             }
         }?;
         sink.shutdown().await.map_err(failure)?;
@@ -220,13 +233,16 @@ async fn write_owl_xml<W: AsyncWrite + Unpin>(
 async fn write_manchester<W: AsyncWrite + Unpin>(
     ontology: &ParsedOntology,
     sink: W,
+    blank_scope: &Iri<String>,
 ) -> Result<Expected, WriteFailure> {
     let limits = RenderLimits {
         output_bytes: EVENT_BYTES,
         iri_bytes: EVENT_BYTES,
         depth: 32,
     };
-    let mut writer = ManchesterWriter::new(sink, limits).map_err(failure)?;
+    let mut writer = ManchesterWriter::new(sink, limits)
+        .map_err(failure)?
+        .with_blank_scope(blank_scope.clone());
     let header = DocumentEvent::Ontology(ontology.id());
     writer.write_event(&header).await.map_err(failure)?;
     for import in ontology.imports() {
@@ -246,76 +262,4 @@ async fn write_manchester<W: AsyncWrite + Unpin>(
         .await
         .map_err(failure)?;
     Ok(Expected::Ontology(Box::new(ontology.clone())))
-}
-
-/// An RDF writer fed one mapped triple at a time.
-enum RdfSink<W: AsyncWrite + Unpin> {
-    Xml(Box<RdfXmlWriter<W>>),
-    Turtle(Box<TurtleWriter<W>>),
-    Finished,
-}
-
-/// Forwards each mapped triple to the RDF writer and records its shape.
-struct RecordingSink<W: AsyncWrite + Unpin> {
-    writer: RdfSink<W>,
-    expected: Graph,
-}
-
-impl<W: AsyncWrite + Unpin> RecordingSink<W> {
-    async fn finish(&mut self) -> Result<(), WriteFailure> {
-        let writer = std::mem::replace(&mut self.writer, RdfSink::Finished);
-        match writer {
-            RdfSink::Xml(writer) => drop((*writer).finish().await.map_err(failure)?),
-            RdfSink::Turtle(writer) => drop((*writer).finish().await.map_err(failure)?),
-            RdfSink::Finished => {}
-        }
-        Ok(())
-    }
-}
-
-impl<W: AsyncWrite + Unpin> TripleSink for RecordingSink<W> {
-    type Error = WriteFailure;
-
-    async fn emit(&mut self, triple: Triple) -> Result<(), Self::Error> {
-        match &mut self.writer {
-            RdfSink::Xml(writer) => writer.write(&triple).await.map_err(failure)?,
-            RdfSink::Turtle(writer) => writer.write_triple(&triple).await.map_err(failure)?,
-            RdfSink::Finished => return Err(WriteFailure("writer already finished".to_owned())),
-        }
-        self.expected.insert(triple);
-        Ok(())
-    }
-}
-
-async fn write_graph<W: AsyncWrite + Unpin>(
-    ontology: &ParsedOntology,
-    writer: RdfSink<W>,
-    mapping_scope: &Iri<String>,
-) -> Result<Expected, WriteFailure> {
-    let mut sink = RecordingSink {
-        writer,
-        expected: Graph::default(),
-    };
-    let anonymous =
-        BlankNodeId::try_new(mapping_scope.clone(), "ontology".to_owned()).map_err(failure)?;
-    let header = map_ontology_header(
-        &ontology.id(),
-        Some(&anonymous),
-        ontology.imports().iter().cloned(),
-    )
-    .map_err(failure)?;
-    for triple in header {
-        sink.emit(triple).await?;
-    }
-    let limits = MappingLimits::default();
-    let cancel = CancellationToken::default();
-    for (ordinal, axiom) in ontology.axioms().iter().enumerate() {
-        let scope = Iri::parse_owned(format!("{}/axiom/{ordinal}", mapping_scope.as_str()))
-            .map_err(failure)?;
-        emit_axiom(axiom, scope, &limits, &cancel, &mut sink)
-            .await
-            .map_err(failure)?;
-    }
-    sink.finish().await?;
-    Ok(Expected::Graph(sink.expected))
 }

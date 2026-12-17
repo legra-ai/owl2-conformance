@@ -28,13 +28,16 @@ pub(crate) enum Erratum {
     /// `IrreflexiveObjectProperty`; owl-profile-validator abstains, the
     /// test follows the grammar.
     QlIrreflexiveSpecConflict,
-    /// The Functional-Style non-conclusion of `New-Feature-Keys-007` omits
-    /// `Declaration(Class(:Man))`, which its normative RDF/XML rendering has.
-    FunctionalRenderingOmitsDeclaration,
+    /// A rendering lacks declarations that the normative RDF/XML rendering
+    /// of the same ontology has (`New-Feature-Keys-007` non-conclusion).
+    RenderingOmitsDeclaration,
+    /// A rendering has an axiom whose main triple the normative RDF/XML
+    /// rendering of the same ontology lacks (`New-Feature-Keys-007` premise).
+    RenderingAddsAxiom,
 }
 
 /// Label errata of individual test cases: (test case, label, erratum).
-const LABEL_ERRATA: [(&str, Label, Erratum); 4] = [
+const LABEL_ERRATA: [(&str, Label, Erratum); 2] = [
     (
         "New-2DFeature-2DReflexiveProperty-2D001",
         Label::Rl,
@@ -44,16 +47,6 @@ const LABEL_ERRATA: [(&str, Label, Erratum); 4] = [
         "New-2DFeature-2DIrreflexiveProperty-2D001",
         Label::Ql,
         Erratum::QlIrreflexiveSpecConflict,
-    ),
-    (
-        "New-2DFeature-2DKeys-2D007",
-        Label::Dl,
-        Erratum::FunctionalRenderingOmitsDeclaration,
-    ),
-    (
-        "New-2DFeature-2DKeys-2D007",
-        Label::El,
-        Erratum::FunctionalRenderingOmitsDeclaration,
     ),
 ];
 
@@ -112,8 +105,11 @@ impl fmt::Display for Erratum {
             Self::QlIrreflexiveSpecConflict => {
                 "OWL 2 Profiles 2012 lists QL irreflexivity in §3.1 but its grammar omits it; validator abstains"
             }
-            Self::FunctionalRenderingOmitsDeclaration => {
-                "Functional rendering omits a declaration its normative RDF/XML rendering has"
+            Self::RenderingOmitsDeclaration => {
+                "a rendering omits a declaration its normative RDF/XML rendering has"
+            }
+            Self::RenderingAddsAxiom => {
+                "a rendering has an axiom its normative RDF/XML rendering lacks"
             }
         })
     }

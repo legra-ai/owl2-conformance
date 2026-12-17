@@ -16,7 +16,7 @@ use tokio::io::duplex;
 
 use crate::error::HarnessError;
 use crate::manifest::Manifest;
-use crate::read::{DocumentScope, PropertyRoles};
+use crate::read::{DocumentScope, Parsed, PropertyRoles};
 use crate::syntax::Syntax;
 
 /// The engine under measurement.
@@ -78,11 +78,7 @@ impl BenchCorpus {
         let roles = PropertyRoles::default();
         let mut kept = Vec::with_capacity(self.documents.len());
         for text in std::mem::take(&mut self.documents) {
-            let ours = self
-                .syntax
-                .read(text.as_bytes(), &scope, &roles)
-                .await
-                .is_ok();
+            let ours = self.legra(&text, &scope, &roles).await;
             if ours && self.horned(&text) {
                 kept.push(text);
             }
@@ -109,11 +105,7 @@ impl BenchCorpus {
             for text in &self.documents {
                 let ok = match engine {
                     Engine::Baseline => true,
-                    Engine::Legra => self
-                        .syntax
-                        .read(text.as_bytes(), &scope, &roles)
-                        .await
-                        .is_ok(),
+                    Engine::Legra => self.legra(text, &scope, &roles).await,
                     Engine::HornedOwl => self.horned(text),
                 };
                 accepted += usize::from(ok);
@@ -125,6 +117,15 @@ impl BenchCorpus {
             bytes: self.bytes().saturating_mul(iterations),
             elapsed: start.elapsed(),
         })
+    }
+
+    /// Read one document to OWL; an RDF graph is reverse-mapped as a whole.
+    async fn legra(&self, text: &str, scope: &DocumentScope, roles: &PropertyRoles) -> bool {
+        match self.syntax.read(text.as_bytes(), scope, roles).await {
+            Ok(Parsed::Graph(graph)) => graph.to_ontology().await.is_ok(),
+            Ok(Parsed::Ontology(_)) => true,
+            Err(_) => false,
+        }
     }
 
     fn horned(&self, text: &str) -> bool {

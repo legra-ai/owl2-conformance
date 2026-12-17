@@ -25,6 +25,7 @@ impl Tally {
             Check::Fail(_) => self.fail += 1,
             Check::Blocked(_) => self.blocked += 1,
             Check::Erratum(_) => self.erratum += 1,
+            Check::NotApplicable(_) => {}
         }
     }
 }
@@ -50,6 +51,7 @@ pub(crate) struct Report {
     verdicts: BTreeMap<Label, Tally>,
     failures: Vec<(TestCaseId, String)>, // bounded: one line per failing check of the fixed corpus
     blocked: BTreeMap<&'static str, usize>,
+    not_applicable: BTreeMap<&'static str, usize>,
     errata: BTreeMap<Erratum, usize>,
 }
 
@@ -83,6 +85,7 @@ impl Report {
             }
             Check::Blocked(reason) => *self.blocked.entry(reason).or_default() += 1,
             Check::Erratum(erratum) => *self.errata.entry(*erratum).or_default() += 1,
+            Check::NotApplicable(reason) => *self.not_applicable.entry(reason).or_default() += 1,
             Check::Pass => {}
         }
     }
@@ -124,6 +127,10 @@ impl Report {
         }
         let _ = writeln!(out, "\n## Blocked checks\n");
         for (reason, count) in &self.blocked {
+            let _ = writeln!(out, "- {count}: {reason}");
+        }
+        let _ = writeln!(out, "\n## Not applicable (not counted)\n");
+        for (reason, count) in &self.not_applicable {
             let _ = writeln!(out, "- {count}: {reason}");
         }
         let _ = writeln!(out, "\n## Failures\n");
