@@ -18,6 +18,7 @@ mod mapping;
 mod normative;
 mod ontology;
 mod outcome;
+mod owl1_typing;
 mod profile_rules;
 mod rdf_write;
 mod read;

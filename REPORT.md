@@ -17,32 +17,33 @@ Columns: pass / total | fail | erratum | blocked
 
 | Writer | Result |
 | --- | --- |
-| Functional | 380 / 380 | 0 | 0 | 0 |
-| OWL/XML | 380 / 380 | 0 | 0 | 0 |
+| Functional | 391 / 391 | 0 | 0 | 0 |
+| OWL/XML | 391 / 391 | 0 | 0 | 0 |
 | RDF/XML | 486 / 486 | 0 | 0 | 0 |
 | Turtle | 486 / 486 | 0 | 0 | 0 |
-| Manchester | 240 / 380 | 0 | 140 | 0 |
+| Manchester | 241 / 391 | 0 | 150 | 0 |
 
 ## (d) Profile verdicts, per label
 
 | Label | Result |
 | --- | --- |
-| DL | 306 / 355 | 26 | 23 | 0 |
-| EL | 311 / 355 | 21 | 23 | 0 |
-| QL | 316 / 355 | 15 | 24 | 0 |
-| RL | 312 / 355 | 19 | 24 | 0 |
+| DL | 305 / 355 | 26 | 24 | 0 |
+| EL | 312 / 355 | 21 | 22 | 0 |
+| QL | 314 / 355 | 16 | 25 | 0 |
+| RL | 311 / 355 | 21 | 23 | 0 |
 
 ## Errata (see ERRATA.md)
 
 - 116: test document redeclares a standard prefix (forbidden by OWL 2 Syntax 2012 §3.7)
-- 134: Manchester entity frames declare their entity (syntax limit)
+- 144: Manchester entity frames declare their entity (syntax limit)
 - 5: Manchester syntax cannot express a general class axiom (syntax limit)
 - 1: Manchester syntax cannot frame an annotation about an IRI of unknown kind (syntax limit)
 - 1: test labels RL but uses ReflexiveObjectProperty (excluded by OWL 2 Profiles 2012 §4.2.5)
 - 1: OWL 2 Profiles 2012 lists QL irreflexivity in §3.1 but its grammar omits it; validator abstains
 - 3: test labels QL but asserts an anonymous individual (excluded by OWL 2 Profiles 2012 §3.2.1)
 - 2: two renderings of one ontology disagree on its declarations
-- 9: an RDF/XML rendering needs declarations of its premise or another rendering to be OWL 2 DL
+- 3: test labels not DL by OWL 1 typing; OWL 2 Mapping Table 6 types the property
+- 6: an RDF/XML rendering needs declarations of its premise or another rendering to be OWL 2 DL
 - 1: a rendering has an axiom its normative RDF/XML rendering lacks
 
 ## Blocked checks
@@ -60,6 +61,11 @@ Columns: pass / total | fail | erratum | blocked
 - `Owl2-2Drl-2Danonymous-2Dindividual` (d) RL: RL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first _:02 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual>: malformed or ambiguous RDF mapping: declaration requires named entity"))
 - `Owl2-2Drl-2Dvalid-2Doneof` (d) DL: DL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first _:02 <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://owl2.test/rules#Cb>: malformed or ambiguous RDF mapping: required mapping triple missing"))
 - `Owl2-2Drl-2Dvalid-2Doneof` (d) RL: RL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 1 root(s) refused; first _:02 <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://owl2.test/rules#Cb>: malformed or ambiguous RDF mapping: required mapping triple missing"))
+- `Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dterm` (d) DL: DL: expected false, validator says true (Member)
+- `Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dterm` (d) QL: QL: expected false, validator says true (Member)
+- `Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dterm` (d) RL: RL: expected false, validator says true (Member)
+- `Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Dinst` (d) DL: DL: expected false, validator says true (Member; Member)
+- `Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Dinst` (d) RL: RL: expected false, validator says true (Member; Member)
 - `Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext` (d) DL: DL: expected false, validator says true (Member)
 - `Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext` (d) EL: EL: expected false, validator says true (Member)
 - `Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext` (d) QL: QL: expected false, validator says true (Member)
@@ -128,8 +134,6 @@ Columns: pass / total | fail | erratum | blocked
 - `TestCase-3AWebOnt-2DI5.26-2D010` (d) EL: EL: expected false, validator says true (Member; Member)
 - `TestCase-3AWebOnt-2DI5.26-2D010` (d) QL: QL: expected false, validator says true (Member; Member)
 - `TestCase-3AWebOnt-2DI5.26-2D010` (d) RL: RL: expected false, validator says true (Member; Member)
-- `TestCase-3AWebOnt-2DSymmetricProperty-2D002` (d) DL: DL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 4 root(s) refused; first <http://www.w3.org/2002/03owlt/SymmetricProperty/premises002#equalityOnA> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#InverseFunctionalProperty>: object property declaration required or conflicting: http://www.w3.org/2002/03owlt/SymmetricProper
-- `TestCase-3AWebOnt-2DTransitiveProperty-2D002` (d) DL: DL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 4 root(s) refused; first <http://www.w3.org/2002/03owlt/TransitiveProperty/premises002#symProp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#SymmetricProperty>: object property declaration required or conflicting: http://www.w3.org/2002/03owlt/TransitiveProperty/premise
 - `TestCase-3AWebOnt-2DbackwardCompatibleWith-2D002` (d) EL: EL: expected true, validator says false (Excluded("annotation individual: AnnotationAnonymousViolation { profile: El, axiom: AnnotationAssertion { property: Iri { scheme: \"http\", authority: Some(Authority { userinfo: None, host: \"www.w3.org\", host_parsed: RegName(\"www.w3.org\"), port: None }), path: \"/2002/07/owl\", query: None, fragment: Some(\"backwardCompatibleWith\") }, subject: 
 - `TestCase-3AWebOnt-2DbackwardCompatibleWith-2D002` (d) QL: QL: expected true, validator says false (Excluded("annotation individual: AnnotationAnonymousViolation { profile: Ql, axiom: AnnotationAssertion { property: Iri { scheme: \"http\", authority: Some(Authority { userinfo: None, host: \"www.w3.org\", host_parsed: RegName(\"www.w3.org\"), port: None }), path: \"/2002/07/owl\", query: None, fragment: Some(\"backwardCompatibleWith\") }, subject: 
 - `TestCase-3AWebOnt-2Dmiscellaneous-2D001` (d) DL: DL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 2 root(s) refused; first <http://www.w3.org/2002/03owlt/miscellaneous/consistent001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology>: malformed or ambiguous RDF mapping: document has more than one ontology"); Excluded("not an OWL 2 DL ontology document: 1 root(s)

@@ -50,6 +50,14 @@ impl RoleDocuments {
         self.errata.first().copied()
     }
 
+    /// Whether the normative RDF/XML graph types a property as an object
+    /// property only through Mapping Table 6.
+    pub(crate) fn types_properties_by_characteristic_only(&self) -> bool {
+        self.graphs.iter().any(|(syntax, graph)| {
+            *syntax == Syntax::RdfXml && graph.types_properties_by_characteristic_only()
+        })
+    }
+
     /// The first graph read, for a triple-level round trip.
     pub(crate) fn graph(&self) -> Option<&Graph> {
         self.graphs.first().map(|(_, graph)| graph)
