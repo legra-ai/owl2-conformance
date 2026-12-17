@@ -904,8 +904,8 @@ dependencies = [
 
 [[package]]
 name = "rdf-turtle-codec"
-version = "0.0.3"
-source = "git+https://github.com/legra-ai/rdf-turtle-codec?rev=33b18feb67085b39a90814b92cff69a56eed682d#33b18feb67085b39a90814b92cff69a56eed682d"
+version = "0.0.4"
+source = "git+https://github.com/legra-ai/rdf-turtle-codec?rev=4563a5a0a880191f71d35520d434317f5ea49fdb#4563a5a0a880191f71d35520d434317f5ea49fdb"
 dependencies = [
  "iri-namespace",
  "iri-rfc3987",

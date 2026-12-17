@@ -19,8 +19,9 @@ owl-manchester-codec = "0.0.4"
 # relations (#58, #61, #64) and the OWL 1 DL class constructors (#60, #62).
 owl-rdf-mapping = { git = "https://github.com/legra-ai/owl-rdf-mapping", rev = "ca10df13c5b250ba2589e3edf647ccf74f55d00a" }
 rdf-xml-codec = "0.0.9"
-# Blank nodes of other scopes written with encoded labels (legra-ai/rdf-turtle-codec#33) are not yet released.
-rdf-turtle-codec = { git = "https://github.com/legra-ai/rdf-turtle-codec", rev = "33b18feb67085b39a90814b92cff69a56eed682d" }
+# Statement groups that keep equal blank labels of different scopes apart
+# (legra-ai/rdf-turtle-codec#34) are not yet released; 0.0.4 merges them.
+rdf-turtle-codec = { git = "https://github.com/legra-ai/rdf-turtle-codec", rev = "4563a5a0a880191f71d35520d434317f5ea49fdb" }
 rdf-line-codec = "0.0.13"
 owl-structural-model = "2.3.31"
 rdf-structural-model = "0.7.33"
