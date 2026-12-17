@@ -651,8 +651,7 @@ dependencies = [
 [[package]]
 name = "owl-xml-codec"
 version = "0.0.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff122577b84485b321266190b38df6f642ea8f0ca99cb6e90a927c68de76e0e1"
+source = "git+https://github.com/legra-ai/owl-xml-codec?rev=d04b1083d7c7088c5528da34860d28236c353e26#d04b1083d7c7088c5528da34860d28236c353e26"
 dependencies = [
  "iri-namespace",
  "iri-rfc3987",
@@ -886,9 +885,8 @@ dependencies = [
 
 [[package]]
 name = "rdf-turtle-codec"
-version = "0.0.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6df2623f2be4bff950b264a3cc395de590c1f94f98e2b75822c7dd0e13b54ed8"
+version = "0.0.3"
+source = "git+https://github.com/legra-ai/rdf-turtle-codec?rev=33b18feb67085b39a90814b92cff69a56eed682d#33b18feb67085b39a90814b92cff69a56eed682d"
 dependencies = [
  "iri-namespace",
  "iri-rfc3987",

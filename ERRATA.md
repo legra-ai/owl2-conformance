@@ -21,6 +21,16 @@ The case is labelled `test:profile test:RL` but its premise contains
 `ReflexiveObjectProperty`, which the OWL 2 RL grammar
 ([Profiles §4.2.5](https://www.w3.org/TR/owl2-profiles/#Axioms_3)) does not contain.
 owl-profile-validator reports `ExcludedKind(ReflexiveObjectProperty)`.
+Detection: an RL-labelled case whose ontology has a `ReflexiveObjectProperty`
+axiom.
+
+### `TestCase:WebOnt-description-logic-104` labelled OWL 2 QL
+
+The premise asserts `ClassAssertion(:Unsatisfiable _:x)` about an anonymous
+individual. [Profiles §3.2.1](https://www.w3.org/TR/owl2-profiles/#Entities_2):
+"OWL 2 QL does not support anonymous individuals" (`Individual :=
+NamedIndividual`). Detection: a QL-labelled case whose ontology has an
+assertion with an anonymous individual operand.
 
 ### `New-Feature-Keys-007` renderings disagree
 
@@ -46,7 +56,8 @@ lists "irreflexive properties (IrreflexiveObjectProperty)" among the OWL 2 QL
 features, but the normative QL grammar (§3.2.5 and §6.2) omits
 `IrreflexiveObjectProperty`. owl-profile-validator deliberately abstains on
 this form for QL (see its README); the approved test follows the grammar and
-labels the case not-QL.
+labels the case not-QL. Detection: a case labelled not-QL whose ontology has
+an `IrreflexiveObjectProperty` axiom.
 
 ## Limits of a concrete syntax
 

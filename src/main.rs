@@ -10,6 +10,7 @@ mod error;
 mod frame_order;
 mod graph;
 mod label;
+mod label_erratum;
 mod manchester_limit;
 mod manifest;
 mod mapping;
