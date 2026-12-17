@@ -17,7 +17,7 @@ owl-manchester-codec = "0.0.4"
 # Released 0.0.21 predates the whole-graph reverse mapping (#44, #46, #47,
 # #54, #55), the forward mappings of equivalence, equality and property
 # relations (#58, #61, #64) and the OWL 1 DL class constructors (#60, #62).
-owl-rdf-mapping = { git = "https://github.com/legra-ai/owl-rdf-mapping", rev = "517c543e6485b3f0573206adfa527ee96800f80e" }
+owl-rdf-mapping = { git = "https://github.com/legra-ai/owl-rdf-mapping", rev = "ddd937960b2ea187205aa0be95e092897571df31" }
 rdf-xml-codec = "0.0.9"
 # Statement groups that keep equal blank labels of different scopes apart
 # (legra-ai/rdf-turtle-codec#34) are not in crates.io 0.0.4.

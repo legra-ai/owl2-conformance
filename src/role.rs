@@ -89,8 +89,22 @@ impl RoleDocuments {
             .iter()
             .find(|(syntax, _)| *syntax == Syntax::RdfXml)
         {
-            return match self.remapped(Syntax::RdfXml, borrowed).await {
-                Some(ontology) => Normative::Borrowing(failure.clone(), Box::new(ontology)),
+            let repaired = match failure {
+                MappingFailure::MissingOntologyHeader => self
+                    .headed(Syntax::RdfXml)
+                    .await
+                    .map(|ontology| (ontology, Erratum::DlLabelWithoutOntologyHeader)),
+                _ => self
+                    .remapped(Syntax::RdfXml, borrowed)
+                    .await
+                    .map(|ontology| (ontology, Erratum::RdfRenderingBorrowsDeclarations)),
+            };
+            return match repaired {
+                Some((ontology, erratum)) => Normative::Explained {
+                    failure: failure.clone(),
+                    ontology: Box::new(ontology),
+                    erratum,
+                },
                 None => Normative::NotDl(failure.clone()),
             };
         }
@@ -127,6 +141,16 @@ impl RoleDocuments {
             ontology.add_axiom(declaration.clone());
         }
         Some(ontology)
+    }
+
+    /// The graph of `syntax` mapped once an anonymous ontology header is
+    /// added to it.
+    async fn headed(&self, syntax: Syntax) -> Option<ParsedOntology> {
+        let (_, graph) = self
+            .graphs
+            .iter()
+            .find(|(candidate, _)| *candidate == syntax)?;
+        graph.with_ontology_header().to_ontology().await.ok()
     }
 
     /// Whether the unmapped `syntax` rendering maps with the declarations of

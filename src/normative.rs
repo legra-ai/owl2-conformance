@@ -14,9 +14,13 @@ pub(crate) enum Normative {
     /// rendering available.
     Ontology(Box<ParsedOntology>),
     /// The RDF/XML graph does not map on its own (so it is not OWL 2 DL),
-    /// but maps with declarations borrowed from the premise or another
-    /// rendering of the role.
-    Borrowing(MappingFailure, Box<ParsedOntology>),
+    /// but maps once the documented `erratum` is repaired: declarations
+    /// borrowed from elsewhere, or a missing ontology header.
+    Explained {
+        failure: MappingFailure,
+        ontology: Box<ParsedOntology>,
+        erratum: Erratum,
+    },
     /// The RDF graph does not map to an OWL 2 DL ontology (Mapping §3), so
     /// the document is in OWL 2 Full only.
     NotDl(MappingFailure),
@@ -32,7 +36,7 @@ impl Normative {
     pub(crate) fn verdict(&self, label: Label) -> Verdict {
         match self {
             Self::Ontology(ontology) => ontology.verdict(label),
-            Self::NotDl(failure) | Self::Borrowing(failure, _) => {
+            Self::NotDl(failure) | Self::Explained { failure, .. } => {
                 Verdict::Excluded(format!("not an OWL 2 DL ontology document: {failure}"))
             }
             Self::Unread | Self::Erratum(_) => {
@@ -59,11 +63,13 @@ impl Normative {
         }
     }
 
-    /// The verdict when borrowed declarations type the RDF/XML graph;
-    /// `None` when nothing is borrowed.
-    pub(crate) fn borrowed_verdict(&self, label: Label) -> Option<Verdict> {
+    /// The verdict and erratum once the erratum is repaired; `None` when
+    /// nothing needed repair.
+    pub(crate) fn explained_verdict(&self, label: Label) -> Option<(Verdict, Erratum)> {
         match self {
-            Self::Borrowing(_, ontology) => Some(ontology.verdict(label)),
+            Self::Explained {
+                ontology, erratum, ..
+            } => Some((ontology.verdict(label), *erratum)),
             _ => None,
         }
     }

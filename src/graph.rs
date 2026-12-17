@@ -2,7 +2,15 @@
 
 use std::collections::HashMap;
 
-use rdf_structural_model::{Subject, Term, Triple};
+use iri_rfc3987::Iri;
+use rdf_structural_model::{BlankNodeId, Subject, Term, Triple};
+
+use crate::vocabulary::RDF_TYPE;
+
+/// The scope of the header blank node an erratum check adds.
+const HEADER_SCOPE: &str = "urn:owl2-conformance:added-header";
+/// `owl:Ontology`.
+const OWL_ONTOLOGY: &str = "http://www.w3.org/2002/07/owl#Ontology";
 
 /// The triples of one document.
 ///
@@ -22,6 +30,23 @@ impl Graph {
 
     pub(crate) fn triples(&self) -> &[Triple] {
         &self.triples
+    }
+
+    /// This graph with an anonymous ontology header added.
+    pub(crate) fn with_ontology_header(&self) -> Self {
+        let mut headed = self.clone();
+        headed.insert(Triple::new(
+            Subject::BlankNode(
+                BlankNodeId::try_new(
+                    Iri::parse_owned(HEADER_SCOPE.to_owned()).expect("valid scope IRI"),
+                    "header".to_owned(),
+                )
+                .expect("valid blank node label"),
+            ),
+            Iri::parse_owned(RDF_TYPE.to_owned()).expect("valid rdf:type IRI"),
+            Term::Iri(Iri::parse_owned(OWL_ONTOLOGY.to_owned()).expect("valid owl:Ontology IRI")),
+        ));
+        headed
     }
 
     /// The least shape that occurs a different number of times in `other`,
