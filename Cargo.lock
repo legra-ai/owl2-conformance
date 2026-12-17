@@ -632,7 +632,7 @@ dependencies = [
 [[package]]
 name = "owl-rdf-mapping"
 version = "0.0.22"
-source = "git+https://github.com/legra-ai/owl-rdf-mapping?rev=ddd937960b2ea187205aa0be95e092897571df31#ddd937960b2ea187205aa0be95e092897571df31"
+source = "git+https://github.com/legra-ai/owl-rdf-mapping?rev=0a4745b63c8d57096de37ab57c06c14dcd046ec9#0a4745b63c8d57096de37ab57c06c14dcd046ec9"
 dependencies = [
  "async-fs-io",
  "blake3",
@@ -904,8 +904,9 @@ dependencies = [
 
 [[package]]
 name = "rdf-turtle-codec"
-version = "0.0.4"
-source = "git+https://github.com/legra-ai/rdf-turtle-codec?rev=4563a5a0a880191f71d35520d434317f5ea49fdb#4563a5a0a880191f71d35520d434317f5ea49fdb"
+version = "0.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bbea7bebd567093493a2a2dc4ff1d6b452d3ca02c3a6a2b55a097267a54b3e9f"
 dependencies = [
  "iri-namespace",
  "iri-rfc3987",

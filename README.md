@@ -16,13 +16,18 @@ For every approved case and every ontology role (premise, conclusion,
 non-conclusion, input):
 
 - **(a)** every provided rendering parses with our reader for its syntax;
-- **(b)** all renderings of a role give the same structural ontology. Every
-  RDF rendering is reverse-mapped as a whole graph (OWL 2 Mapping §3) by
-  owl-rdf-mapping's indexed `DocumentReader`, and the other renderings are
-  compared with the normative RDF/XML one. Anonymous individuals are local to
-  their document, so axiom sets are compared modulo a bijective renaming of
-  them. A role with a single rendering has nothing to compare and is listed
-  as not applicable;
+- **(b)** all renderings of a role give the same structural ontology,
+  reported per syntax. Every RDF rendering is reverse-mapped as a whole graph
+  (OWL 2 Mapping §3) by owl-rdf-mapping's indexed `DocumentReader`, and the
+  other renderings are compared with the normative RDF/XML one. The corpus
+  renders ontologies only in Functional-Style and RDF/XML, so each Functional
+  ontology is also written in OWL/XML, Manchester and Turtle and read back
+  (the Turtle graph reverse-mapped): every syntax is compared with the
+  normative mapping. A written rendering that reproduces its Functional
+  source inherits that source's documented erratum. Anonymous individuals
+  are local to their document, so axiom sets are compared modulo a bijective
+  renaming of them. A role with a single rendering has nothing to compare and
+  is listed as not applicable;
 - **(c)** each writer round-trips the role's reference ontology (the mapped
   RDF/XML rendering, or else the first rendering read): Functional, OWL/XML
   and Manchester write it and must read back the same axioms; RDF/XML and

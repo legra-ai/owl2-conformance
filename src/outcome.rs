@@ -26,8 +26,9 @@ pub(crate) const IMPORTS_UNRESOLVED: &str =
 pub(crate) struct CaseOutcome {
     /// (a) every provided rendering parses.
     pub(crate) parses: Vec<(OntologyRole, Syntax, Check)>,
-    /// (b) all renderings of one role give the same structural ontology.
-    pub(crate) agreements: Vec<(OntologyRole, Check)>,
+    /// (b) each rendering of one role gives the structural ontology of the
+    /// role's reference rendering.
+    pub(crate) agreements: Vec<(OntologyRole, Syntax, Check)>,
     /// (c) each writer round-trips the ontology or graph.
     pub(crate) round_trips: Vec<(OntologyRole, Syntax, Check)>,
     /// (d) the validator verdict matches the label.

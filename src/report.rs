@@ -46,7 +46,7 @@ impl fmt::Display for Tally {
 pub(crate) struct Report {
     cases: usize,
     parses: BTreeMap<Syntax, Tally>,
-    agreement: Tally,
+    agreements: BTreeMap<Syntax, Tally>,
     round_trips: BTreeMap<Syntax, Tally>,
     verdicts: BTreeMap<Label, Tally>,
     failures: Vec<(TestCaseId, String)>, // bounded: one line per failing check of the fixed corpus
@@ -62,9 +62,11 @@ impl Report {
             self.parses.entry(*syntax).or_default().add(check);
             self.record(id, check, || format!("(a) {syntax} {role}"));
         }
-        for (role, check) in &outcome.agreements {
-            self.agreement.add(check);
-            self.record(id, check, || format!("(b) {role}"));
+        for (role, syntax, check) in &outcome.agreements {
+            if !matches!(check, Check::NotApplicable(_)) {
+                self.agreements.entry(*syntax).or_default().add(check);
+            }
+            self.record(id, check, || format!("(b) {syntax} {role}"));
         }
         for (role, syntax, check) in &outcome.round_trips {
             self.round_trips.entry(*syntax).or_default().add(check);
@@ -104,9 +106,11 @@ impl Report {
         }
         let _ = writeln!(
             out,
-            "\n## (b) Renderings agree\n\n| All roles | {} |",
-            self.agreement
+            "\n## (b) Renderings agree with the reference, per syntax\n\n| Rendering | Result |\n| --- | --- |"
         );
+        for (syntax, tally) in &self.agreements {
+            let _ = writeln!(out, "| {syntax} | {tally} |");
+        }
         let _ = writeln!(
             out,
             "\n## (c) Writer round trip, per syntax\n\n| Writer | Result |\n| --- | --- |"

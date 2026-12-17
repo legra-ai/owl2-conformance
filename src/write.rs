@@ -52,6 +52,12 @@ impl WriteFailure {
         }
     }
 
+    /// Whether the writer failed only because its reader stopped reading:
+    /// the reader's failure is then the cause.
+    pub(crate) fn is_closed_pipe(&self) -> bool {
+        self.message.contains("BrokenPipe")
+    }
+
     pub(crate) fn message(&self) -> &str {
         &self.message
     }
@@ -95,11 +101,14 @@ impl Syntax {
         declarations: &ImportedDeclarations,
     ) -> RoundTrip {
         let (sink, source) = duplex(PIPE_BYTES);
-        let roles = PropertyRoles::of(ontology);
+        let roles = PropertyRoles::of_closure(ontology, declarations.axioms());
         let write = self.write(ontology, sink, scope.blank_scope(), mapping_scope);
         let read = self.read(source, scope, &roles);
         let (written, read) = tokio::join!(write, read);
         let (expected, actual) = match (written, read) {
+            (Err(error), Err(read)) if error.is_closed_pipe() => {
+                return RoundTrip::ReadFailed(read);
+            }
             (Err(error), _) => return RoundTrip::WriteFailed(error),
             (Ok(_), Err(error)) => return RoundTrip::ReadFailed(error),
             (Ok(expected), Ok(actual)) => (expected, actual),
@@ -149,6 +158,7 @@ impl Syntax {
         let read = self.read(source, scope, &roles);
         let (written, read) = tokio::join!(write, read);
         match (written, read) {
+            (Err(error), Err(read)) if error.is_closed_pipe() => RoundTrip::ReadFailed(read),
             (Err(error), _) => RoundTrip::WriteFailed(error),
             (Ok(_), Err(error)) => RoundTrip::ReadFailed(error),
             (Ok(expected), Ok(actual)) => RoundTrip::Written {

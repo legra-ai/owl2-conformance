@@ -65,10 +65,21 @@ impl PropertyRoles {
     /// which every OWL 2 ontology declares implicitly (Structural
     /// Specification §5.8, Table 5).
     pub(crate) fn of(ontology: &ParsedOntology) -> Self {
-        let declared = ontology.axioms().iter().filter_map(|axiom| match axiom {
-            Axiom::Declaration { entity, .. } => Some(entity.clone()),
-            _ => None,
-        });
+        Self::of_closure(ontology, &[])
+    }
+
+    /// The declared entities of `ontology` and the `imported` declarations
+    /// of its imports closure (Structural Specification §3.4), plus the
+    /// built-in entities.
+    pub(crate) fn of_closure(ontology: &ParsedOntology, imported: &[Axiom]) -> Self {
+        let declared = ontology
+            .axioms()
+            .iter()
+            .chain(imported)
+            .filter_map(|axiom| match axiom {
+                Axiom::Declaration { entity, .. } => Some(entity.clone()),
+                _ => None,
+            });
         let built_in = BuiltInEntity::ALL.into_iter().map(BuiltInEntity::entity);
         let roles = declared
             .chain(built_in)
