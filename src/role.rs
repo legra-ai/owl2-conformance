@@ -1,5 +1,7 @@
 //! The documents parsed from one role of a test case, and check (b).
 
+use owl_structural_model::Axiom;
+
 use crate::erratum::Erratum;
 use crate::graph::Graph;
 use crate::imports::ImportedDeclarations;
@@ -70,14 +72,19 @@ impl RoleDocuments {
     }
 
     /// The ontology profile verdicts are taken on: the normative RDF/XML
-    /// rendering, or the first rendering when the role has no RDF/XML.
-    pub(crate) fn into_normative(self) -> Normative {
+    /// rendering, or the first rendering when the role has no RDF/XML. An
+    /// RDF/XML graph that maps only with `borrowed` declarations (from the
+    /// premise or this role's other renderings) is marked as borrowing.
+    pub(crate) async fn into_normative(self, borrowed: &ImportedDeclarations) -> Normative {
         if let Some((_, failure)) = self
             .unmapped
-            .into_iter()
+            .iter()
             .find(|(syntax, _)| *syntax == Syntax::RdfXml)
         {
-            return Normative::NotDl(failure);
+            return match self.remapped(Syntax::RdfXml, borrowed).await {
+                Some(ontology) => Normative::Borrowing(failure.clone(), Box::new(ontology)),
+                None => Normative::NotDl(failure.clone()),
+            };
         }
         let position = self
             .ontologies
@@ -92,12 +99,55 @@ impl RoleDocuments {
             })
     }
 
+    /// The graph of `syntax` mapped with `borrowed` declarations and those
+    /// of this role's other renderings.
+    async fn remapped(
+        &self,
+        syntax: Syntax,
+        borrowed: &ImportedDeclarations,
+    ) -> Option<ParsedOntology> {
+        let (_, graph) = self
+            .graphs
+            .iter()
+            .find(|(candidate, _)| *candidate == syntax)?;
+        let mut declarations = borrowed.clone();
+        for (_, ontology) in &self.ontologies {
+            declarations.add(ontology);
+        }
+        let mut ontology = graph.to_ontology_with(&declarations).await.ok()?;
+        for declaration in declarations.axioms() {
+            ontology.add_axiom(declaration.clone());
+        }
+        Some(ontology)
+    }
+
+    /// Whether the unmapped `syntax` rendering maps with the declarations of
+    /// the other renderings and then lacks nothing else.
+    async fn omits_declarations(&self, syntax: Syntax) -> bool {
+        let Some(remapped) = self
+            .remapped(syntax, &ImportedDeclarations::default())
+            .await
+        else {
+            return false;
+        };
+        self.ontologies.iter().all(|(_, other)| {
+            remapped.axioms_absent_from(other).is_empty()
+                && other
+                    .axioms_absent_from(&remapped)
+                    .iter()
+                    .all(|axiom| matches!(axiom, Axiom::Declaration { .. }))
+        })
+    }
+
     /// (b): every rendering gives the structural ontology of the reference.
     pub(crate) async fn agreement(&self) -> Check {
         if self.ontologies.len() + self.unmapped.len() < 2 {
             return Check::NotApplicable("single rendering, nothing to compare");
         }
         if let Some((syntax, failure)) = self.unmapped.first() {
+            if self.omits_declarations(*syntax).await {
+                return Check::Erratum(Erratum::RenderingOmitsDeclaration);
+            }
             return Check::Fail(format!("{syntax} does not map to OWL: {failure}"));
         }
         let Some((reference_syntax, reference)) = self.reference() else {

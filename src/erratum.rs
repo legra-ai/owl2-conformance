@@ -36,9 +36,14 @@ pub(crate) enum Erratum {
     /// anonymous individual, which OWL 2 Profiles (2012) §3.2.1 excludes
     /// ("OWL 2 QL does not support anonymous individuals").
     QlLabelWithAnonymousIndividual,
-    /// A rendering lacks declarations that the normative RDF/XML rendering
-    /// of the same ontology has (`New-Feature-Keys-007` non-conclusion).
+    /// Two renderings of one ontology disagree on declarations: one lacks
+    /// declarations the other has (`New-Feature-Keys-007` non-conclusion,
+    /// `New-Feature-ObjectPropertyChain-001` conclusion).
     RenderingOmitsDeclaration,
+    /// The labels hold only when the RDF/XML rendering is typed with
+    /// declarations of the premise or of another rendering: on its own the
+    /// graph is not OWL 2 DL (Mapping §3.1.3).
+    RdfRenderingBorrowsDeclarations,
     /// A rendering has an axiom whose main triple the normative RDF/XML
     /// rendering of the same ontology lacks (`New-Feature-Keys-007` premise).
     RenderingAddsAxiom,
@@ -100,7 +105,10 @@ impl fmt::Display for Erratum {
                 "OWL 2 Profiles 2012 lists QL irreflexivity in §3.1 but its grammar omits it; validator abstains"
             }
             Self::RenderingOmitsDeclaration => {
-                "a rendering omits a declaration its normative RDF/XML rendering has"
+                "two renderings of one ontology disagree on its declarations"
+            }
+            Self::RdfRenderingBorrowsDeclarations => {
+                "an RDF/XML rendering needs declarations of its premise or another rendering to be OWL 2 DL"
             }
             Self::RenderingAddsAxiom => {
                 "a rendering has an axiom its normative RDF/XML rendering lacks"

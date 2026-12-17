@@ -47,6 +47,21 @@ rendering adds forward-maps to a ground main triple (`:Man rdfs:subClassOf
 Profile verdicts are taken on the normative RDF/XML renderings, so they are
 not affected.
 
+### RDF/XML renderings that rely on declarations made elsewhere
+
+The RDF/XML conclusion of `New-Feature-ObjectPropertyChain-001` is
+`:Stewie :hasAunt :Carol` without declaring `:hasAunt`, which its
+Functional-Style conclusion declares. The RDF/XML conclusions of
+`New-Feature-ObjectPropertyChain-BJP-003` and `Chain2trans` use a property
+that only their premise declares. OWL 2 Conformance parses each ontology of a
+test on its own, and the reverse mapping can only type a property from a
+declaration (Mapping §3.1.3), so these graphs alone are not OWL 2 DL although
+the cases are labelled DL. Detection: the graph's refused roots all map once
+the declarations of the premise and of the role's other renderings are
+supplied, the renderings then differ only by those declarations (check b),
+and only with them do the verdicts match the labels (check d). The verdict
+itself stays "not OWL 2 DL"; the erratum explains the disagreement.
+
 ## A conflict inside the Recommendation
 
 ### OWL 2 QL and irreflexive properties (`New-Feature-IrreflexiveProperty-001`)

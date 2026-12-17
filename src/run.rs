@@ -30,6 +30,7 @@ impl TestCase {
         let closure = imports.as_ref().unwrap_or(&unresolved);
         // bounded: at most four roles per case
         let mut structural: Vec<Normative> = Vec::new();
+        let mut borrowed = closure.declarations().clone();
         for role in [
             OntologyRole::Premise,
             OntologyRole::Input,
@@ -55,7 +56,13 @@ impl TestCase {
                 &mut outcome,
             )
             .await?;
-            structural.push(documents.into_normative().with_imports(closure));
+            let normative = documents.into_normative(&borrowed).await;
+            if role == OntologyRole::Premise
+                && let Some(premise) = normative.ontology()
+            {
+                borrowed.add(premise);
+            }
+            structural.push(normative.with_imports(closure));
         }
         if let Err(ImportFailure::Unmapped(failure)) = &imports {
             // The axiom closure includes a graph that is not OWL 2 DL.
@@ -68,6 +75,25 @@ impl TestCase {
             ));
         }
         Ok(outcome)
+    }
+
+    /// Whether the verdict matches the label once borrowed declarations
+    /// type the RDF/XML graphs that do not map on their own.
+    fn borrowing_agrees(ontologies: &[Normative], label: Label, expected: bool) -> bool {
+        if ontologies
+            .iter()
+            .all(|role| role.borrowed_verdict(label).is_none())
+        {
+            return false;
+        }
+        let member = |role: &Normative| {
+            matches!(
+                role.borrowed_verdict(label)
+                    .unwrap_or_else(|| role.verdict(label)),
+                Verdict::Member
+            )
+        };
+        ontologies.iter().all(member) == expected
     }
 
     fn scope(&self, role: OntologyRole) -> Result<DocumentScope, HarnessError> {
@@ -169,6 +195,9 @@ impl TestCase {
         }
         if actual == expected {
             return Check::Pass;
+        }
+        if Self::borrowing_agrees(ontologies, label, expected) {
+            return Check::Erratum(Erratum::RdfRenderingBorrowsDeclarations);
         }
         if let Some(erratum) = Erratum::of_label(ontologies, label, expected) {
             return Check::Erratum(erratum);

@@ -153,13 +153,15 @@ impl ImportClosure {
 
 /// Declarations made in imported ontologies, served to the reverse mapping
 /// of an importing document (Mapping §3.1.3).
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub(crate) struct ImportedDeclarations {
     kinds: HashMap<String, DeclaredKinds>, // bounded: a handful of small documents
+    axioms: Vec<Axiom>,                    // bounded: a handful of small documents
 }
 
 impl ImportedDeclarations {
-    fn add(&mut self, ontology: &ParsedOntology) {
+    /// Add every declaration of `ontology`.
+    pub(crate) fn add(&mut self, ontology: &ParsedOntology) {
         for axiom in ontology.axioms() {
             if let Axiom::Declaration { entity, .. } = axiom {
                 let kinds = self
@@ -167,8 +169,16 @@ impl ImportedDeclarations {
                     .entry(entity.iri().as_str().to_owned())
                     .or_default();
                 *kinds = kinds.with(entity.kind());
+                self.axioms.push(axiom.clone());
             }
         }
+    }
+}
+
+impl ImportedDeclarations {
+    /// The declaration axioms served.
+    pub(crate) fn axioms(&self) -> &[Axiom] {
+        &self.axioms
     }
 }
 
