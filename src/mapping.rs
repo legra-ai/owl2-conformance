@@ -6,12 +6,12 @@ use std::fmt;
 
 use owl_rdf_mapping::index::{IndexedGraph, MemoryQuadIndexWriter, QuadIndexWriter as _};
 use owl_rdf_mapping::{
-    CancellationToken, DocumentDeclarations, DocumentItem, DocumentReader, HeaderItem, Limits,
-    MappingError,
+    CancellationToken, DocumentItem, DocumentReader, HeaderItem, Limits, MappingError,
 };
 use rdf_structural_model::{GraphName, Quad, Triple};
 
 use crate::graph::{Graph, TripleText};
+use crate::imports::ImportedDeclarations;
 use crate::ontology::ParsedOntology;
 
 /// Why a graph did not map to an ontology.
@@ -82,9 +82,36 @@ impl ParsedOntology {
 }
 
 impl Graph {
-    /// Index this document graph and reverse-map it, pulling one document
-    /// entry at a time. The document is its own declaration context.
+    /// Reverse-map this graph; the document is its own declaration context.
     pub(crate) async fn to_ontology(&self) -> Result<ParsedOntology, MappingFailure> {
+        self.to_ontology_with(&ImportedDeclarations::default())
+            .await
+    }
+
+    /// Reverse-map this graph; `declarations` were made in its imports
+    /// closure.
+    pub(crate) async fn to_ontology_with(
+        &self,
+        declarations: &ImportedDeclarations,
+    ) -> Result<ParsedOntology, MappingFailure> {
+        let (ontology, refusals) = self.map_items(declarations).await?;
+        refusals.into_result(ontology)
+    }
+
+    /// Every item the mapping accepts, even where it refuses other roots.
+    pub(crate) async fn accepted_items(
+        &self,
+        declarations: &ImportedDeclarations,
+    ) -> Result<ParsedOntology, MappingFailure> {
+        Ok(self.map_items(declarations).await?.0)
+    }
+
+    /// Index this document graph and reverse-map it, pulling one document
+    /// entry at a time.
+    async fn map_items(
+        &self,
+        declarations: &ImportedDeclarations,
+    ) -> Result<(ParsedOntology, Refusals), MappingFailure> {
         let backend = |error: &dyn fmt::Debug| MappingFailure::Backend(format!("{error:?}"));
         // bounded: one W3C test document; the reference index sorts in memory.
         let mut writer = MemoryQuadIndexWriter::default();
@@ -95,7 +122,7 @@ impl Graph {
         let index = writer.seal().await.map_err(|e| backend(&e))?;
         let graph = IndexedGraph::new(&index, GraphName::Default);
         let (limits, cancellation) = (Limits::default(), CancellationToken::default());
-        let mut reader = DocumentReader::new(&graph, &DocumentDeclarations, &limits, &cancellation);
+        let mut reader = DocumentReader::new(&graph, declarations, &limits, &cancellation);
         let mut ontology = ParsedOntology::default();
         let mut refusals = Refusals::default();
         while let Some(entry) = reader.next().await.map_err(|e| backend(&e))? {
@@ -104,6 +131,6 @@ impl Graph {
                 (root, Err(error)) => refusals.add(root, error),
             }
         }
-        refusals.into_result(ontology)
+        Ok((ontology, refusals))
     }
 }

@@ -17,25 +17,25 @@ Columns: pass / total | fail | erratum | blocked
 
 | Writer | Result |
 | --- | --- |
-| Functional | 308 / 308 | 0 | 0 | 0 |
-| OWL/XML | 308 / 308 | 0 | 0 | 0 |
+| Functional | 309 / 309 | 0 | 0 | 0 |
+| OWL/XML | 309 / 309 | 0 | 0 | 0 |
 | RDF/XML | 360 / 486 | 126 | 0 | 0 |
 | Turtle | 360 / 486 | 126 | 0 | 0 |
-| Manchester | 192 / 308 | 0 | 116 | 0 |
+| Manchester | 192 / 309 | 0 | 117 | 0 |
 
 ## (d) Profile verdicts, per label
 
 | Label | Result |
 | --- | --- |
-| DL | 237 / 355 | 95 | 20 | 3 |
-| EL | 297 / 355 | 35 | 20 | 3 |
-| QL | 305 / 355 | 25 | 22 | 3 |
-| RL | 299 / 355 | 32 | 21 | 3 |
+| DL | 238 / 355 | 97 | 20 | 0 |
+| EL | 300 / 355 | 35 | 20 | 0 |
+| QL | 308 / 355 | 25 | 22 | 0 |
+| RL | 302 / 355 | 32 | 21 | 0 |
 
 ## Errata (see ERRATA.md)
 
 - 116: test document redeclares a standard prefix (forbidden by OWL 2 Syntax 2012 §3.7)
-- 110: Manchester entity frames declare their entity (syntax limit)
+- 111: Manchester entity frames declare their entity (syntax limit)
 - 5: Manchester syntax cannot express a general class axiom (syntax limit)
 - 1: Manchester syntax cannot frame an annotation about an IRI of unknown kind (syntax limit)
 - 1: test labels RL but uses ReflexiveObjectProperty (excluded by OWL 2 Profiles 2012 §4.2.5)
@@ -46,7 +46,6 @@ Columns: pass / total | fail | erratum | blocked
 
 ## Blocked checks
 
-- 12: imports closure needs the case's imported RDF/XML ontologies
 
 ## Not applicable (not counted)
 
@@ -485,6 +484,8 @@ Columns: pass / total | fail | erratum | blocked
 - `TestCase-3AWebOnt-2DequivalentProperty-2D004` (c) Turtle writer conclusion: write: Mapping(Unsupported("axiom outside supported mapping slice")) on EquivalentObjectProperties(<http://www.w3.org/2002/03owlt/equivalentProperty/premises004#p> <http://www.w3.org/2002/03owlt/equivalentProperty/premises004#q>)
 - `TestCase-3AWebOnt-2DmaxCardinality-2D001` (c) RDF/XML writer premise: write: Mapping(Unsupported("axiom outside supported mapping slice")) on DifferentIndividuals(<http://www.w3.org/2002/03owlt/maxCardinality/inconsistent001#ob1> <http://www.w3.org/2002/03owlt/maxCardinality/inconsistent001#ob2>)
 - `TestCase-3AWebOnt-2DmaxCardinality-2D001` (c) Turtle writer premise: write: Mapping(Unsupported("axiom outside supported mapping slice")) on DifferentIndividuals(<http://www.w3.org/2002/03owlt/maxCardinality/inconsistent001#ob1> <http://www.w3.org/2002/03owlt/maxCardinality/inconsistent001#ob2>)
+- `TestCase-3AWebOnt-2Dmiscellaneous-2D001` (d) DL: DL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 63 root(s) refused; first <http://www.w3.org/2002/03owlt/miscellaneous/consistent001> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology>: malformed or ambiguous RDF mapping: document has more than one ontology"); Excluded("not an OWL 2 DL ontology document: 26 root(
+- `TestCase-3AWebOnt-2Dmiscellaneous-2D002` (d) DL: DL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 87 root(s) refused; first <http://www.w3.org/2002/03owlt/miscellaneous/consistent002#Fruit> <http://www.w3.org/2002/07/owl#unionOf> _:0134: object property declaration required or conflicting: http://www.w3.org/2002/07/owl#unionOf"); Excluded("not an OWL 2 DL ontology document: 62 root(s) refused; first <
 - `TestCase-3AWebOnt-2DoneOf-2D001` (c) RDF/XML writer premise: write: Mapping(Unsupported("axiom outside supported mapping slice")) on EquivalentClasses(ObjectOneOf(<http://www.w3.org/2002/03owlt/oneOf/consistent001#amy> <http://www.w3.org/2002/03owlt/oneOf/consistent001#bob> <http://www.w3.org/2002/03owlt/oneOf/consistent001#caroline>) ObjectOneOf(<http://www.w3.org/2002/03owlt/oneOf/consistent001#yolanda> <http://www.w3.org/2002/
 - `TestCase-3AWebOnt-2DoneOf-2D001` (c) Turtle writer premise: write: Mapping(Unsupported("axiom outside supported mapping slice")) on EquivalentClasses(ObjectOneOf(<http://www.w3.org/2002/03owlt/oneOf/consistent001#amy> <http://www.w3.org/2002/03owlt/oneOf/consistent001#bob> <http://www.w3.org/2002/03owlt/oneOf/consistent001#caroline>) ObjectOneOf(<http://www.w3.org/2002/03owlt/oneOf/consistent001#yolanda> <http://www.w3.org/2002/0
 - `TestCase-3AWebOnt-2DoneOf-2D004` (d) DL: DL: expected true, validator says false (Excluded("not an OWL 2 DL ontology document: 2 root(s) refused; first <http://www.w3.org/2002/03owlt/oneOf/premises004#p> <http://www.w3.org/2000/01/rdf-schema#range> _:02: malformed or ambiguous RDF mapping: compound range requires rdfs:Datatype"); Member)

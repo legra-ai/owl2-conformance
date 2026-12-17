@@ -9,6 +9,7 @@ mod erratum;
 mod error;
 mod frame_order;
 mod graph;
+mod imports;
 mod label;
 mod label_erratum;
 mod manchester_limit;
@@ -65,13 +66,14 @@ async fn run() -> Result<(), HarnessError> {
     let report_path = args.next().map(PathBuf::from);
     let manifest = Manifest::load(&manifest_path).await?;
     eprintln!("manifest: {} test cases", manifest.len());
+    let catalog = manifest.catalog();
     let mut report = Report::default();
     let trace = std::env::var_os("OWL2_CONFORMANCE_TRACE").is_some();
     for case in manifest.approved() {
         if trace {
             eprintln!("case {}", case.id());
         }
-        let outcome = case.run().await?;
+        let outcome = case.run(&catalog).await?;
         report.add(case.id(), &outcome);
     }
     let markdown = report.markdown();

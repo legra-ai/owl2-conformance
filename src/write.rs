@@ -16,6 +16,7 @@ use tokio::io::{AsyncWrite, AsyncWriteExt, DuplexStream, duplex};
 use crate::axiom_text::AxiomText;
 use crate::erratum::Erratum;
 use crate::graph::Graph;
+use crate::imports::ImportedDeclarations;
 use crate::mapping::MappingFailure;
 use crate::ontology::ParsedOntology;
 use crate::rdf_write::{RdfSink, RecordingSink};
@@ -91,6 +92,7 @@ impl Syntax {
         ontology: &ParsedOntology,
         scope: &DocumentScope,
         mapping_scope: &Iri<String>,
+        declarations: &ImportedDeclarations,
     ) -> RoundTrip {
         let (sink, source) = duplex(PIPE_BYTES);
         let roles = PropertyRoles::of(ontology);
@@ -103,7 +105,7 @@ impl Syntax {
             (Ok(expected), Ok(actual)) => (expected, actual),
         };
         let actual = match actual {
-            Parsed::Graph(graph) => match graph.to_ontology().await {
+            Parsed::Graph(graph) => match graph.to_ontology_with(declarations).await {
                 Ok(ontology) => Parsed::Ontology(Box::new(ontology)),
                 Err(failure) => return RoundTrip::MappingFailed(failure),
             },

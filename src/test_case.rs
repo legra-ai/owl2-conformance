@@ -57,7 +57,10 @@ pub(crate) struct TestCase {
     species: LabelSet,
     profiles: LabelSet,
     types: Vec<String>, // bounded: a handful of rdf:type values per case
-    imports_ontologies: bool,
+    /// The manifest entries of the ontologies this case imports.
+    imported: Vec<TestCaseId>, // bounded: a handful per case
+    /// The ontology IRI of an imported-ontology entry.
+    ontology_iri: Option<String>,
     renderings: BTreeMap<(OntologyRole, Syntax), String>, // bounded: at most 4 roles x 5 syntaxes
 }
 
@@ -69,7 +72,8 @@ impl TestCase {
             species: LabelSet::default(),
             profiles: LabelSet::default(),
             types: Vec::new(),
-            imports_ontologies: false,
+            imported: Vec::new(),
+            ontology_iri: None,
             renderings: BTreeMap::new(),
         }
     }
@@ -98,8 +102,17 @@ impl TestCase {
         self.types.push(local.to_owned());
     }
 
-    pub(crate) fn mark_imports(&mut self) {
-        self.imports_ontologies = true;
+    pub(crate) fn add_imported(&mut self, entry: TestCaseId) {
+        self.imported.push(entry);
+    }
+
+    pub(crate) fn set_ontology_iri(&mut self, iri: String) {
+        self.ontology_iri = Some(iri);
+    }
+
+    /// The ontology IRI under which an imported-ontology entry is imported.
+    pub(crate) fn ontology_iri(&self) -> Option<&str> {
+        self.ontology_iri.as_deref()
     }
 
     pub(crate) fn add_rendering(&mut self, role: OntologyRole, syntax: Syntax, text: String) {
@@ -117,9 +130,9 @@ impl TestCase {
         }
     }
 
-    /// Whether the case depends on separately supplied imported ontologies.
-    pub(crate) const fn imports_ontologies(&self) -> bool {
-        self.imports_ontologies
+    /// The manifest entries of the ontologies this case imports.
+    pub(crate) fn imported(&self) -> &[TestCaseId] {
+        &self.imported
     }
 
     /// The renderings, ordered by role then syntax.
