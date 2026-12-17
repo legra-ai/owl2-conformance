@@ -155,7 +155,10 @@ impl TestCase {
 impl RoundTrip {
     fn check(&self, syntax: Syntax) -> Check {
         match self {
-            Self::WriteFailed(failure) => Check::Fail(format!("write: {}", failure.0)),
+            Self::WriteFailed(failure) => match failure.limit() {
+                Some(limit) => Check::Erratum(limit),
+                None => Check::Fail(format!("write: {}", failure.message())),
+            },
             Self::ReadFailed(failure) => Check::Fail(format!("re-read: {}", failure.0)),
             Self::MappingFailed(failure) => Check::Fail(format!("re-map: {failure}")),
             Self::Written { expected, actual } => match (expected.as_ref(), actual.as_ref()) {

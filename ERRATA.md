@@ -48,9 +48,9 @@ features, but the normative QL grammar (§3.2.5 and §6.2) omits
 this form for QL (see its README); the approved test follows the grammar and
 labels the case not-QL.
 
-## A limit of a concrete syntax
+## Limits of a concrete syntax
 
-### Manchester entity frames declare their entity (32 round trips)
+### Manchester entity frames declare their entity
 
 In Manchester Syntax every assertion about an individual is written in an
 `Individual:` frame, and a frame declares its entity. An ontology that asserts
@@ -58,3 +58,22 @@ facts about an individual without declaring it therefore gains a
 `Declaration(NamedIndividual(..))` after a Manchester round trip. Detection:
 the re-read ontology contains every original axiom, and every extra axiom is a
 declaration.
+
+### Manchester Syntax has no general class axioms
+
+A subclass axiom whose subclass is a class expression, such as
+`SubClassOf(ObjectAllValuesFrom(:r :c) :d)`, has no Manchester form: every
+`SubClassOf:` clause belongs to a named class's frame (owl-manchester-codec
+README, "Typed errors report forms that Manchester syntax cannot express").
+Detection: the writer refuses an axiom that is a `SubClassOf` with a
+non-named subclass.
+
+### Manchester annotations need a framed subject
+
+An annotation assertion is written in its subject's frame, and a frame
+header names an entity kind. When no axiom of the ontology gives the IRI a
+kind (no declaration, no assertion or subclass axiom about it), as for an
+individual used only inside `ObjectOneOf`, the assertion cannot be written.
+Detection: the writer refuses an annotation assertion whose IRI subject no
+axiom of the ontology frames. The harness writes every other annotation
+assertion right after the axiom that opens its subject's frame.

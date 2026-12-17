@@ -13,6 +13,8 @@ use rdf_turtle_codec::{RdfVersion, TurtleWriter};
 use rdf_xml_codec::Writer as RdfXmlWriter;
 use tokio::io::{AsyncWrite, AsyncWriteExt, DuplexStream, duplex};
 
+use crate::axiom_text::AxiomText;
+use crate::erratum::Erratum;
 use crate::graph::Graph;
 use crate::mapping::MappingFailure;
 use crate::ontology::ParsedOntology;
@@ -27,10 +29,39 @@ const PREFIXES: usize = 1024;
 
 /// A writer failure, rendered for the report.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct WriteFailure(pub(crate) String);
+pub(crate) struct WriteFailure {
+    message: String,
+    /// The documented limit of the target syntax that the input hit.
+    limit: Option<Erratum>,
+}
+
+impl WriteFailure {
+    pub(crate) fn new(message: String) -> Self {
+        Self {
+            message,
+            limit: None,
+        }
+    }
+
+    /// A failure explained by a documented limit of the target syntax.
+    pub(crate) fn at_limit(message: String, limit: Erratum) -> Self {
+        Self {
+            message,
+            limit: Some(limit),
+        }
+    }
+
+    pub(crate) fn message(&self) -> &str {
+        &self.message
+    }
+
+    pub(crate) const fn limit(&self) -> Option<Erratum> {
+        self.limit
+    }
+}
 
 pub(crate) fn failure(error: impl std::fmt::Debug) -> WriteFailure {
-    WriteFailure(format!("{error:?}"))
+    WriteFailure::new(format!("{error:?}"))
 }
 
 /// What the writer under test was asked to reproduce.
@@ -253,9 +284,15 @@ async fn write_manchester<W: AsyncWrite + Unpin>(
         let event = DocumentEvent::OntologyAnnotation(Box::new(annotation.clone()));
         writer.write_event(&event).await.map_err(failure)?;
     }
-    for axiom in ontology.axioms() {
+    for axiom in ontology.frame_order() {
         let event = DocumentEvent::Axiom(Box::new(axiom.clone()));
-        writer.write_event(&event).await.map_err(failure)?;
+        writer.write_event(&event).await.map_err(|error| {
+            let message = format!("{error:?} on {}", AxiomText(axiom));
+            match Erratum::manchester_limit(&error, axiom, ontology) {
+                Some(limit) => WriteFailure::at_limit(message, limit),
+                None => WriteFailure::new(message),
+            }
+        })?;
     }
     writer
         .write_event(&DocumentEvent::End)
