@@ -20,6 +20,12 @@ pub(crate) enum Erratum {
     /// Manchester Syntax entity frames declare their entity, so an
     /// ontology that uses an undeclared individual gains its declaration.
     ManchesterFrameDeclares,
+    /// Manchester Syntax has no form for a subclass axiom whose subclass is
+    /// a class expression (a general class axiom).
+    ManchesterGeneralClassAxiom,
+    /// Manchester Syntax attaches an annotation assertion to its subject's
+    /// frame, and a frame needs an entity kind that no axiom gives the IRI.
+    ManchesterUnframedAnnotation,
     /// The test labels its premise OWL 2 RL although it contains
     /// `ReflexiveObjectProperty`, which OWL 2 Profiles (2012) §4.2.5 excludes.
     RlLabelWithReflexiveProperty,
@@ -98,6 +104,12 @@ impl fmt::Display for Erratum {
             }
             Self::ManchesterFrameDeclares => {
                 "Manchester entity frames declare their entity (syntax limit)"
+            }
+            Self::ManchesterGeneralClassAxiom => {
+                "Manchester syntax cannot express a general class axiom (syntax limit)"
+            }
+            Self::ManchesterUnframedAnnotation => {
+                "Manchester syntax cannot frame an annotation about an IRI of unknown kind (syntax limit)"
             }
             Self::RlLabelWithReflexiveProperty => {
                 "test labels RL but uses ReflexiveObjectProperty (excluded by OWL 2 Profiles 2012 §4.2.5)"

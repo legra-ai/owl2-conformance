@@ -84,7 +84,7 @@ impl<W: AsyncWrite + Unpin + Send> RecordingSink<W> {
                 .map_err(failure)?;
             emit_axiom(axiom, scope, &limits, &cancel, &mut self)
                 .await
-                .map_err(|error| WriteFailure(format!("{error:?} on {}", AxiomText(axiom))))?;
+                .map_err(|error| WriteFailure::new(format!("{error:?} on {}", AxiomText(axiom))))?;
         }
         self.finish().await?;
         Ok(Expected::Ontology(Box::new(ontology.clone())))
@@ -98,7 +98,9 @@ impl<W: AsyncWrite + Unpin + Send> TripleSink for RecordingSink<W> {
         match &mut self.writer {
             RdfSink::Xml(writer) => writer.write(&triple).await.map_err(failure)?,
             RdfSink::Turtle(writer) => writer.write_triple(&triple).await.map_err(failure)?,
-            RdfSink::Finished => return Err(WriteFailure("writer already finished".to_owned())),
+            RdfSink::Finished => {
+                return Err(WriteFailure::new("writer already finished".to_owned()));
+            }
         }
         self.expected.insert(triple);
         Ok(())
