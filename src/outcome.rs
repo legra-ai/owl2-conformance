@@ -19,7 +19,7 @@ pub(crate) enum Check {
 
 /// Why a case with imported ontologies is not validated alone.
 pub(crate) const IMPORTS_UNRESOLVED: &str =
-    "imports closure needs the case's imported RDF/XML ontologies";
+    "an imported ontology is not embedded in the manifest as RDF/XML";
 
 /// All outcomes for one test case.
 #[derive(Debug, Default)]

@@ -4,6 +4,7 @@ use iri_rfc3987::Iri;
 
 use crate::erratum::Erratum;
 use crate::error::HarnessError;
+use crate::imports::{ImportCatalog, ImportClosure, ImportFailure, ImportedDeclarations};
 use crate::label::Label;
 use crate::normative::Normative;
 use crate::outcome::{CaseOutcome, Check, IMPORTS_UNRESOLVED};
@@ -16,8 +17,17 @@ use crate::write::{Expected, RoundTrip};
 
 impl TestCase {
     /// Run every check on this case.
-    pub(crate) async fn run(&self) -> Result<CaseOutcome, HarnessError> {
+    pub(crate) async fn run(
+        &self,
+        catalog: &ImportCatalog<'_>,
+    ) -> Result<CaseOutcome, HarnessError> {
         let mut outcome = CaseOutcome::default();
+        let imports = match self.imported() {
+            [] => Ok(ImportClosure::default()),
+            _ => catalog.closure(self).await,
+        };
+        let unresolved = ImportClosure::default();
+        let closure = imports.as_ref().unwrap_or(&unresolved);
         // bounded: at most four roles per case
         let mut structural: Vec<Normative> = Vec::new();
         for role in [
@@ -27,7 +37,9 @@ impl TestCase {
             OntologyRole::NonConclusion,
         ] {
             let scope = self.scope(role)?;
-            let documents = self.parse_role(role, &scope, &mut outcome).await;
+            let documents = self
+                .parse_role(role, &scope, closure.declarations(), &mut outcome)
+                .await;
             if documents.is_empty() {
                 if let Some(erratum) = documents.unreadable_erratum() {
                     structural.push(Normative::Erratum(erratum));
@@ -35,14 +47,25 @@ impl TestCase {
                 continue;
             }
             outcome.agreements.push((role, documents.agreement().await));
-            self.round_trip_role(role, &documents, &scope, &mut outcome)
-                .await?;
-            structural.push(documents.into_normative());
+            self.round_trip_role(
+                role,
+                &documents,
+                &scope,
+                closure.declarations(),
+                &mut outcome,
+            )
+            .await?;
+            structural.push(documents.into_normative().with_imports(closure));
+        }
+        if let Err(ImportFailure::Unmapped(failure)) = &imports {
+            // The axiom closure includes a graph that is not OWL 2 DL.
+            structural.push(Normative::NotDl(failure.clone()));
         }
         for label in Label::ALL {
-            outcome
-                .verdicts
-                .push((label, self.verdict_check(&structural, label)));
+            outcome.verdicts.push((
+                label,
+                self.verdict_check(&structural, imports.as_ref().err(), label),
+            ));
         }
         Ok(outcome)
     }
@@ -59,6 +82,7 @@ impl TestCase {
         &self,
         role: OntologyRole,
         scope: &DocumentScope,
+        declarations: &ImportedDeclarations,
         outcome: &mut CaseOutcome,
     ) -> RoleDocuments {
         let mut documents = RoleDocuments::default();
@@ -72,7 +96,7 @@ impl TestCase {
                 }
                 Ok(Parsed::Graph(graph)) => {
                     outcome.parses.push((role, syntax, Check::Pass));
-                    documents.add_graph(syntax, graph).await;
+                    documents.add_graph(syntax, graph, declarations).await;
                 }
                 Err(failure) => {
                     let check = match (syntax, Erratum::redeclares_standard_prefix(text)) {
@@ -94,13 +118,16 @@ impl TestCase {
         role: OntologyRole,
         documents: &RoleDocuments,
         scope: &DocumentScope,
+        declarations: &ImportedDeclarations,
         outcome: &mut CaseOutcome,
     ) -> Result<(), HarnessError> {
         let mapping =
             Iri::parse_owned(format!("urn:owl2-conformance:{}:{role}:written", self.id()))?;
         if let Some((_, ontology)) = documents.reference() {
             for syntax in Syntax::ALL {
-                let trip = syntax.round_trip(ontology, scope, &mapping).await;
+                let trip = syntax
+                    .round_trip(ontology, scope, &mapping, declarations)
+                    .await;
                 outcome.round_trips.push((role, syntax, trip.check(syntax)));
             }
         } else if let Some(graph) = documents.graph() {
@@ -114,11 +141,16 @@ impl TestCase {
 
     /// A test is in a profile when every ontology of the test is (OWL 2
     /// Conformance §2.2: premise, conclusion and non-conclusion alike).
-    fn verdict_check(&self, ontologies: &[Normative], label: Label) -> Check {
+    fn verdict_check(
+        &self,
+        ontologies: &[Normative],
+        imports: Option<&ImportFailure>,
+        label: Label,
+    ) -> Check {
         if ontologies.is_empty() {
             return Check::Fail(format!("{label}: the case has no ontology to validate"));
         }
-        if self.imports_ontologies() {
+        if imports == Some(&ImportFailure::Missing) {
             return Check::Blocked(IMPORTS_UNRESOLVED);
         }
         let expected = self.expects(label);

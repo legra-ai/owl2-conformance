@@ -34,7 +34,11 @@ non-conclusion, input):
   ontologies of the case, match the case's `test:species` / `test:profile`.
   Verdicts are taken on the normative RDF/XML rendering. An RDF graph that
   the reverse mapping refuses is not an OWL 2 DL ontology document, so it is
-  outside every profile.
+  outside every profile. Imported ontologies come from the manifest's
+  `test:importedOntology` entries: their declarations type the importing
+  document's reverse mapping, and verdicts are taken on the axiom closure.
+  Imports may be circular, so the declarations of the whole closure are
+  gathered before any document is mapped.
 
 Every reader and writer is Tokio-async; each round trip runs writer and reader
 concurrently over an 8 KiB `tokio::io::duplex` pipe, so the writer is

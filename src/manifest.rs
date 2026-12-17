@@ -11,6 +11,7 @@ use tokio::fs::File;
 use tokio::io::BufReader;
 
 use crate::error::HarnessError;
+use crate::imports::ImportCatalog;
 use crate::label::Label;
 use crate::syntax::{OntologyRole, Syntax};
 use crate::test_case::{Status, TestCase, TestCaseId};
@@ -80,6 +81,11 @@ impl Manifest {
             .filter(|case| case.status() == Status::Approved)
     }
 
+    /// The imported ontologies: every entry with an ontology IRI.
+    pub(crate) fn catalog(&self) -> ImportCatalog<'_> {
+        ImportCatalog::of(self.cases.values())
+    }
+
     /// Every test case.
     pub(crate) fn len(&self) -> usize {
         self.cases.len()
@@ -110,7 +116,12 @@ impl TestCase {
                     self.add_profile(label);
                 }
             }
-            ("importedOntology", _) => self.mark_imports(),
+            ("importedOntology", Term::Iri(entry)) => {
+                self.add_imported(TestCaseId::new(entry.as_str().to_owned()));
+            }
+            ("importedOntologyIRI", Term::Iri(iri)) => {
+                self.set_ontology_iri(iri.as_str().to_owned())
+            }
             (property, Term::Literal(literal)) => {
                 if let Some((role, syntax)) = rendering_property(property) {
                     self.add_rendering(role, syntax, literal.lexical().to_owned());

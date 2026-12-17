@@ -2,6 +2,7 @@
 
 use crate::erratum::Erratum;
 use crate::graph::Graph;
+use crate::imports::ImportedDeclarations;
 use crate::mapping::MappingFailure;
 use crate::normative::Normative;
 use crate::ontology::ParsedOntology;
@@ -25,8 +26,13 @@ impl RoleDocuments {
     }
 
     /// Keep an RDF rendering's graph and map it to OWL.
-    pub(crate) async fn add_graph(&mut self, syntax: Syntax, graph: Graph) {
-        match graph.to_ontology().await {
+    pub(crate) async fn add_graph(
+        &mut self,
+        syntax: Syntax,
+        graph: Graph,
+        declarations: &ImportedDeclarations,
+    ) {
+        match graph.to_ontology_with(declarations).await {
             Ok(ontology) => self.ontologies.push((syntax, ontology)),
             Err(failure) => self.unmapped.push((syntax, failure)),
         }

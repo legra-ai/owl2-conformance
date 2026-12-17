@@ -1,6 +1,7 @@
 //! The ontology a role's profile verdicts are taken on.
 
 use crate::erratum::Erratum;
+use crate::imports::ImportClosure;
 use crate::label::Label;
 use crate::mapping::MappingFailure;
 use crate::ontology::ParsedOntology;
@@ -33,6 +34,16 @@ impl Normative {
             Self::Unread | Self::Erratum(_) => {
                 Verdict::Undecided("no rendering could be read".to_owned())
             }
+        }
+    }
+
+    /// This role's ontology with the axioms of everything it imports.
+    pub(crate) fn with_imports(self, imports: &ImportClosure) -> Self {
+        match self {
+            Self::Ontology(ontology) if !ontology.imports().is_empty() => {
+                Self::Ontology(Box::new(imports.axiom_closure(&ontology)))
+            }
+            other => other,
         }
     }
 
