@@ -668,8 +668,9 @@ dependencies = [
 
 [[package]]
 name = "owl-xml-codec"
-version = "0.0.5"
-source = "git+https://github.com/legra-ai/owl-xml-codec?rev=d04b1083d7c7088c5528da34860d28236c353e26#d04b1083d7c7088c5528da34860d28236c353e26"
+version = "0.0.6"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "99f2174d867e58d697cf1c164f371115b44fd733a14ffe9ea21d9276b318ca42"
 dependencies = [
  "iri-namespace",
  "iri-rfc3987",

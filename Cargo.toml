@@ -12,8 +12,7 @@ description = "W3C OWL 2 Test Cases conformance harness for the Legra OWL 2 code
 # Pinned before the in-progress async re-architecture of the validator API.
 owl-profile-validator = { git = "https://github.com/legra-ai/owl-profile-validator", rev = "a0bc79375ad3f9fe2661a1a469a93605fdc736fe" }
 owl-functional-codec = "0.0.3"
-# Encoded nodeIDs for non-NCName labels and other scopes (legra-ai/owl-xml-codec#45) are not yet released.
-owl-xml-codec = { git = "https://github.com/legra-ai/owl-xml-codec", rev = "d04b1083d7c7088c5528da34860d28236c353e26" }
+owl-xml-codec = "0.0.6"
 owl-manchester-codec = "0.0.4"
 # Released 0.0.21 predates the whole-graph reverse mapping (#44, #46, #47,
 # #54, #55), the forward mappings of equivalence, equality and property
