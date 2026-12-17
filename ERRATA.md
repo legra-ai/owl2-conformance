@@ -118,3 +118,12 @@ RDF/XML graph with an ontology header types some property with
 `owl:SymmetricProperty` without `owl:ObjectProperty`. Graphs without a header
 are excluded, because they are not OWL 2 DL ontology documents for another
 reason.
+
+### DL label on a graph without an ontology header
+
+`WebOnt-I5.5-005` is labelled DL, but neither its premise nor its conclusion
+RDF/XML graph has an `owl:Ontology` header, and Mapping §3.1.2 requires
+exactly one. The graphs are therefore not OWL 2 DL ontology documents.
+Detection: the reverse mapping ends with a missing-header refusal, and once an
+anonymous header is added the graph maps and its verdicts match the labels.
+The reported verdict stays "not OWL 2 DL".

@@ -6,7 +6,7 @@ use std::fmt;
 
 use owl_rdf_mapping::index::{IndexedGraph, MemoryQuadIndexWriter, QuadIndexWriter as _};
 use owl_rdf_mapping::{
-    CancellationToken, DocumentItem, DocumentReader, HeaderItem, Limits, MappingError,
+    CancellationToken, DocumentItem, DocumentReader, HeaderItem, Limits, MappingError, ReadError,
 };
 use rdf_structural_model::{GraphName, Quad, Triple};
 
@@ -19,6 +19,8 @@ use crate::ontology::ParsedOntology;
 pub(crate) enum MappingFailure {
     /// The index or the graph reader failed, or the mapping was cancelled.
     Backend(String),
+    /// The graph has no ontology header, which Mapping §3.1.2 requires.
+    MissingOntologyHeader,
     /// Main triples the mapping refused: the first refusal and the count.
     Refused {
         root: String,
@@ -31,6 +33,7 @@ impl fmt::Display for MappingFailure {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::Backend(error) => write!(formatter, "mapping backend: {error}"),
+            Self::MissingOntologyHeader => formatter.write_str("no ontology header"),
             Self::Refused { root, error, count } => {
                 write!(formatter, "{count} root(s) refused; first {root}: {error}")
             }
@@ -125,7 +128,12 @@ impl Graph {
         let mut reader = DocumentReader::new(&graph, declarations, &limits, &cancellation);
         let mut ontology = ParsedOntology::default();
         let mut refusals = Refusals::default();
-        while let Some(entry) = reader.next().await.map_err(|e| backend(&e))? {
+        while let Some(entry) = reader.next().await.map_err(|error| match error {
+            ReadError::Mapping(MappingError::MissingOntologyHeader) => {
+                MappingFailure::MissingOntologyHeader
+            }
+            error => backend(&error),
+        })? {
             match entry.into_parts() {
                 (_, Ok(item)) => ontology.add_item(item),
                 (root, Err(error)) => refusals.add(root, error),

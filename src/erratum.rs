@@ -40,6 +40,10 @@ pub(crate) enum Erratum {
     /// declarations the other has (`New-Feature-Keys-007` non-conclusion,
     /// `New-Feature-ObjectPropertyChain-001` conclusion).
     RenderingOmitsDeclaration,
+    /// The case is labelled OWL 2 DL, but an RDF/XML graph has no
+    /// `owl:Ontology` header, so it is not an OWL 2 DL ontology document
+    /// (Mapping §3.1.2); with a header the labels hold.
+    DlLabelWithoutOntologyHeader,
     /// The case is labelled not OWL 2 DL as in OWL 1 DL, which required
     /// explicit `owl:ObjectProperty` typing; OWL 2 types the property from
     /// its characteristic (Mapping §3.1.2, Table 6).
@@ -110,6 +114,9 @@ impl fmt::Display for Erratum {
             }
             Self::RenderingOmitsDeclaration => {
                 "two renderings of one ontology disagree on its declarations"
+            }
+            Self::DlLabelWithoutOntologyHeader => {
+                "test labels DL but an RDF/XML graph has no ontology header (Mapping §3.1.2)"
             }
             Self::Owl1SpeciesLabel => {
                 "test labels not DL by OWL 1 typing; OWL 2 Mapping Table 6 types the property"

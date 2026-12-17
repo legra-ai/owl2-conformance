@@ -79,23 +79,24 @@ impl TestCase {
         Ok(outcome)
     }
 
-    /// Whether the verdict matches the label once borrowed declarations
-    /// type the RDF/XML graphs that do not map on their own.
-    fn borrowing_agrees(ontologies: &[Normative], label: Label, expected: bool) -> bool {
-        if ontologies
+    /// The erratum under which the verdict matches the label, once each
+    /// explained RDF/XML graph is repaired.
+    fn explained_erratum(
+        ontologies: &[Normative],
+        label: Label,
+        expected: bool,
+    ) -> Option<Erratum> {
+        let erratum = ontologies
             .iter()
-            .all(|role| role.borrowed_verdict(label).is_none())
-        {
-            return false;
-        }
+            .find_map(|role| role.explained_verdict(label))
+            .map(|(_, erratum)| erratum)?;
         let member = |role: &Normative| {
-            matches!(
-                role.borrowed_verdict(label)
-                    .unwrap_or_else(|| role.verdict(label)),
-                Verdict::Member
-            )
+            let verdict = role
+                .explained_verdict(label)
+                .map_or_else(|| role.verdict(label), |(verdict, _)| verdict);
+            matches!(verdict, Verdict::Member)
         };
-        ontologies.iter().all(member) == expected
+        (ontologies.iter().all(member) == expected).then_some(erratum)
     }
 
     fn scope(&self, role: OntologyRole) -> Result<DocumentScope, HarnessError> {
@@ -199,8 +200,8 @@ impl TestCase {
         if actual == expected {
             return Check::Pass;
         }
-        if Self::borrowing_agrees(ontologies, label, expected) {
-            return Check::Erratum(Erratum::RdfRenderingBorrowsDeclarations);
+        if let Some(erratum) = Self::explained_erratum(ontologies, label, expected) {
+            return Check::Erratum(erratum);
         }
         if !expected && owl1_typing {
             return Check::Erratum(Erratum::Owl1SpeciesLabel);
