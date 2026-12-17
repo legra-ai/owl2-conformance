@@ -62,6 +62,40 @@ supplied, the renderings then differ only by those declarations (check b),
 and only with them do the verdicts match the labels (check d). The verdict
 itself stays "not OWL 2 DL"; the erratum explains the disagreement.
 
+### Malformed RDF/XML graphs labelled DL
+
+Each of these graphs fails a pattern of the reverse mapping, so it is not an
+OWL 2 DL ontology document. The reported verdict stays "not OWL 2 DL". The
+harness repairs the one malformation in a copy of the graph, only to show that
+the case's labels then hold (`src/graph_repair.rs`).
+
+- **List ending in an IRI** (`New-Feature-Rational-002`, `-003`). The
+  `owl:oneOf` list of the `rdfs:Datatype` ends with `rdf:rest
+  rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#"`, the RDF
+  namespace IRI, not `rdf:nil`. Every sequence of
+  [Mapping §3, Table 3](https://www.w3.org/TR/owl2-mapping-to-rdf/#Mapping_from_RDF_Graphs_to_the_Structural_Specification)
+  ends in `rdf:nil`. The Functional-Style rendering
+  (`DataOneOf("0.5"^^xsd:decimal "1/2"^^owl:rational)`) shows that a list of
+  two literals was meant. Detection: an `rdf:rest` triple whose object is an
+  IRI other than `rdf:nil`. Repair: `rdf:nil`.
+- **Blank node typed `owl:NamedIndividual`** (`owl2-rl-anonymous-individual`).
+  The premise writes `<owl:NamedIndividual>` without `rdf:about`. Mapping
+  §3.1.2 Table 7 maps `*:x rdf:type owl:NamedIndividual` only for an IRI
+  `*:x`. An anonymous individual needs no declaration (Structural
+  Specification §5.6.2), and no other pattern consumes the triple. Detection:
+  a blank subject of `rdf:type owl:NamedIndividual`. Repair: drop that triple;
+  the property assertion about the anonymous individual remains, as the case
+  intends.
+- **Blank `owl:oneOf` without `rdf:type owl:Class`** (`owl2-rl-valid-oneof`).
+  The premise writes the enumeration as an untyped `rdf:Description`.
+  [Mapping §3.2.4, Table 13](https://www.w3.org/TR/owl2-mapping-to-rdf/#Parsing_of_Expressions)
+  maps `_:x rdf:type owl:Class . _:x owl:oneOf T(SEQ *:y1 ... *:yn)`, and the
+  type triple is part of the pattern. The OWL 1 DL forms without it (Table 18)
+  are for a named class `*:x` with `CE(*:x) ≠ ε`, never a blank node. Table 5
+  only removes redundant types and adds none. Detection: a blank subject of
+  `owl:oneOf` that has no `rdf:type` triple and whose list's first member is
+  not a literal. Repair: add `rdf:type owl:Class`.
+
 ## A conflict inside the Recommendation
 
 ### OWL 2 QL and irreflexive properties (`New-Feature-IrreflexiveProperty-001`)

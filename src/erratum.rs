@@ -55,6 +55,16 @@ pub(crate) enum Erratum {
     /// A rendering has an axiom whose main triple the normative RDF/XML
     /// rendering of the same ontology lacks (`New-Feature-Keys-007` premise).
     RenderingAddsAxiom,
+    /// The case is labelled OWL 2 DL, but a list in its RDF/XML graph ends
+    /// in an IRI other than `rdf:nil` (Mapping §3, Table 3).
+    ListEndsInIri,
+    /// The case is labelled OWL 2 DL, but its RDF/XML graph types a blank
+    /// node `owl:NamedIndividual`, a declaration only an IRI can have
+    /// (Mapping §3.1.2, Table 7).
+    BlankNamedIndividual,
+    /// The case is labelled OWL 2 DL, but a blank `owl:oneOf` class in its
+    /// RDF/XML graph lacks `rdf:type owl:Class` (Mapping §3.2.4, Table 13).
+    UntypedBlankOneOf,
 }
 
 impl Erratum {
@@ -126,6 +136,15 @@ impl fmt::Display for Erratum {
             }
             Self::RenderingAddsAxiom => {
                 "a rendering has an axiom its normative RDF/XML rendering lacks"
+            }
+            Self::ListEndsInIri => {
+                "test labels DL but an RDF/XML list ends in an IRI, not rdf:nil (Mapping §3 Table 3)"
+            }
+            Self::BlankNamedIndividual => {
+                "test labels DL but types a blank node owl:NamedIndividual (Mapping §3.1.2 Table 7)"
+            }
+            Self::UntypedBlankOneOf => {
+                "test labels DL but a blank owl:oneOf lacks rdf:type owl:Class (Mapping §3.2.4 Table 13)"
             }
         })
     }

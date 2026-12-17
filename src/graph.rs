@@ -32,6 +32,28 @@ impl Graph {
         &self.triples
     }
 
+    /// Whether `subject` has a triple with `predicate`.
+    pub(crate) fn has_outgoing(&self, subject: &Subject, predicate: &str) -> bool {
+        self.triples
+            .iter()
+            .any(|triple| triple.subject() == subject && triple.predicate().as_str() == predicate)
+    }
+
+    /// The `rdf:first` member of the list cell `head`.
+    pub(crate) fn first_member(&self, head: &Term) -> Option<&Term> {
+        const RDF_FIRST: &str = "http://www.w3.org/1999/02/22-rdf-syntax-ns#first";
+        let Term::BlankNode(cell) = head else {
+            return None;
+        };
+        self.triples
+            .iter()
+            .find(|triple| {
+                matches!(triple.subject(), Subject::BlankNode(subject) if subject == cell)
+                    && triple.predicate().as_str() == RDF_FIRST
+            })
+            .map(Triple::object)
+    }
+
     /// This graph with an anonymous ontology header added.
     pub(crate) fn with_ontology_header(&self) -> Self {
         let mut headed = self.clone();

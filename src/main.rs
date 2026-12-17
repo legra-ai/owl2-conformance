@@ -9,6 +9,7 @@ mod erratum;
 mod error;
 mod frame_order;
 mod graph;
+mod graph_repair;
 mod imports;
 mod label;
 mod label_erratum;

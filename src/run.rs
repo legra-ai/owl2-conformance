@@ -39,7 +39,7 @@ impl TestCase {
             OntologyRole::NonConclusion,
         ] {
             let scope = self.scope(role)?;
-            let documents = self
+            let mut documents = self
                 .parse_role(role, &scope, closure.declarations(), &mut outcome)
                 .await;
             if documents.is_empty() {
@@ -48,7 +48,16 @@ impl TestCase {
                 }
                 continue;
             }
-            outcome.agreements.push((role, documents.agreement().await));
+            let rendered = Iri::parse_owned(format!(
+                "urn:owl2-conformance:{}:{role}:rendered",
+                self.id()
+            ))?;
+            documents
+                .add_written(&scope, &rendered, closure.declarations())
+                .await;
+            for (syntax, check) in documents.agreements().await {
+                outcome.agreements.push((role, syntax, check));
+            }
             self.round_trip_role(
                 role,
                 &documents,

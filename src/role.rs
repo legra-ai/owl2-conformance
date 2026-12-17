@@ -1,9 +1,12 @@
-//! The documents parsed from one role of a test case, and check (b).
+//! The documents parsed from one role of a test case.
+
+mod agreement;
 
 use owl_structural_model::Axiom;
 
 use crate::erratum::Erratum;
 use crate::graph::Graph;
+use crate::graph_repair::GraphRepair;
 use crate::imports::ImportedDeclarations;
 use crate::mapping::MappingFailure;
 use crate::normative::Normative;
@@ -20,6 +23,13 @@ pub(crate) struct RoleDocuments {
     unmapped: Vec<(Syntax, MappingFailure)>, // bounded: at most five syntaxes
     /// Errata that made a rendering unreadable.
     pub(crate) errata: Vec<Erratum>, // bounded: at most five syntaxes
+    /// Renderings the harness wrote from the Functional rendering and read
+    /// back, for check (b); kept apart from the corpus renderings.
+    written: Vec<(Syntax, ParsedOntology)>, // bounded: at most five syntaxes
+    /// Renderings that could not be written or read back, with their check.
+    unwritten: Vec<(Syntax, Check)>, // bounded: at most five syntaxes
+    /// Written RDF renderings whose graph did not map back to OWL.
+    unmapped_written: Vec<(Syntax, MappingFailure)>, // bounded: at most five syntaxes
 }
 
 impl RoleDocuments {
@@ -72,7 +82,7 @@ impl RoleDocuments {
             .or_else(|| self.ontologies.first())
     }
 
-    fn rdf_xml_graph(&self) -> Option<&Graph> {
+    pub(super) fn rdf_xml_graph(&self) -> Option<&Graph> {
         self.graphs
             .iter()
             .find(|(syntax, _)| *syntax == Syntax::RdfXml)
@@ -94,10 +104,13 @@ impl RoleDocuments {
                     .headed(Syntax::RdfXml)
                     .await
                     .map(|ontology| (ontology, Erratum::DlLabelWithoutOntologyHeader)),
-                _ => self
-                    .remapped(Syntax::RdfXml, borrowed)
-                    .await
-                    .map(|ontology| (ontology, Erratum::RdfRenderingBorrowsDeclarations)),
+                _ => match self.repaired(Syntax::RdfXml).await {
+                    Some(repaired) => Some(repaired),
+                    None => self
+                        .remapped(Syntax::RdfXml, borrowed)
+                        .await
+                        .map(|ontology| (ontology, Erratum::RdfRenderingBorrowsDeclarations)),
+                },
             };
             return match repaired {
                 Some((ontology, erratum)) => Normative::Explained {
@@ -143,6 +156,18 @@ impl RoleDocuments {
         Some(ontology)
     }
 
+    /// The graph of `syntax` mapped once its documented malformation is
+    /// repaired, with the erratum naming it.
+    async fn repaired(&self, syntax: Syntax) -> Option<(ParsedOntology, Erratum)> {
+        let (_, graph) = self
+            .graphs
+            .iter()
+            .find(|(candidate, _)| *candidate == syntax)?;
+        let repair = GraphRepair::of(graph)?;
+        let ontology = repair.repaired(graph).to_ontology().await.ok()?;
+        Some((ontology, repair.erratum()))
+    }
+
     /// The graph of `syntax` mapped once an anonymous ontology header is
     /// added to it.
     async fn headed(&self, syntax: Syntax) -> Option<ParsedOntology> {
@@ -155,7 +180,7 @@ impl RoleDocuments {
 
     /// Whether the unmapped `syntax` rendering maps with the declarations of
     /// the other renderings and then lacks nothing else.
-    async fn omits_declarations(&self, syntax: Syntax) -> bool {
+    pub(super) async fn omits_declarations(&self, syntax: Syntax) -> bool {
         let Some(remapped) = self
             .remapped(syntax, &ImportedDeclarations::default())
             .await
@@ -169,37 +194,5 @@ impl RoleDocuments {
                     .iter()
                     .all(|axiom| matches!(axiom, Axiom::Declaration { .. }))
         })
-    }
-
-    /// (b): every rendering gives the structural ontology of the reference.
-    pub(crate) async fn agreement(&self) -> Check {
-        if self.ontologies.len() + self.unmapped.len() < 2 {
-            return Check::NotApplicable("single rendering, nothing to compare");
-        }
-        if let Some((syntax, failure)) = self.unmapped.first() {
-            if self.omits_declarations(*syntax).await {
-                return Check::Erratum(Erratum::RenderingOmitsDeclaration);
-            }
-            return Check::Fail(format!("{syntax} does not map to OWL: {failure}"));
-        }
-        let Some((reference_syntax, reference)) = self.reference() else {
-            return Check::NotApplicable("single rendering, nothing to compare");
-        };
-        for (syntax, other) in &self.ontologies {
-            if syntax == reference_syntax {
-                continue;
-            }
-            let Some(difference) = reference.structural_difference(other) else {
-                continue;
-            };
-            let graph = self
-                .rdf_xml_graph()
-                .filter(|_| *reference_syntax == Syntax::RdfXml);
-            if let Some(erratum) = Erratum::of_rendering(reference, other, graph).await {
-                return Check::Erratum(erratum);
-            }
-            return Check::Fail(format!("{reference_syntax} vs {syntax}: {difference}"));
-        }
-        Check::Pass
     }
 }
