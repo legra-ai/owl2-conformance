@@ -9,6 +9,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
+name = "allocator-api2"
+version = "0.2.22"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
+
+[[package]]
 name = "arrayvec"
 version = "0.7.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -272,6 +278,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "foldhash"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+
+[[package]]
 name = "fs2"
 version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -350,6 +362,11 @@ name = "hashbrown"
 version = "0.17.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
+dependencies = [
+ "allocator-api2",
+ "equivalent",
+ "foldhash",
+]
 
 [[package]]
 name = "horned-catalog"
@@ -614,14 +631,15 @@ dependencies = [
 
 [[package]]
 name = "owl-rdf-mapping"
-version = "0.0.21"
-source = "git+https://github.com/legra-ai/owl-rdf-mapping?rev=d22e77e0aac253d30b7a2b79e5bd3d4e0c3d8834#d22e77e0aac253d30b7a2b79e5bd3d4e0c3d8834"
+version = "0.0.22"
+source = "git+https://github.com/legra-ai/owl-rdf-mapping?rev=e379734539dbea95f491cb934358d4cc63516cd2#e379734539dbea95f491cb934358d4cc63516cd2"
 dependencies = [
  "async-fs-io",
  "blake3",
  "ciborium",
  "futures-core",
  "futures-util",
+ "hashbrown 0.17.2",
  "iri-rfc3987",
  "owl-structural-model",
  "rdf-structural-model",

@@ -15,9 +15,10 @@ owl-functional-codec = "0.0.3"
 # Encoded nodeIDs for non-NCName labels and other scopes (legra-ai/owl-xml-codec#45) are not yet released.
 owl-xml-codec = { git = "https://github.com/legra-ai/owl-xml-codec", rev = "d04b1083d7c7088c5528da34860d28236c353e26" }
 owl-manchester-codec = "0.0.4"
-# The whole-graph reverse mapping (QuadIndex, DocumentReader, indexed graph
-# reader: legra-ai/owl-rdf-mapping#44, #46, #47, #54, #55) is not yet released.
-owl-rdf-mapping = { git = "https://github.com/legra-ai/owl-rdf-mapping", rev = "d22e77e0aac253d30b7a2b79e5bd3d4e0c3d8834" }
+# Released 0.0.21 predates the whole-graph reverse mapping (#44, #46, #47,
+# #54, #55), the forward mappings of equivalence, equality and property
+# relations (#58, #61, #64) and the OWL 1 DL class constructors (#60, #62).
+owl-rdf-mapping = { git = "https://github.com/legra-ai/owl-rdf-mapping", rev = "e379734539dbea95f491cb934358d4cc63516cd2" }
 rdf-xml-codec = "0.0.9"
 # Blank nodes of other scopes written with encoded labels (legra-ai/rdf-turtle-codec#33) are not yet released.
 rdf-turtle-codec = { git = "https://github.com/legra-ai/rdf-turtle-codec", rev = "33b18feb67085b39a90814b92cff69a56eed682d" }
