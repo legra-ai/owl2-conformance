@@ -1,0 +1,120 @@
+//! Documented disagreements between the W3C test cases and the 2012 OWL 2
+//! Recommendations, or inherent limits of a concrete syntax. Each is
+//! detected precisely from the input; see `ERRATA.md`.
+
+use std::fmt;
+
+use owl_structural_model::Axiom;
+
+use crate::label::Label;
+use crate::ontology::{ParsedOntology, StructuralDifference};
+use crate::test_case::TestCaseId;
+
+/// A known, documented reason a check cannot pass.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub(crate) enum Erratum {
+    /// The 2009 test documents redeclare a standard prefix (`xsd:`, `owl:`,
+    /// `rdf:`, `rdfs:`), which OWL 2 Structural Specification (2012) §3.7
+    /// forbids: "it MUST NOT declare a prefix name listed in Table 2".
+    StandardPrefixRedeclared,
+    /// Manchester Syntax entity frames declare their entity, so an
+    /// ontology that uses an undeclared individual gains its declaration.
+    ManchesterFrameDeclares,
+    /// The test labels its premise OWL 2 RL although it contains
+    /// `ReflexiveObjectProperty`, which OWL 2 Profiles (2012) §4.2.5 excludes.
+    RlLabelWithReflexiveProperty,
+    /// OWL 2 Profiles (2012) §3.1 lists irreflexive properties among QL
+    /// features but the normative QL grammar (§3.2.5, §6.2) omits
+    /// `IrreflexiveObjectProperty`; owl-profile-validator abstains, the
+    /// test follows the grammar.
+    QlIrreflexiveSpecConflict,
+    /// The Functional-Style non-conclusion of `New-Feature-Keys-007` omits
+    /// `Declaration(Class(:Man))`, which its normative RDF/XML rendering has.
+    FunctionalRenderingOmitsDeclaration,
+}
+
+/// Label errata of individual test cases: (test case, label, erratum).
+const LABEL_ERRATA: [(&str, Label, Erratum); 4] = [
+    (
+        "New-2DFeature-2DReflexiveProperty-2D001",
+        Label::Rl,
+        Erratum::RlLabelWithReflexiveProperty,
+    ),
+    (
+        "New-2DFeature-2DIrreflexiveProperty-2D001",
+        Label::Ql,
+        Erratum::QlIrreflexiveSpecConflict,
+    ),
+    (
+        "New-2DFeature-2DKeys-2D007",
+        Label::Dl,
+        Erratum::FunctionalRenderingOmitsDeclaration,
+    ),
+    (
+        "New-2DFeature-2DKeys-2D007",
+        Label::El,
+        Erratum::FunctionalRenderingOmitsDeclaration,
+    ),
+];
+
+impl Erratum {
+    /// Whether an OWL 2 Functional-Style document declares a standard prefix.
+    pub(crate) fn redeclares_standard_prefix(text: &str) -> Option<Self> {
+        const STANDARD: [&str; 4] = ["rdf:", "rdfs:", "owl:", "xsd:"];
+        text.match_indices("Prefix(")
+            .map(|(start, _)| text[start + "Prefix(".len()..].trim_start())
+            .any(|rest| STANDARD.iter().any(|prefix| rest.starts_with(prefix)))
+            .then_some(Self::StandardPrefixRedeclared)
+    }
+
+    /// Whether a Manchester round trip differs only by declarations of
+    /// individuals that the original uses without declaring.
+    pub(crate) fn manchester_declarations(
+        expected: &ParsedOntology,
+        actual: &ParsedOntology,
+    ) -> Option<Self> {
+        let undeclared_only = actual.axioms().iter().all(|axiom| {
+            expected.axioms().contains(axiom) || matches!(axiom, Axiom::Declaration { .. })
+        });
+        let nothing_lost = expected
+            .axioms()
+            .iter()
+            .all(|axiom| actual.axioms().contains(axiom));
+        let same_header = matches!(
+            expected.structural_difference(actual),
+            Some(StructuralDifference::Axioms { missing: None, .. })
+        );
+        (undeclared_only && nothing_lost && same_header).then_some(Self::ManchesterFrameDeclares)
+    }
+
+    /// The listed label errata of individual test cases.
+    pub(crate) fn of_label(id: &TestCaseId, label: Label) -> Option<Self> {
+        let id = id.to_string();
+        LABEL_ERRATA
+            .iter()
+            .find(|(case, erratum_label, _)| *case == id && *erratum_label == label)
+            .map(|(_, _, erratum)| *erratum)
+    }
+}
+
+impl fmt::Display for Erratum {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        formatter.write_str(match self {
+            Self::StandardPrefixRedeclared => {
+                "test document redeclares a standard prefix (forbidden by OWL 2 Syntax 2012 §3.7)"
+            }
+            Self::ManchesterFrameDeclares => {
+                "Manchester entity frames declare their entity (syntax limit)"
+            }
+            Self::RlLabelWithReflexiveProperty => {
+                "test labels RL but uses ReflexiveObjectProperty (excluded by OWL 2 Profiles 2012 §4.2.5)"
+            }
+            Self::QlIrreflexiveSpecConflict => {
+                "OWL 2 Profiles 2012 lists QL irreflexivity in §3.1 but its grammar omits it; validator abstains"
+            }
+            Self::FunctionalRenderingOmitsDeclaration => {
+                "Functional rendering omits a declaration its normative RDF/XML rendering has"
+            }
+        })
+    }
+}
