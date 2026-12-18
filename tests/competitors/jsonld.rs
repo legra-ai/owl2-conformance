@@ -76,6 +76,9 @@ async fn score<I: Implementation>(
     score_from_rdf(implementation, from_rdf, report).await;
     if std::env::var_os("JSONLD_TRACE").is_some() {
         let name = implementation.package();
-        eprintln!("{name}: toRdf {to_rdf_elapsed:?}, total {:?}", started.elapsed());
+        eprintln!(
+            "{name}: toRdf {to_rdf_elapsed:?}, total {:?}",
+            started.elapsed()
+        );
     }
 }

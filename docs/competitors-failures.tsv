@@ -1010,6 +1010,213 @@ rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-16
 rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-reif-01.rdf
 rdfxml	rdftk_io	RDF/XML 1.2 negative syntax	rdf12-xml-tt-07
 rdfxml	rdftk_io	RDF/XML 1.2 negative syntax	rdf12-xml-tt-08
+jsonld	rdf-jsonld-codec	fromRdf round trip	#t0016
+jsonld	rdf-jsonld-codec	fromRdf round trip	#t0027
+jsonld	oxjsonld	toRdf positive evaluation	#t0118
+jsonld	oxjsonld	toRdf positive evaluation	#t0122
+jsonld	oxjsonld	toRdf positive evaluation	#t0123
+jsonld	oxjsonld	toRdf positive evaluation	#tc013
+jsonld	oxjsonld	toRdf positive evaluation	#tdi02
+jsonld	oxjsonld	toRdf positive evaluation	#tdi04
+jsonld	oxjsonld	toRdf positive evaluation	#tdi05
+jsonld	oxjsonld	toRdf positive evaluation	#tdi06
+jsonld	oxjsonld	toRdf positive evaluation	#tdi09
+jsonld	oxjsonld	toRdf positive evaluation	#tdi10
+jsonld	oxjsonld	toRdf positive evaluation	#tdi11
+jsonld	oxjsonld	toRdf positive evaluation	#tdi12
+jsonld	oxjsonld	toRdf positive evaluation	#tdi13
+jsonld	oxjsonld	toRdf positive evaluation	#te026
+jsonld	oxjsonld	toRdf positive evaluation	#te062
+jsonld	oxjsonld	toRdf positive evaluation	#te071
+jsonld	oxjsonld	toRdf positive evaluation	#te075
+jsonld	oxjsonld	toRdf positive evaluation	#te077
+jsonld	oxjsonld	toRdf positive evaluation	#te091
+jsonld	oxjsonld	toRdf positive evaluation	#tli12
+jsonld	oxjsonld	toRdf negative evaluation (rejected)	#te115
+jsonld	oxjsonld	toRdf negative evaluation (rejected)	#te116
+jsonld	oxjsonld	toRdf negative evaluation (rejected)	#ter24
+jsonld	oxjsonld	toRdf negative evaluation (rejected)	#ter32
+jsonld	oxjsonld	toRdf negative evaluation (exact error code)	#te115
+jsonld	oxjsonld	toRdf negative evaluation (exact error code)	#te116
+jsonld	oxjsonld	toRdf negative evaluation (exact error code)	#ter02
+jsonld	oxjsonld	toRdf negative evaluation (exact error code)	#ter03
+jsonld	oxjsonld	toRdf negative evaluation (exact error code)	#ter24
+jsonld	oxjsonld	toRdf negative evaluation (exact error code)	#ter32
+jsonld	oxjsonld	fromRdf round trip	#t0016
+jsonld	oxjsonld	fromRdf round trip	#t0027
+jsonld	oxjsonld	fromRdf round trip	#t0028
+jsonld	oxjsonld	fromRdf round trip	#tdi05
+jsonld	oxjsonld	fromRdf round trip	#tdi06
+jsonld	oxjsonld	fromRdf round trip	#tdi11
+jsonld	oxjsonld	fromRdf round trip	#tdi12
+jsonld	json-ld	toRdf positive evaluation	#t0118
+jsonld	json-ld	toRdf positive evaluation	#t0128
+jsonld	json-ld	toRdf positive evaluation	#tdi09
+jsonld	json-ld	toRdf positive evaluation	#tdi10
+jsonld	json-ld	toRdf positive evaluation	#tdi11
+jsonld	json-ld	toRdf positive evaluation	#tdi12
+jsonld	json-ld	toRdf positive evaluation	#tdi13
+jsonld	json-ld	toRdf positive evaluation	#te014
+jsonld	json-ld	toRdf positive evaluation	#te026
+jsonld	json-ld	toRdf positive evaluation	#te071
+jsonld	json-ld	toRdf positive evaluation	#te122
+jsonld	json-ld	toRdf positive evaluation	#tli12
+jsonld	json-ld	toRdf negative evaluation (rejected)	#te115
+jsonld	json-ld	toRdf negative evaluation (rejected)	#te116
+jsonld	json-ld	toRdf negative evaluation (rejected)	#ter02
+jsonld	json-ld	toRdf negative evaluation (rejected)	#ter03
+jsonld	json-ld	toRdf negative evaluation (rejected)	#ter24
+jsonld	json-ld	toRdf negative evaluation (rejected)	#ter32
+jsonld	json-ld	fromRdf round trip	#t0001
+jsonld	json-ld	fromRdf round trip	#t0002
+jsonld	json-ld	fromRdf round trip	#t0003
+jsonld	json-ld	fromRdf round trip	#t0004
+jsonld	json-ld	fromRdf round trip	#t0005
+jsonld	json-ld	fromRdf round trip	#t0006
+jsonld	json-ld	fromRdf round trip	#t0007
+jsonld	json-ld	fromRdf round trip	#t0008
+jsonld	json-ld	fromRdf round trip	#t0009
+jsonld	json-ld	fromRdf round trip	#t0010
+jsonld	json-ld	fromRdf round trip	#t0011
+jsonld	json-ld	fromRdf round trip	#t0012
+jsonld	json-ld	fromRdf round trip	#t0013
+jsonld	json-ld	fromRdf round trip	#t0014
+jsonld	json-ld	fromRdf round trip	#t0015
+jsonld	json-ld	fromRdf round trip	#t0016
+jsonld	json-ld	fromRdf round trip	#t0017
+jsonld	json-ld	fromRdf round trip	#t0018
+jsonld	json-ld	fromRdf round trip	#t0019
+jsonld	json-ld	fromRdf round trip	#t0020
+jsonld	json-ld	fromRdf round trip	#t0021
+jsonld	json-ld	fromRdf round trip	#t0022
+jsonld	json-ld	fromRdf round trip	#t0023
+jsonld	json-ld	fromRdf round trip	#t0024
+jsonld	json-ld	fromRdf round trip	#t0025
+jsonld	json-ld	fromRdf round trip	#t0026
+jsonld	json-ld	fromRdf round trip	#t0027
+jsonld	json-ld	fromRdf round trip	#t0028
+jsonld	json-ld	fromRdf round trip	#tdi01
+jsonld	json-ld	fromRdf round trip	#tdi02
+jsonld	json-ld	fromRdf round trip	#tdi03
+jsonld	json-ld	fromRdf round trip	#tdi04
+jsonld	json-ld	fromRdf round trip	#tdi05
+jsonld	json-ld	fromRdf round trip	#tdi06
+jsonld	json-ld	fromRdf round trip	#tdi07
+jsonld	json-ld	fromRdf round trip	#tdi08
+jsonld	json-ld	fromRdf round trip	#tdi09
+jsonld	json-ld	fromRdf round trip	#tdi10
+jsonld	json-ld	fromRdf round trip	#tdi11
+jsonld	json-ld	fromRdf round trip	#tdi12
+jsonld	json-ld	fromRdf round trip	#tjs01
+jsonld	json-ld	fromRdf round trip	#tjs02
+jsonld	json-ld	fromRdf round trip	#tjs03
+jsonld	json-ld	fromRdf round trip	#tjs04
+jsonld	json-ld	fromRdf round trip	#tjs05
+jsonld	json-ld	fromRdf round trip	#tjs06
+jsonld	json-ld	fromRdf round trip	#tjs07
+jsonld	json-ld	fromRdf round trip	#tjs08
+jsonld	json-ld	fromRdf round trip	#tjs09
+jsonld	json-ld	fromRdf round trip	#tjs10
+jsonld	json-ld	fromRdf round trip	#tjs11
+jsonld	json-ld	fromRdf round trip	#tli01
+jsonld	json-ld	fromRdf round trip	#tli02
+jsonld	json-ld	fromRdf round trip	#tli03
+jsonld	sophia_jsonld	toRdf positive evaluation	#t0118
+jsonld	sophia_jsonld	toRdf positive evaluation	#tdi09
+jsonld	sophia_jsonld	toRdf positive evaluation	#tdi10
+jsonld	sophia_jsonld	toRdf positive evaluation	#tdi11
+jsonld	sophia_jsonld	toRdf positive evaluation	#tdi12
+jsonld	sophia_jsonld	toRdf positive evaluation	#te014
+jsonld	sophia_jsonld	toRdf positive evaluation	#te026
+jsonld	sophia_jsonld	toRdf positive evaluation	#te071
+jsonld	sophia_jsonld	toRdf positive evaluation	#te122
+jsonld	sophia_jsonld	toRdf positive evaluation	#tli12
+jsonld	sophia_jsonld	toRdf negative evaluation (rejected)	#te115
+jsonld	sophia_jsonld	toRdf negative evaluation (rejected)	#te116
+jsonld	sophia_jsonld	toRdf negative evaluation (rejected)	#ter02
+jsonld	sophia_jsonld	toRdf negative evaluation (rejected)	#ter03
+jsonld	sophia_jsonld	toRdf negative evaluation (rejected)	#ter24
+jsonld	sophia_jsonld	toRdf negative evaluation (rejected)	#ter32
+jsonld	sophia_jsonld	fromRdf round trip	#t0027
+jsonld	sophia_jsonld	fromRdf round trip	#tdi05
+jsonld	sophia_jsonld	fromRdf round trip	#tdi06
+jsonld	sophia_jsonld	fromRdf round trip	#tdi11
+jsonld	sophia_jsonld	fromRdf round trip	#tdi12
+jsonld	oxixml-jsonld	toRdf positive evaluation	#t0118
+jsonld	oxixml-jsonld	toRdf positive evaluation	#te014
+jsonld	oxixml-jsonld	toRdf positive evaluation	#te026
+jsonld	oxixml-jsonld	toRdf positive evaluation	#te071
+jsonld	oxixml-jsonld	toRdf positive evaluation	#te075
+jsonld	oxixml-jsonld	toRdf negative evaluation (rejected)	#te115
+jsonld	oxixml-jsonld	toRdf negative evaluation (rejected)	#te116
+jsonld	oxixml-jsonld	toRdf negative evaluation (rejected)	#ter24
+jsonld	oxixml-jsonld	toRdf negative evaluation (rejected)	#ter32
+jsonld	oxixml-jsonld	toRdf negative evaluation (exact error code)	#te115
+jsonld	oxixml-jsonld	toRdf negative evaluation (exact error code)	#te116
+jsonld	oxixml-jsonld	toRdf negative evaluation (exact error code)	#ter02
+jsonld	oxixml-jsonld	toRdf negative evaluation (exact error code)	#ter03
+jsonld	oxixml-jsonld	toRdf negative evaluation (exact error code)	#ter24
+jsonld	oxixml-jsonld	toRdf negative evaluation (exact error code)	#ter32
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#t0016
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#t0017
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#t0018
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#t0118
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#t0122
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#t0123
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tc013
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tc031
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tc034
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi02
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi04
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi05
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi06
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi09
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi10
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi11
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi12
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi13
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te005
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te026
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te028
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te029
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te040
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te048
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te050
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te051
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te056
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te057
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te059
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te060
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te062
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te066
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te071
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te075
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te076
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te077
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te078
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te089
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te090
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te091
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te126
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te127
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te128
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tli12
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tli13
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tm005
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tso05
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tso06
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tso08
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tso09
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tso11
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#tc029
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#te115
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#te116
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#tep02
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ter21
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ter24
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ter32
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ter42
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ttn01
 rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0001
 rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0006
 rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0007

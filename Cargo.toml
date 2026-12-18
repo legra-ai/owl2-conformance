@@ -72,7 +72,7 @@ rudof_rdfa = "0.3.49"
 graph-rdfa-processor = "0.4.0"
 # rdf-model and objio are the reader crates' own interfaces: without them their
 # output terms (rdf-model) and rdftk_io's readers (objio, rdftk_core) cannot be read.
-rdf-model = { version = "=0.5.0", default-features = false }
+rdf-model = { version = "=0.5.0", default-features = false, features = ["oxrdf"] }
 objio = "0.1.1"
 rdftk_core = "0.5.7"
 rdf-reader-ntriples = "0.5.0"
@@ -81,10 +81,6 @@ rdf-reader-turtle = "0.5.0"
 rdf-reader-trig = "0.5.0"
 rdf-reader-rdfxml = "0.5.0"
 rdf-reader-jsonld = "0.5.0"
-# W3C JSON-LD manifests.
-serde_json = "1"
-# rdf-reader-jsonld yields rdf-model statements; the traits are needed to read them.
-rdf-model = { version = "0.5.0", default-features = false, features = ["oxrdf"] }
 rdftk_io = "0.3.4"
 horned-pest = "0.2.0"
 horned-profile = "7.1.0"

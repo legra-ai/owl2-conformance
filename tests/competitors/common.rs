@@ -131,23 +131,31 @@ impl Outcomes {
 
 /// The locked version of a package in this harness's `Cargo.lock`.
 ///
-/// A rename or an unknown package yields `?`, which shows up in the diff.
+/// When several versions are locked (a transitive dependency of another
+/// competitor), the highest is the one the harness depends on directly.
+/// An unknown package yields `?`, which shows up in the diff.
 pub fn locked_version(package: &str) -> String {
     let lock = include_str!("../../Cargo.lock");
-    let mut versions = Vec::new();
+    let header = format!("name = \"{package}\"");
+    let mut versions: Vec<(Vec<u64>, String)> = Vec::new();
     let mut lines = lock.lines();
     while let Some(line) = lines.next() {
-        if line == format!("name = \"{package}\"") {
-            if let Some(version) = lines.next().and_then(|l| l.strip_prefix("version = \"")) {
-                versions.push(version.trim_end_matches('"').to_owned());
-            }
+        if line != header {
+            continue;
+        }
+        if let Some(version) = lines.next().and_then(|l| l.strip_prefix("version = \"")) {
+            let version = version.trim_end_matches('"').to_owned();
+            let key = version
+                .split(['.', '-', '+'])
+                .map(|part| part.parse().unwrap_or(0))
+                .collect();
+            versions.push((key, version));
         }
     }
-    if versions.is_empty() {
-        "?".to_owned()
-    } else {
-        versions.join(", ")
-    }
+    versions.sort();
+    versions
+        .pop()
+        .map_or_else(|| "?".to_owned(), |(_, version)| version)
 }
 
 /// The directory holding one checkout per codec repository.
