@@ -141,6 +141,14 @@ validator crate was found besides horned-owl/horned-bin profile tooling (?).
 ## jsonld
 
 <!-- compliance:jsonld -->
+| Implementation | Version | toRdf positive evaluation | toRdf positive syntax | toRdf negative evaluation (rejected) | toRdf negative evaluation (exact error code) | fromRdf round trip |
+| --- | --- | --- | --- | --- | --- | --- |
+| **rdf-jsonld-codec** (ours) | 0.0.1 | 346 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | 52 / 54 |
+| oxjsonld | 0.2.8 | 326 / 346 | 16 / 16 | 102 / 106 | 100 / 106 | 47 / 54 |
+| json-ld | 0.15.1, 0.23.0 | 334 / 346 | 16 / 16 | 100 / 106 | n/a | 0 / 54 |
+| sophia_jsonld | 0.10.0 | 336 / 346 | 16 / 16 | 100 / 106 | n/a | 49 / 54 |
+| oxixml-jsonld | 0.1.3 | 341 / 346 | 16 / 16 | 102 / 106 | 100 / 106 | 54 / 54 |
+| rdf-reader-jsonld | 0.5.0 | 295 / 346 | 16 / 16 | 97 / 106 | n/a | n/a |
 <!-- /compliance:jsonld -->
 
 ## rdfa
