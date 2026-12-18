@@ -5,6 +5,7 @@
 mod anonymous;
 mod axiom_text;
 mod bench;
+mod closure;
 mod erratum;
 mod error;
 mod frame_order;
@@ -21,7 +22,6 @@ mod normative;
 mod ontology;
 mod outcome;
 mod owl1_typing;
-mod profile_rules;
 mod rdf_write;
 mod read;
 mod rendering_erratum;
@@ -77,6 +77,11 @@ async fn run() -> Result<(), HarnessError> {
             eprintln!("case {}", case.id());
         }
         let outcome = case.run(&catalog).await?;
+        if trace {
+            for (label, check) in &outcome.verdicts {
+                eprintln!("verdict\t{}\t{label}\t{check:?}", case.id());
+            }
+        }
         report.add(case.id(), &outcome);
     }
     let markdown = report.markdown();

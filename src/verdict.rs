@@ -1,178 +1,278 @@
-//! A profile membership verdict composed from every owl-profile-validator check.
+//! A profile membership verdict: owl-profile-validator's `MembershipScan`
+//! over an imports closure, streamed one ontology document after another.
 
-use std::fmt;
+use std::convert::Infallible;
+use std::fmt::Write as _;
 
+use futures_util::stream::{self, Stream, StreamExt as _};
 use owl_profile_validator::{
-    AnnotationPropertyDeclarationCoverage, AnonymousIndividualGraph, AnonymousOperands,
-    AxiomPosition, ClosureCheck, DatatypeAdmission, DatatypeDefinitionOrder, DatatypeDefinitions,
-    DeclarationDisjointness, DefinedDatatypeUses, DocumentId, EntityDeclarationCoverage, Profile,
-    PropertyHierarchyRegularity, ReservedDeclarations, ScopedAxiom, SimpleObjectProperties,
-    check_reserved_ontology_iri,
+    CheckBudget, ClosureItem, DocumentId, MembershipReport, MembershipScan, Profile, SinkFlow,
+    Target, Verdict as ScanVerdict, Violation, ViolationSink,
 };
 
+use crate::error::HarnessError;
 use crate::label::Label;
 use crate::ontology::ParsedOntology;
-use crate::profile_rules::ProfileRules;
 
-/// Work budget per global check, scaled by document size.
+/// Work budget per closure-wide check, scaled by closure size.
 const WORK_PER_AXIOM: usize = 4096;
 
-/// Whether an ontology belongs to a species or profile.
+/// Whether the ontologies of one role belong to a species or profile.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum Verdict {
     Member,
-    /// Excluded; the first rule that fired.
+    /// Excluded; the checks that reported, or why no scan was possible.
     Excluded(String),
-    /// A check ran out of budget or could not decide a literal.
+    /// No check reported a violation, but at least one could not finish.
+    /// Never a member, never excluded.
     Undecided(String),
+    /// No rendering of the role could be read, so nothing was scanned.
+    Unread,
 }
 
-impl Verdict {
-    fn excluded(rule: &str, evidence: impl fmt::Debug) -> Self {
-        Self::Excluded(format!("{rule}: {evidence:?}"))
-    }
+/// The verdict of a whole test case: a case is in a profile when every
+/// ontology of it is (OWL 2 Conformance §3.1.1.1).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) enum CaseVerdict {
+    /// Every ontology is a member.
+    Member,
+    /// At least one ontology is excluded, which settles the case whatever
+    /// the others are.
+    Excluded,
+    /// No ontology is excluded, but at least one is undecided; the first
+    /// reason.
+    Undecided(String),
+    /// A role had no readable rendering.
+    Unread,
+}
 
-    fn undecided(rule: &str, evidence: impl fmt::Debug) -> Self {
-        Self::Undecided(format!("{rule}: {evidence:?}"))
+impl CaseVerdict {
+    /// Combine the verdicts of the case's ontologies.
+    pub(crate) fn of(verdicts: &[Verdict]) -> Self {
+        if verdicts.contains(&Verdict::Unread) {
+            return Self::Unread;
+        }
+        if verdicts
+            .iter()
+            .any(|verdict| matches!(verdict, Verdict::Excluded(_)))
+        {
+            return Self::Excluded;
+        }
+        verdicts
+            .iter()
+            .find_map(|verdict| match verdict {
+                Verdict::Undecided(reason) => Some(Self::Undecided(reason.clone())),
+                _ => None,
+            })
+            .unwrap_or(Self::Member)
+    }
+}
+
+impl Label {
+    /// What the validator checks for this label. A profile target includes
+    /// every OWL 2 DL restriction.
+    const fn target(self) -> Target {
+        match self {
+            Self::Dl => Target::OwlDl,
+            Self::El => Target::Profile(Profile::El),
+            Self::Ql => Target::Profile(Profile::Ql),
+            Self::Rl => Target::Profile(Profile::Rl),
+        }
     }
 }
 
 impl ParsedOntology {
-    /// The verdict for `label`. Profiles are restrictions of OWL 2 DL.
-    pub(crate) async fn verdict(&self, label: Label) -> Verdict {
-        let dl = self.dl_verdict().await;
-        let profile = match label {
-            Label::Dl => return dl,
-            Label::El => Profile::El,
-            Label::Ql => Profile::Ql,
-            Label::Rl => Profile::Rl,
-        };
-        match dl {
-            Verdict::Member => ProfileRules::new(profile).verdict(self).await,
-            other => other,
-        }
-    }
-
-    fn budget(&self) -> usize {
-        WORK_PER_AXIOM.saturating_mul(self.axioms().len().max(1))
-    }
-
-    async fn dl_verdict(&self) -> Verdict {
-        let budget = self.budget();
-        let axioms = self.axioms();
-        if let Some(position) = check_reserved_ontology_iri(&self.id()).await {
-            return Verdict::excluded("reserved ontology IRI", position);
-        }
-        let checks = [
-            closure(
-                EntityDeclarationCoverage::new(budget),
-                axioms,
-                "entity declaration coverage",
-            )
-            .await,
-            closure(
-                AnnotationPropertyDeclarationCoverage::new(budget),
-                axioms,
-                "annotation property declarations",
-            )
-            .await,
-            closure(
-                ReservedDeclarations::new(budget),
-                axioms,
-                "reserved vocabulary declarations",
-            )
-            .await,
-            closure(
-                DeclarationDisjointness::new(budget),
-                axioms,
-                "declaration disjointness",
-            )
-            .await,
-            closure(DatatypeAdmission::new(budget), axioms, "datatype admission").await,
-            closure(
-                DatatypeDefinitions::new(budget),
-                axioms,
-                "datatype definitions",
-            )
-            .await,
-            closure(
-                DatatypeDefinitionOrder::new(budget),
-                axioms,
-                "datatype definition order",
-            )
-            .await,
-            closure(
-                DefinedDatatypeUses::new(budget),
-                axioms,
-                "defined datatype uses",
-            )
-            .await,
-            closure(
-                SimpleObjectProperties::new(budget),
-                axioms,
-                "simple object properties",
-            )
-            .await,
-            closure(
-                PropertyHierarchyRegularity::new(budget),
-                axioms,
-                "property hierarchy regularity",
-            )
-            .await,
-        ];
-        if let Some(verdict) = checks
-            .into_iter()
-            .find(|verdict| *verdict != Verdict::Member)
-        {
-            return verdict;
-        }
-        // One document: the anonymous individuals of this ontology share a scope.
-        let scoped: Vec<ScopedAxiom> = axioms
+    /// This document as closure items: its ontology header, then its
+    /// ontology annotations, then its axioms.
+    fn closure_items(&self, document: DocumentId) -> impl Iterator<Item = ClosureItem> + '_ {
+        let header = std::iter::once(ClosureItem::ontology(document, self.id()));
+        let annotations = self
+            .annotations()
             .iter()
-            .map(|axiom| ScopedAxiom::new(DocumentId::new(0), axiom.clone()))
-            .collect();
-        let documents = [
-            closure(
-                AnonymousIndividualGraph::new(budget),
-                &scoped,
-                "anonymous individual graph",
-            )
-            .await,
-            closure(
-                AnonymousOperands::new(budget),
-                &scoped,
-                "anonymous operands",
-            )
-            .await,
-        ];
-        if let Some(verdict) = documents
-            .into_iter()
-            .find(|verdict| *verdict != Verdict::Member)
-        {
-            return verdict;
-        }
-        ProfileRules::dl().verdict(self).await
+            .cloned()
+            .map(move |annotation| ClosureItem::ontology_annotation(document, annotation));
+        let axioms = self
+            .axioms()
+            .iter()
+            .cloned()
+            .map(move |axiom| ClosureItem::axiom(document, axiom));
+        header.chain(annotations).chain(axioms)
+    }
+
+    /// The verdict for `label` on this document alone.
+    pub(crate) async fn verdict(&self, label: Label) -> Result<Verdict, HarnessError> {
+        Membership::of(label, self.axioms().len())
+            .verdict(std::iter::once(self))
+            .await
     }
 }
 
-/// Feed the items through `check` one at a time.
-pub(crate) async fn closure<C, I>(mut check: C, items: &[I], rule: &str) -> Verdict
-where
-    C: ClosureCheck<I>,
-    C::Violation: fmt::Debug,
-    C::Error: fmt::Debug,
-{
-    for (ordinal, item) in (0u64..).zip(items) {
-        if check.is_decided() {
-            break;
-        }
-        if let Err(error) = check.observe(AxiomPosition::new(ordinal), item).await {
-            return Verdict::undecided(rule, error);
+/// One membership question about one imports closure.
+pub(crate) struct Membership {
+    target: Target,
+    budget: CheckBudget,
+}
+
+impl Membership {
+    /// The question for `label` about a closure of `axioms` axioms.
+    pub(crate) fn of(label: Label, axioms: usize) -> Self {
+        Self {
+            target: label.target(),
+            budget: CheckBudget::new(WORK_PER_AXIOM.saturating_mul(axioms.max(1))),
         }
     }
-    match check.finish().await {
-        Ok(None) => Verdict::Member,
-        Ok(Some(violation)) => Verdict::excluded(rule, violation),
-        Err(error) => Verdict::undecided(rule, error),
+
+    /// The closure as the validator reads it: each document's items in
+    /// turn, cloned only when the scan asks for the next one.
+    fn items<'a>(
+        documents: impl Iterator<Item = &'a ParsedOntology> + Send + 'a,
+    ) -> impl Stream<Item = Result<ClosureItem, Infallible>> + Send + 'a {
+        stream::iter(
+            documents
+                .enumerate()
+                .flat_map(|(index, ontology)| ontology.closure_items(DocumentId::new(index))),
+        )
+        .map(Ok)
+    }
+
+    /// Scan `documents`, the root ontology first, then everything it
+    /// imports.
+    pub(crate) async fn verdict<'a>(
+        &self,
+        documents: impl Iterator<Item = &'a ParsedOntology> + Send + 'a,
+    ) -> Result<Verdict, HarnessError> {
+        let mut first = FirstViolation::default();
+        let scanned = MembershipScan::new(self.target, self.budget)
+            .scan(Self::items(documents), &mut first)
+            .await
+            .map_err(|error| HarnessError::Membership(error.to_string()))?;
+        Ok(match scanned {
+            ScanVerdict::Member(_) => Verdict::Member,
+            ScanVerdict::NonMember(report) => Verdict::Excluded(first.excluded(&report)),
+            ScanVerdict::Undecided(report) => Verdict::Undecided(undecided(&report)),
+        })
+    }
+}
+
+/// Keeps where the first violation is; the report has the counts.
+#[derive(Default)]
+struct FirstViolation {
+    site: Option<String>,
+}
+
+impl FirstViolation {
+    /// Every check that reported, with its count, and the first site.
+    fn excluded(&self, report: &MembershipReport) -> String {
+        let mut text = String::new();
+        for (check, count) in report.violated() {
+            let separator = if text.is_empty() { "" } else { ", " };
+            let _ = write!(text, "{separator}{} x{count}", check.name());
+        }
+        if let Some(site) = &self.site {
+            let _ = write!(text, "; first at {site}");
+        }
+        text
+    }
+}
+
+impl ViolationSink for FirstViolation {
+    type Error = Infallible;
+
+    async fn report(&mut self, violation: Violation<'_>) -> Result<SinkFlow, Self::Error> {
+        if self.site.is_none() {
+            self.site = Some(format!("{} ({})", violation.site, violation.check().name()));
+        }
+        Ok(SinkFlow::Continue)
+    }
+}
+
+/// Every check that could not finish, with its reason.
+fn undecided(report: &MembershipReport) -> String {
+    let mut text = String::new();
+    for (check, reason) in report.undecided() {
+        let separator = if text.is_empty() { "" } else { "; " };
+        let _ = write!(text, "{separator}{} {reason}", check.name());
+    }
+    text
+}
+
+#[cfg(test)]
+mod tests {
+    use iri_rfc3987::Iri;
+    use owl_structural_model::{Axiom, ClassExpression, Entity};
+
+    use super::*;
+
+    fn class(name: &str) -> Iri<String> {
+        Iri::parse_owned(format!("http://example.org/{name}")).expect("a valid IRI")
+    }
+
+    /// `SubClassOf(:A :B)` with both classes declared: in every profile.
+    fn taxonomy() -> ParsedOntology {
+        let mut ontology = ParsedOntology::default();
+        ontology.add_axiom(Axiom::declaration(Entity::class(class("A"))));
+        ontology.add_axiom(Axiom::declaration(Entity::class(class("B"))));
+        ontology.add_axiom(Axiom::sub_class_of(
+            ClassExpression::named(class("A")),
+            ClassExpression::named(class("B")),
+        ));
+        ontology
+    }
+
+    #[tokio::test]
+    async fn a_taxonomy_is_a_member_of_every_label() {
+        let ontology = taxonomy();
+        for label in Label::ALL {
+            let verdict = ontology.verdict(label).await.expect("the scan runs");
+            assert_eq!(verdict, Verdict::Member, "{label}");
+        }
+    }
+
+    #[tokio::test]
+    async fn an_exhausted_budget_is_undecided_not_a_member_and_not_excluded() {
+        let ontology = taxonomy();
+        for label in Label::ALL {
+            let membership = Membership {
+                target: label.target(),
+                budget: CheckBudget::new(1),
+            };
+            let verdict = membership
+                .verdict(std::iter::once(&ontology))
+                .await
+                .expect("the scan runs");
+            let Verdict::Undecided(reason) = verdict else {
+                panic!("{label}: expected undecided, got {verdict:?}");
+            };
+            assert!(reason.contains("gave up after 1 work units"), "{reason}");
+        }
+    }
+
+    #[test]
+    fn one_excluded_ontology_settles_the_case() {
+        let verdicts = [
+            Verdict::Undecided("budget".to_owned()),
+            Verdict::Excluded("check_axiom_form x1".to_owned()),
+            Verdict::Member,
+        ];
+        assert_eq!(CaseVerdict::of(&verdicts), CaseVerdict::Excluded);
+    }
+
+    #[test]
+    fn an_undecided_ontology_leaves_the_case_undecided() {
+        let verdicts = [Verdict::Member, Verdict::Undecided("budget".to_owned())];
+        assert_eq!(
+            CaseVerdict::of(&verdicts),
+            CaseVerdict::Undecided("budget".to_owned())
+        );
+        assert_eq!(
+            CaseVerdict::of(&[Verdict::Member, Verdict::Member]),
+            CaseVerdict::Member
+        );
+    }
+
+    #[test]
+    fn an_unread_role_is_not_a_verdict() {
+        let verdicts = [Verdict::Excluded("x".to_owned()), Verdict::Unread];
+        assert_eq!(CaseVerdict::of(&verdicts), CaseVerdict::Unread);
     }
 }

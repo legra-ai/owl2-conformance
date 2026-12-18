@@ -18,7 +18,7 @@ const MANCHESTER: &str = "owl-manchester-codec";
 const MAPPING: &str = "owl-rdf-mapping";
 const PROFILE: &str = "owl-profile-validator";
 
-/// One `| name | pass / total | fail | erratum | blocked |` line of the report.
+/// One `| name | pass / total | fail | erratum | undecided | blocked |` line of the report.
 struct Tally {
     pass: usize,
     total: usize,

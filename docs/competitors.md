@@ -1115,7 +1115,7 @@ Our codec: `owl-profile-validator` (first row of every table).
 <!-- compliance:profile -->
 | Implementation | Version | DL verdict | EL verdict | QL verdict | RL verdict |
 | --- | --- | --- | --- | --- | --- |
-| **owl-profile-validator** (ours) | 0.0.15 | 346 / 355 | 346 / 355 | 348 / 355 | 347 / 355 |
+| **owl-profile-validator** (ours) | 0.0.19 | 346 / 355 | 346 / 355 | 349 / 355 | 347 / 355 |
 | horned-profile | 7.1.0 | 285 / 355 | 292 / 355 | 299 / 355 | 287 / 355 |
 <!-- /compliance:profile -->
 

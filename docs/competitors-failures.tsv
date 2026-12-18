@@ -1809,15 +1809,6 @@ rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0329
 rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0330
 rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0331
 rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0332
-profile	owl-profile-validator	EL verdict	Functionality-2Dclash
-profile	owl-profile-validator	EL verdict	Plus-2Dminus-2D0-2Dplus-2Ddisjointness
-profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI4.6-2D004
-profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI5.26-2D001
-profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI5.26-2D002
-profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DbackwardCompatibleWith-2D002
-profile	owl-profile-validator	QL verdict	TestCase-3AWebOnt-2DbackwardCompatibleWith-2D002
-profile	owl-profile-validator	RL verdict	Consistent-2Dinteger-2Dfiller
-profile	owl-profile-validator	RL verdict	Inconsistent-2Dinteger-2Dfiller
 functional	horned-owl	Functional = reference	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
 functional	horned-owl	Functional = reference	New-2DFeature-2DKeys-2D007/premise
 functional	horned-owl	Functional = reference	New-2DFeature-2DKeys-2D007/non-conclusion
