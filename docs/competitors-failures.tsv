@@ -1,0 +1,2301 @@
+format	implementation	suite	case
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/nt-syntax-str-esc-01.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/nt-syntax-str-esc-02.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/nt-syntax-str-esc-03.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/nt-syntax-subm-01.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_all_controls.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_all_punctuation.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_ascii_boundaries.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_2_dquotes.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_BACKSPACE.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_CARRIAGE_RETURN.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_CHARACTER_TABULATION.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_dquote.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_FORM_FEED.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_LINE_FEED.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_numeric_escape4.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_numeric_escape8.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_REVERSE_SOLIDUS.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_REVERSE_SOLIDUS2.nt
+line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_UTF8_boundaries.nt
+line	nquads-syntax	N-Quads 1.1 syntax	neg:rdf11-quads/nt-syntax-bad-bnode-01.nq
+line	nquads-syntax	N-Quads 1.1 syntax	neg:rdf11-quads/nt-syntax-bad-bnode-02.nq
+line	nquads-syntax	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-subm-01.nq
+line	nquads-syntax	N-Quads 1.1 syntax	pos:rdf11-quads/minimal_whitespace.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-uri-01.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-uri-02.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-uri-03.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-uri-04.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-string-01.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-string-02.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-string-03.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-str-esc-01.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-str-esc-02.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-str-esc-03.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-bnode-01.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-bnode-02.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-bnode-03.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-datatypes-01.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-datatypes-02.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-subm-01.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/comment_following_triple.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_all_controls.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_all_punctuation.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_ascii_boundaries.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_2_dquotes.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_2_squotes.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_BACKSPACE.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_CARRIAGE_RETURN.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_CHARACTER_TABULATION.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_dquote.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_FORM_FEED.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_LINE_FEED.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_numeric_escape4.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_numeric_escape8.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_REVERSE_SOLIDUS.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_REVERSE_SOLIDUS2.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_squote.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/literal_with_UTF8_boundaries.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/langtagged_string.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/lantag_with_subtag.nq
+line	rdftk_io	N-Quads 1.1 syntax	pos:rdf11-quads/minimal_whitespace.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-uri-01.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-uri-02.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-uri-03.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-uri-04.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-string-01.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-string-02.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-string-03.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-str-esc-01.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-str-esc-02.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-str-esc-03.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-bnode-01.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-bnode-02.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-bnode-03.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-datatypes-01.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-datatypes-02.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/nt-syntax-subm-01.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/comment_following_triple.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_all_controls.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_all_punctuation.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_ascii_boundaries.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_2_dquotes.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_2_squotes.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_BACKSPACE.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_CARRIAGE_RETURN.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_CHARACTER_TABULATION.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_dquote.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_FORM_FEED.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_LINE_FEED.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_numeric_escape4.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_numeric_escape8.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_REVERSE_SOLIDUS.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_REVERSE_SOLIDUS2.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_squote.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_UTF8_boundaries.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/langtagged_string.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/lantag_with_subtag.nq
+line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/minimal_whitespace.nq
+line	oxttl	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-version-1.nt
+line	oxttl	N-Triples 1.2 round-trip	rdf12-triples/ntriples-version-1.nt
+line	rio_turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-syntax-01.nt
+line	rio_turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-syntax-02.nt
+line	rio_turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-syntax-03.nt
+line	rio_turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-bnode-1.nt
+line	rio_turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-nested-1.nt
+line	rio_turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-langdir-1.nt
+line	rio_turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-langdir-2.nt
+line	rio_turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-version-1.nt
+line	rio_turtle	N-Triples 1.2 syntax	neg:rdf12-triples/ntriples12-bad-syntax-09.nt
+line	rio_turtle	N-Triples 1.2 syntax	neg:rdf12-triples/ntriples12-bad-reified-syntax-1.nt
+line	rio_turtle	N-Triples 1.2 syntax	neg:rdf12-triples/ntriples12-bad-reified-syntax-2.nt
+line	rio_turtle	N-Triples 1.2 syntax	neg:rdf12-triples/ntriples12-bad-reified-syntax-3.nt
+line	rio_turtle	N-Triples 1.2 syntax	neg:rdf12-triples/ntriples-langdir-bad-3.nt
+line	rio_turtle	N-Triples 1.2 syntax	neg:rdf12-triples/ntriples-langdir-bad-5.nt
+line	rio_turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-syntax-01.nt
+line	rio_turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-syntax-02.nt
+line	rio_turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-syntax-03.nt
+line	rio_turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-bnode-1.nt
+line	rio_turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-nested-1.nt
+line	rio_turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples-langdir-1.nt
+line	rio_turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples-langdir-2.nt
+line	rio_turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples-version-1.nt
+line	oxixml-turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-syntax-01.nt
+line	oxixml-turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-syntax-02.nt
+line	oxixml-turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-syntax-03.nt
+line	oxixml-turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-bnode-1.nt
+line	oxixml-turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-nested-1.nt
+line	oxixml-turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-langdir-1.nt
+line	oxixml-turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-langdir-2.nt
+line	oxixml-turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-version-1.nt
+line	oxixml-turtle	N-Triples 1.2 syntax	neg:rdf12-triples/ntriples-langdir-bad-5.nt
+line	oxixml-turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-syntax-01.nt
+line	oxixml-turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-syntax-02.nt
+line	oxixml-turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-syntax-03.nt
+line	oxixml-turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-bnode-1.nt
+line	oxixml-turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-nested-1.nt
+line	oxixml-turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples-langdir-1.nt
+line	oxixml-turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples-langdir-2.nt
+line	oxixml-turtle	N-Triples 1.2 round-trip	rdf12-triples/ntriples-version-1.nt
+line	rdf-reader-ntriples	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-version-1.nt
+line	rdftk_io	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-syntax-01.nt
+line	rdftk_io	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-syntax-02.nt
+line	rdftk_io	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-syntax-03.nt
+line	rdftk_io	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-bnode-1.nt
+line	rdftk_io	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-nested-1.nt
+line	rdftk_io	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-langdir-1.nt
+line	rdftk_io	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-langdir-2.nt
+line	rdftk_io	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-version-1.nt
+line	rdftk_io	N-Triples 1.2 syntax	neg:rdf12-triples/ntriples-langdir-bad-3.nt
+line	rdftk_io	N-Triples 1.2 syntax	neg:rdf12-triples/ntriples-langdir-bad-5.nt
+line	rdftk_io	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-syntax-01.nt
+line	rdftk_io	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-syntax-02.nt
+line	rdftk_io	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-syntax-03.nt
+line	rdftk_io	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-bnode-1.nt
+line	rdftk_io	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-nested-1.nt
+line	rdftk_io	N-Triples 1.2 round-trip	rdf12-triples/ntriples-langdir-1.nt
+line	rdftk_io	N-Triples 1.2 round-trip	rdf12-triples/ntriples-langdir-2.nt
+line	rdftk_io	N-Triples 1.2 round-trip	rdf12-triples/ntriples-version-1.nt
+line	rio_turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-01.nq
+line	rio_turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-02.nq
+line	rio_turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-03.nq
+line	rio_turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-bnode-1.nq
+line	rio_turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-nested-1.nq
+line	rio_turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads-langdir-1.nq
+line	rio_turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads-langdir-2.nq
+line	rio_turtle	N-Quads 1.2 syntax	neg:rdf12-quads/nquads12-bad-syntax-09.nq
+line	rio_turtle	N-Quads 1.2 syntax	neg:rdf12-quads/nquads12-bad-reified-syntax-1.nq
+line	rio_turtle	N-Quads 1.2 syntax	neg:rdf12-quads/nquads12-bad-reified-syntax-2.nq
+line	rio_turtle	N-Quads 1.2 syntax	neg:rdf12-quads/nquads12-bad-reified-syntax-3.nq
+line	rio_turtle	N-Quads 1.2 syntax	neg:rdf12-quads/nquads-langdir-bad-3.nq
+line	rio_turtle	N-Quads 1.2 syntax	neg:rdf12-quads/nquads-langdir-bad-5.nq
+line	rio_turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads12-syntax-01.nq
+line	rio_turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads12-syntax-02.nq
+line	rio_turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads12-syntax-03.nq
+line	rio_turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads12-bnode-1.nq
+line	rio_turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads12-nested-1.nq
+line	rio_turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads-langdir-1.nq
+line	rio_turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads-langdir-2.nq
+line	nquads-syntax	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-01.nq
+line	nquads-syntax	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-02.nq
+line	nquads-syntax	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-03.nq
+line	nquads-syntax	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-bnode-1.nq
+line	nquads-syntax	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-nested-1.nq
+line	nquads-syntax	N-Quads 1.2 syntax	pos:rdf12-quads/nquads-langdir-1.nq
+line	nquads-syntax	N-Quads 1.2 syntax	pos:rdf12-quads/nquads-langdir-2.nq
+line	nquads-syntax	N-Quads 1.2 syntax	neg:rdf12-quads/nquads-langdir-bad-3.nq
+line	nquads-syntax	N-Quads 1.2 syntax	neg:rdf12-quads/nquads-langdir-bad-5.nq
+line	oxixml-turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-01.nq
+line	oxixml-turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-02.nq
+line	oxixml-turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-03.nq
+line	oxixml-turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-bnode-1.nq
+line	oxixml-turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-nested-1.nq
+line	oxixml-turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads-langdir-1.nq
+line	oxixml-turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads-langdir-2.nq
+line	oxixml-turtle	N-Quads 1.2 syntax	neg:rdf12-quads/nquads-langdir-bad-5.nq
+line	oxixml-turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads12-syntax-01.nq
+line	oxixml-turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads12-syntax-02.nq
+line	oxixml-turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads12-syntax-03.nq
+line	oxixml-turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads12-bnode-1.nq
+line	oxixml-turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads12-nested-1.nq
+line	oxixml-turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads-langdir-1.nq
+line	oxixml-turtle	N-Quads 1.2 round-trip	rdf12-quads/nquads-langdir-2.nq
+line	rdftk_io	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-01.nq
+line	rdftk_io	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-02.nq
+line	rdftk_io	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-03.nq
+line	rdftk_io	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-bnode-1.nq
+line	rdftk_io	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-nested-1.nq
+line	rdftk_io	N-Quads 1.2 syntax	pos:rdf12-quads/nquads-langdir-1.nq
+line	rdftk_io	N-Quads 1.2 syntax	pos:rdf12-quads/nquads-langdir-2.nq
+line	rdftk_io	N-Quads 1.2 syntax	neg:rdf12-quads/nquads-langdir-bad-3.nq
+line	rdftk_io	N-Quads 1.2 syntax	neg:rdf12-quads/nquads-langdir-bad-5.nq
+line	rdftk_io	N-Quads 1.2 round-trip	rdf12-quads/nquads12-syntax-01.nq
+line	rdftk_io	N-Quads 1.2 round-trip	rdf12-quads/nquads12-syntax-02.nq
+line	rdftk_io	N-Quads 1.2 round-trip	rdf12-quads/nquads12-syntax-03.nq
+line	rdftk_io	N-Quads 1.2 round-trip	rdf12-quads/nquads12-bnode-1.nq
+line	rdftk_io	N-Quads 1.2 round-trip	rdf12-quads/nquads12-nested-1.nq
+line	rdftk_io	N-Quads 1.2 round-trip	rdf12-quads/nquads-langdir-1.nq
+line	rdftk_io	N-Quads 1.2 round-trip	rdf12-quads/nquads-langdir-2.nq
+line	rio_turtle	N-Triples 1.2 canonical	dirlangtagged_string
+line	rio_turtle	N-Triples 1.2 canonical	literal_all_controls
+line	rio_turtle	N-Triples 1.2 canonical	literal_ascii_boundaries
+line	rio_turtle	N-Triples 1.2 canonical	literal_with_BACKSPACE
+line	rio_turtle	N-Triples 1.2 canonical	literal_with_CHARACTER_TABULATION
+line	rio_turtle	N-Triples 1.2 canonical	literal_with_FORM_FEED
+line	rio_turtle	N-Triples 1.2 canonical	literal_with_numeric_escape4
+line	rio_turtle	N-Triples 1.2 canonical	literal_with_numeric_escape8
+line	rio_turtle	N-Triples 1.2 canonical	literal_with_string_dt
+line	rio_turtle	N-Triples 1.2 canonical	literal_with_extra_whitespace
+line	rio_turtle	N-Triples 1.2 canonical	triple-term-01
+line	rio_turtle	N-Triples 1.2 canonical	triple-term-02
+line	rio_turtle	N-Triples 1.2 canonical	triple-term-03
+line	rio_turtle	N-Triples 1.2 canonical	triple-term-04
+line	rio_turtle	N-Triples 1.2 canonical	literal_needing_uchar_escaping-01
+line	rio_turtle	N-Triples 1.2 canonical	literal_needing_uchar_escaping-02
+line	oxixml-turtle	N-Triples 1.2 canonical	dirlangtagged_string
+line	oxixml-turtle	N-Triples 1.2 canonical	triple-term-01
+line	oxixml-turtle	N-Triples 1.2 canonical	triple-term-02
+line	oxixml-turtle	N-Triples 1.2 canonical	triple-term-03
+line	oxixml-turtle	N-Triples 1.2 canonical	triple-term-04
+line	rdftk_io	N-Triples 1.2 canonical	dirlangtagged_string
+line	rdftk_io	N-Triples 1.2 canonical	literal_all_controls
+line	rdftk_io	N-Triples 1.2 canonical	literal_all_punctuation
+line	rdftk_io	N-Triples 1.2 canonical	literal_ascii_boundaries
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_2_dquotes
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_BACKSPACE
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_CARRIAGE_RETURN
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_CHARACTER_TABULATION
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_dquote
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_FORM_FEED
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_LINE_FEED
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_numeric_escape4
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_numeric_escape8
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_REVERSE_SOLIDUS
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_REVERSE_SOLIDUS2
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_string_dt
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_extra_whitespace
+line	rdftk_io	N-Triples 1.2 canonical	literal_with_UTF8_boundaries
+line	rdftk_io	N-Triples 1.2 canonical	triple-term-01
+line	rdftk_io	N-Triples 1.2 canonical	triple-term-02
+line	rdftk_io	N-Triples 1.2 canonical	triple-term-03
+line	rdftk_io	N-Triples 1.2 canonical	triple-term-04
+line	rdftk_io	N-Triples 1.2 canonical	nt-syntax-str-esc-01
+line	rdftk_io	N-Triples 1.2 canonical	nt-syntax-str-esc-02
+line	rdftk_io	N-Triples 1.2 canonical	nt-syntax-str-esc-03
+line	rdftk_io	N-Triples 1.2 canonical	literal_needing_uchar_escaping-01
+line	rdftk_io	N-Triples 1.2 canonical	literal_needing_uchar_escaping-02
+line	rio_turtle	N-Quads 1.2 canonical	dirlangtagged_string
+line	rio_turtle	N-Quads 1.2 canonical	literal_all_controls
+line	rio_turtle	N-Quads 1.2 canonical	literal_ascii_boundaries
+line	rio_turtle	N-Quads 1.2 canonical	literal_with_BACKSPACE
+line	rio_turtle	N-Quads 1.2 canonical	literal_with_CHARACTER_TABULATION
+line	rio_turtle	N-Quads 1.2 canonical	literal_with_FORM_FEED
+line	rio_turtle	N-Quads 1.2 canonical	literal_with_string_dt
+line	rio_turtle	N-Quads 1.2 canonical	literal_with_extra_whitespace
+line	rio_turtle	N-Quads 1.2 canonical	triple-term-01
+line	rio_turtle	N-Quads 1.2 canonical	triple-term-02
+line	rio_turtle	N-Quads 1.2 canonical	triple-term-03
+line	rio_turtle	N-Quads 1.2 canonical	triple-term-04
+line	rio_turtle	N-Quads 1.2 canonical	literal_needing_uchar_escaping-01
+line	rio_turtle	N-Quads 1.2 canonical	literal_needing_uchar_escaping-02
+line	oxixml-turtle	N-Quads 1.2 canonical	dirlangtagged_string
+line	oxixml-turtle	N-Quads 1.2 canonical	triple-term-01
+line	oxixml-turtle	N-Quads 1.2 canonical	triple-term-02
+line	oxixml-turtle	N-Quads 1.2 canonical	triple-term-03
+line	oxixml-turtle	N-Quads 1.2 canonical	triple-term-04
+line	rdftk_io	N-Quads 1.2 canonical	dirlangtagged_string
+line	rdftk_io	N-Quads 1.2 canonical	literal_all_controls
+line	rdftk_io	N-Quads 1.2 canonical	literal_all_punctuation
+line	rdftk_io	N-Quads 1.2 canonical	literal_ascii_boundaries
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_2_dquotes
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_BACKSPACE
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_CARRIAGE_RETURN
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_CHARACTER_TABULATION
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_dquote
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_FORM_FEED
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_LINE_FEED
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_numeric_escape4
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_numeric_escape8
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_REVERSE_SOLIDUS
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_REVERSE_SOLIDUS2
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_string_dt
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_extra_whitespace
+line	rdftk_io	N-Quads 1.2 canonical	literal_with_UTF8_boundaries
+line	rdftk_io	N-Quads 1.2 canonical	triple-term-01
+line	rdftk_io	N-Quads 1.2 canonical	triple-term-02
+line	rdftk_io	N-Quads 1.2 canonical	triple-term-03
+line	rdftk_io	N-Quads 1.2 canonical	triple-term-04
+line	rdftk_io	N-Quads 1.2 canonical	nq-syntax-str-esc-01
+line	rdftk_io	N-Quads 1.2 canonical	nq-syntax-str-esc-02
+line	rdftk_io	N-Quads 1.2 canonical	nq-syntax-str-esc-03
+line	rdftk_io	N-Quads 1.2 canonical	literal_needing_uchar_escaping-01
+line	rdftk_io	N-Quads 1.2 canonical	literal_needing_uchar_escaping-02
+turtle	turtle-syntax	Turtle 1.1 syntax	neg:turtle11/turtle-syntax-bad-kw-01.ttl
+turtle	turtle-syntax	Turtle 1.1 syntax	neg:turtle11/turtle-syntax-bad-prefix-01.ttl
+turtle	turtle-syntax	Turtle 1.1 syntax	neg:turtle11/turtle-syntax-bad-prefix-02.ttl
+turtle	turtle-syntax	Turtle 1.1 syntax	neg:turtle11/turtle-syntax-bad-prefix-05.ttl
+turtle	turtle-syntax	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-ln-dots.ttl
+turtle	turtle-syntax	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-number-08.ttl
+turtle	turtle-syntax	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-struct-04.ttl
+turtle	turtle-syntax	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-struct-05.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	neg:turtle12/nt-ttl12-langdir-bad-3.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	neg:turtle12/nt-ttl12-langdir-bad-5.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-bnode-1.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-langdir-1.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-langdir-2.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-nested-1.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-syntax-1.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-syntax-2.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-syntax-3.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-5.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-6.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-7.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-8.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-03.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-04.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-05.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-06.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-07.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-08.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-03.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-04.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-01.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-02.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-03.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-04.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-05.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-06.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-07.ttl
+turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-08.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-01.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-02.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-03.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-04.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-05.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-06.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-07.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-08.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-09.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-10.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-11.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-12.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-13.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-bnode-01.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-bnode-02.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-reified-triples-annotation-01.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-reified-triples-annotation-02.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-reified-triples-annotation-03.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-01.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-02.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-03.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-04.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-05.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-06.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-07.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-08.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-09.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-01.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-02.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-03.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-04.ttl
+turtle	rio_turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-05.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-01.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-02.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-03.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-04.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-05.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-06.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-07.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-08.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-09.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-10.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-11.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-12.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-13.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-bnode-01.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-bnode-02.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-reified-triples-annotation-01.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-reified-triples-annotation-02.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-reified-triples-annotation-03.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-01.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-02.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-03.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-04.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-05.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-06.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-07.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-08.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-09.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-01.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-02.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-03.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-04.ttl
+turtle	rio_turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-05.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	neg:turtle12/nt-ttl12-langdir-bad-3.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	neg:turtle12/nt-ttl12-langdir-bad-5.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-bnode-1.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-langdir-1.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-langdir-2.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-nested-1.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-syntax-1.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-syntax-2.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-syntax-3.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-1.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-2.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-3.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-4.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-5.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-6.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-7.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-8.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-01.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-02.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-03.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-04.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-05.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-06.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-07.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-08.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-bnode-01.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-bnode-02.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-bnode-03.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-compound.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-01.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-02.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-03.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-04.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-nested-01.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-nested-02.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-version-01.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-version-02.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-version-03.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-version-04.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-version-05.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-version-06.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-version-07.ttl
+turtle	turtle-syntax	Turtle 1.2 syntax	pos:turtle12/turtle12-version-08.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	neg:turtle12/nt-ttl12-langdir-bad-5.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-bnode-1.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-langdir-1.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-langdir-2.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-nested-1.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-syntax-1.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-syntax-2.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-syntax-3.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-1.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-2.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-3.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-4.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-5.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-6.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-7.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-8.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-03.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-04.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-05.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-06.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-07.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-08.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-bnode-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-bnode-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-bnode-03.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-compound.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-03.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-04.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-nested-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-nested-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-03.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-04.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-05.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-06.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-07.ttl
+turtle	oxixml-turtle	Turtle 1.2 syntax	pos:turtle12/turtle12-version-08.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-03.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-04.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-05.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-06.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-07.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-08.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-09.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-10.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-11.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-12.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-13.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-bnode-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-bnode-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-reified-triples-annotation-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-reified-triples-annotation-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-reified-triples-annotation-03.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-03.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-04.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-05.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-06.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-07.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-08.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-09.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-03.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-04.ttl
+turtle	oxixml-turtle	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-05.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-03.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-04.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-05.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-06.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-07.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-08.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-09.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-10.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-11.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-12.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-annotation-13.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-bnode-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-bnode-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-reified-triples-annotation-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-reified-triples-annotation-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-reified-triples-annotation-03.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-03.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-04.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-05.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-06.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-07.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-08.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-rt-09.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-01.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-02.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-03.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-04.ttl
+turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-05.ttl
+turtle	rio_turtle	TriG 1.2 syntax	neg:trig12/trig12-base-bad-3.trig
+turtle	rio_turtle	TriG 1.2 syntax	neg:trig12/trig12-base-bad-5.trig
+turtle	rio_turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-5.trig
+turtle	rio_turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-6.trig
+turtle	rio_turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-7.trig
+turtle	rio_turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-8.trig
+turtle	rio_turtle	TriG 1.2 syntax	pos:trig12/trig12-base-1.trig
+turtle	rio_turtle	TriG 1.2 syntax	pos:trig12/trig12-base-2.trig
+turtle	rio_turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-basic-03.trig
+turtle	rio_turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-basic-04.trig
+turtle	rio_turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-inside-03.trig
+turtle	rio_turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-inside-04.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-01.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-02.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-03.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-04.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-05.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-06.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-07.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-08.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-09.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-10.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-11.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-12.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-13.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-bnode-1.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-bnode-2.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-reified-triples-annotation-01.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-reified-triples-annotation-02.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-reified-triples-annotation-03.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-01.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-02.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-03.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-04.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-05.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-06.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-07.trig
+turtle	rio_turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-08.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-01.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-02.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-03.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-04.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-05.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-06.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-07.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-08.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-09.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-10.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-11.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-12.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-13.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-bnode-1.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-bnode-2.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-reified-triples-annotation-01.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-reified-triples-annotation-02.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-reified-triples-annotation-03.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-01.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-02.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-03.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-04.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-05.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-06.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-07.trig
+turtle	rio_turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-08.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	neg:trig12/trig12-base-bad-5.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-1.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-2.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-3.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-4.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-5.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-6.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-7.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-8.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-base-1.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-base-2.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-basic-01.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-basic-02.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-basic-03.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-basic-04.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-bnode-01.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-bnode-02.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-bnode-03.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-compound.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-inside-01.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-inside-02.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-inside-03.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-inside-04.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-nested-01.trig
+turtle	oxixml-turtle	TriG 1.2 syntax	pos:trig12/trig12-syntax-nested-02.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-01.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-02.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-03.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-04.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-05.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-06.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-07.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-08.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-09.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-10.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-11.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-12.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-annotation-13.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-bnode-1.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-bnode-2.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-reified-triples-annotation-01.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-reified-triples-annotation-02.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-reified-triples-annotation-03.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-01.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-02.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-03.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-04.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-05.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-06.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-07.trig
+turtle	oxixml-turtle	TriG 1.2 evaluation	trig12/trig12-eval-rt-08.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-01.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-02.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-03.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-04.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-05.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-06.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-07.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-08.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-09.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-10.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-11.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-12.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-annotation-13.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-bnode-1.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-bnode-2.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-reified-triples-annotation-01.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-reified-triples-annotation-02.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-reified-triples-annotation-03.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-01.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-02.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-03.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-04.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-05.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-06.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-07.trig
+turtle	oxixml-turtle	TriG 1.2 round-trip	trig12/trig12-eval-rt-08.trig
+rdfxml	oxrdfxml	RDF/XML 1.1 eval	xml-canon-test001
+rdfxml	oxrdfxml	RDF/XML 1.1 eval	xml-canon-test002
+rdfxml	sophia_xml	RDF/XML 1.1 eval	xml-canon-test001
+rdfxml	sophia_xml	RDF/XML 1.1 eval	xml-canon-test002
+rdfxml	oxixml-rdfxml	RDF/XML 1.1 eval	xml-canon-test001
+rdfxml	oxixml-rdfxml	RDF/XML 1.1 eval	xml-canon-test002
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdf-containers-syntax-vs-schema-test004
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdf-containers-syntax-vs-schema-test006
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdf-ns-prefix-confusion-test0004
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdf-ns-prefix-confusion-test0011
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdf-ns-prefix-confusion-test0012
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdf-ns-prefix-confusion-test0013
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdf-ns-prefix-confusion-test0014
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdfms-difference-between-ID-and-about-test1
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdfms-difference-between-ID-and-about-test2
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdfms-difference-between-ID-and-about-test3
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdfms-empty-property-elements-test005
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdfms-empty-property-elements-test006
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdfms-empty-property-elements-test011
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdfms-empty-property-elements-test012
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdfms-not-id-and-resource-attr-test001
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdfms-not-id-and-resource-attr-test004
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdfms-not-id-and-resource-attr-test005
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	rdfms-syntax-incomplete-test004
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	xml-canon-test001
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	xml-canon-test002
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.1 eval	xmlbase-test014
+rdfxml	rdftk_io	RDF/XML 1.1 eval	datatypes-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	datatypes-test002
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-charmod-literals-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-charmod-uris-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-containers-syntax-vs-schema-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-containers-syntax-vs-schema-test002
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-containers-syntax-vs-schema-test003
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-containers-syntax-vs-schema-test004
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-containers-syntax-vs-schema-test006
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-containers-syntax-vs-schema-test007
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-containers-syntax-vs-schema-test008
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-element-not-mandatory-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-ns-prefix-confusion-test0004
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-ns-prefix-confusion-test0005
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-ns-prefix-confusion-test0006
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-ns-prefix-confusion-test0011
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-ns-prefix-confusion-test0012
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-ns-prefix-confusion-test0013
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdf-ns-prefix-confusion-test0014
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-difference-between-ID-and-about-test1
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-difference-between-ID-and-about-test2
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-difference-between-ID-and-about-test3
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-duplicate-member-props-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-empty-property-elements-test004
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-empty-property-elements-test005
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-empty-property-elements-test006
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-empty-property-elements-test010
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-empty-property-elements-test011
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-empty-property-elements-test012
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-empty-property-elements-test013
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-empty-property-elements-test014
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-empty-property-elements-test015
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-identity-anon-resources-test004
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-not-id-and-resource-attr-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-not-id-and-resource-attr-test002
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-not-id-and-resource-attr-test004
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-not-id-and-resource-attr-test005
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-rdf-names-use-test-031
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-rdf-names-use-test-032
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-rdf-names-use-test-033
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-rdf-names-use-test-034
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-rdf-names-use-test-035
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-rdf-names-use-test-036
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-rdf-names-use-test-037
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-rdf-names-use-warn-003
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-reification-required-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-reification-required-test002
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-seq-representation-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-seq-representation-test002
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-syntax-incomplete-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-syntax-incomplete-test002
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-syntax-incomplete-test004
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfms-xmllang-test006
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfs-domain-and-range-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	rdfs-domain-and-range-test002
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xml-canon-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xml-canon-test002
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xmlbase-test001
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xmlbase-test002
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xmlbase-test003
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xmlbase-test004
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xmlbase-test006
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xmlbase-test007
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xmlbase-test008
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xmlbase-test009
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xmlbase-test010
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xmlbase-test011
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xmlbase-test013
+rdfxml	rdftk_io	RDF/XML 1.1 eval	xmlbase-test014
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdf-containers-syntax-vs-schema-error001
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdf-containers-syntax-vs-schema-error002
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-abouteach-error001
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-abouteach-error002
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-difference-between-ID-and-about-error1
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-empty-property-elements-error001
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-empty-property-elements-error002
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error001
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error002
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error003
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error004
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error005
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error006
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error007
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-001
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-002
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-003
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-004
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-005
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-006
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-007
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-008
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-009
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-010
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-011
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-012
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-013
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-014
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-015
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-016
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-017
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-018
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-019
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-020
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error001
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error002
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error003
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error004
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error005
+rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error006
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-dir-01
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-dir-03
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-dir-04
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-dir-05
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-tt-02
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-tt-03
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-tt-04
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-tt-05
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-tt-06
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-01
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-02
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-03
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-04
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-05
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-06
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-07
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-08
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-09
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-10
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-11
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-12
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-13
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-14
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-15
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-16
+rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-an-reif-01.rdf
+rdfxml	oxrdfxml	RDF/XML 1.2 eval	rdf12-xml-an-13
+rdfxml	oxrdfxml	RDF/XML 1.2 eval	rdf12-xml-an-14
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-dir-01
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-dir-03
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-dir-04
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-dir-05
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-tt-02
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-tt-03
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-tt-04
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-tt-05
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-tt-06
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-01
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-02
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-03
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-04
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-05
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-06
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-07
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-08
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-09
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-10
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-11
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-12
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-13
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-14
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-15
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-16
+rdfxml	rio_xml	RDF/XML 1.2 eval	rdf12-xml-an-reif-01.rdf
+rdfxml	rio_xml	RDF/XML 1.2 negative syntax	rdf12-xml-tt-07
+rdfxml	rio_xml	RDF/XML 1.2 negative syntax	rdf12-xml-tt-08
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-dir-01
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-dir-03
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-dir-04
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-dir-05
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-tt-02
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-tt-03
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-tt-04
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-tt-05
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-tt-06
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-01
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-02
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-03
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-04
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-05
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-06
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-07
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-08
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-09
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-10
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-11
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-12
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-13
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-14
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-15
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-16
+rdfxml	rio_xml	RDF/XML 1.2 round trip	rdf12-xml-an-reif-01.rdf
+rdfxml	sophia_xml	RDF/XML 1.2 eval	rdf12-xml-an-13
+rdfxml	sophia_xml	RDF/XML 1.2 eval	rdf12-xml-an-14
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-dir-01
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-dir-03
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-dir-04
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-dir-05
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-tt-01
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-tt-02
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-tt-03
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-tt-04
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-tt-05
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-tt-06
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-01
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-02
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-03
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-04
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-05
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-06
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-07
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-08
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-09
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-10
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-11
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-12
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-13
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-14
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-15
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-16
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-reif-01.rdf
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 negative syntax	rdf12-xml-tt-07
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 negative syntax	rdf12-xml-tt-08
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-dir-01
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-dir-03
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-dir-04
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-dir-05
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-tt-02
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-tt-03
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-tt-04
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-tt-05
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-tt-06
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-01
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-02
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-03
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-04
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-05
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-06
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-07
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-08
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-09
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-10
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-11
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-12
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-13
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-14
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-15
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-16
+rdfxml	oxixml-rdfxml	RDF/XML 1.2 round trip	rdf12-xml-an-reif-01.rdf
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-13
+rdfxml	rdf-reader-rdfxml	RDF/XML 1.2 eval	rdf12-xml-an-14
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-dir-01
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-dir-02
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-dir-03
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-dir-04
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-dir-05
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-tt-01
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-tt-02
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-tt-03
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-tt-04
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-tt-05
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-tt-06
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-01
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-02
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-03
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-04
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-05
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-06
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-07
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-08
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-09
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-10
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-11
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-12
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-13
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-14
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-15
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-16
+rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-reif-01.rdf
+rdfxml	rdftk_io	RDF/XML 1.2 negative syntax	rdf12-xml-tt-07
+rdfxml	rdftk_io	RDF/XML 1.2 negative syntax	rdf12-xml-tt-08
+jsonld	rdf-jsonld-codec	fromRdf round trip	#t0016
+jsonld	rdf-jsonld-codec	fromRdf round trip	#t0027
+jsonld	oxjsonld	toRdf positive evaluation	#t0118
+jsonld	oxjsonld	toRdf positive evaluation	#t0122
+jsonld	oxjsonld	toRdf positive evaluation	#t0123
+jsonld	oxjsonld	toRdf positive evaluation	#tc013
+jsonld	oxjsonld	toRdf positive evaluation	#tdi02
+jsonld	oxjsonld	toRdf positive evaluation	#tdi04
+jsonld	oxjsonld	toRdf positive evaluation	#tdi05
+jsonld	oxjsonld	toRdf positive evaluation	#tdi06
+jsonld	oxjsonld	toRdf positive evaluation	#tdi09
+jsonld	oxjsonld	toRdf positive evaluation	#tdi10
+jsonld	oxjsonld	toRdf positive evaluation	#tdi11
+jsonld	oxjsonld	toRdf positive evaluation	#tdi12
+jsonld	oxjsonld	toRdf positive evaluation	#tdi13
+jsonld	oxjsonld	toRdf positive evaluation	#te026
+jsonld	oxjsonld	toRdf positive evaluation	#te062
+jsonld	oxjsonld	toRdf positive evaluation	#te071
+jsonld	oxjsonld	toRdf positive evaluation	#te075
+jsonld	oxjsonld	toRdf positive evaluation	#te077
+jsonld	oxjsonld	toRdf positive evaluation	#te091
+jsonld	oxjsonld	toRdf positive evaluation	#tli12
+jsonld	oxjsonld	toRdf negative evaluation (rejected)	#te115
+jsonld	oxjsonld	toRdf negative evaluation (rejected)	#te116
+jsonld	oxjsonld	toRdf negative evaluation (rejected)	#ter24
+jsonld	oxjsonld	toRdf negative evaluation (rejected)	#ter32
+jsonld	oxjsonld	toRdf negative evaluation (exact error code)	#te115
+jsonld	oxjsonld	toRdf negative evaluation (exact error code)	#te116
+jsonld	oxjsonld	toRdf negative evaluation (exact error code)	#ter02
+jsonld	oxjsonld	toRdf negative evaluation (exact error code)	#ter03
+jsonld	oxjsonld	toRdf negative evaluation (exact error code)	#ter24
+jsonld	oxjsonld	toRdf negative evaluation (exact error code)	#ter32
+jsonld	oxjsonld	fromRdf round trip	#t0016
+jsonld	oxjsonld	fromRdf round trip	#t0027
+jsonld	oxjsonld	fromRdf round trip	#t0028
+jsonld	oxjsonld	fromRdf round trip	#tdi05
+jsonld	oxjsonld	fromRdf round trip	#tdi06
+jsonld	oxjsonld	fromRdf round trip	#tdi11
+jsonld	oxjsonld	fromRdf round trip	#tdi12
+jsonld	json-ld	toRdf positive evaluation	#t0118
+jsonld	json-ld	toRdf positive evaluation	#t0128
+jsonld	json-ld	toRdf positive evaluation	#tdi09
+jsonld	json-ld	toRdf positive evaluation	#tdi10
+jsonld	json-ld	toRdf positive evaluation	#tdi11
+jsonld	json-ld	toRdf positive evaluation	#tdi12
+jsonld	json-ld	toRdf positive evaluation	#tdi13
+jsonld	json-ld	toRdf positive evaluation	#te014
+jsonld	json-ld	toRdf positive evaluation	#te026
+jsonld	json-ld	toRdf positive evaluation	#te071
+jsonld	json-ld	toRdf positive evaluation	#te122
+jsonld	json-ld	toRdf positive evaluation	#tli12
+jsonld	json-ld	toRdf negative evaluation (rejected)	#te115
+jsonld	json-ld	toRdf negative evaluation (rejected)	#te116
+jsonld	json-ld	toRdf negative evaluation (rejected)	#ter02
+jsonld	json-ld	toRdf negative evaluation (rejected)	#ter03
+jsonld	json-ld	toRdf negative evaluation (rejected)	#ter24
+jsonld	json-ld	toRdf negative evaluation (rejected)	#ter32
+jsonld	json-ld	fromRdf round trip	#t0001
+jsonld	json-ld	fromRdf round trip	#t0002
+jsonld	json-ld	fromRdf round trip	#t0003
+jsonld	json-ld	fromRdf round trip	#t0004
+jsonld	json-ld	fromRdf round trip	#t0005
+jsonld	json-ld	fromRdf round trip	#t0006
+jsonld	json-ld	fromRdf round trip	#t0007
+jsonld	json-ld	fromRdf round trip	#t0008
+jsonld	json-ld	fromRdf round trip	#t0009
+jsonld	json-ld	fromRdf round trip	#t0010
+jsonld	json-ld	fromRdf round trip	#t0011
+jsonld	json-ld	fromRdf round trip	#t0012
+jsonld	json-ld	fromRdf round trip	#t0013
+jsonld	json-ld	fromRdf round trip	#t0014
+jsonld	json-ld	fromRdf round trip	#t0015
+jsonld	json-ld	fromRdf round trip	#t0016
+jsonld	json-ld	fromRdf round trip	#t0017
+jsonld	json-ld	fromRdf round trip	#t0018
+jsonld	json-ld	fromRdf round trip	#t0019
+jsonld	json-ld	fromRdf round trip	#t0020
+jsonld	json-ld	fromRdf round trip	#t0021
+jsonld	json-ld	fromRdf round trip	#t0022
+jsonld	json-ld	fromRdf round trip	#t0023
+jsonld	json-ld	fromRdf round trip	#t0024
+jsonld	json-ld	fromRdf round trip	#t0025
+jsonld	json-ld	fromRdf round trip	#t0026
+jsonld	json-ld	fromRdf round trip	#t0027
+jsonld	json-ld	fromRdf round trip	#t0028
+jsonld	json-ld	fromRdf round trip	#tdi01
+jsonld	json-ld	fromRdf round trip	#tdi02
+jsonld	json-ld	fromRdf round trip	#tdi03
+jsonld	json-ld	fromRdf round trip	#tdi04
+jsonld	json-ld	fromRdf round trip	#tdi05
+jsonld	json-ld	fromRdf round trip	#tdi06
+jsonld	json-ld	fromRdf round trip	#tdi07
+jsonld	json-ld	fromRdf round trip	#tdi08
+jsonld	json-ld	fromRdf round trip	#tdi09
+jsonld	json-ld	fromRdf round trip	#tdi10
+jsonld	json-ld	fromRdf round trip	#tdi11
+jsonld	json-ld	fromRdf round trip	#tdi12
+jsonld	json-ld	fromRdf round trip	#tjs01
+jsonld	json-ld	fromRdf round trip	#tjs02
+jsonld	json-ld	fromRdf round trip	#tjs03
+jsonld	json-ld	fromRdf round trip	#tjs04
+jsonld	json-ld	fromRdf round trip	#tjs05
+jsonld	json-ld	fromRdf round trip	#tjs06
+jsonld	json-ld	fromRdf round trip	#tjs07
+jsonld	json-ld	fromRdf round trip	#tjs08
+jsonld	json-ld	fromRdf round trip	#tjs09
+jsonld	json-ld	fromRdf round trip	#tjs10
+jsonld	json-ld	fromRdf round trip	#tjs11
+jsonld	json-ld	fromRdf round trip	#tli01
+jsonld	json-ld	fromRdf round trip	#tli02
+jsonld	json-ld	fromRdf round trip	#tli03
+jsonld	sophia_jsonld	toRdf positive evaluation	#t0118
+jsonld	sophia_jsonld	toRdf positive evaluation	#tdi09
+jsonld	sophia_jsonld	toRdf positive evaluation	#tdi10
+jsonld	sophia_jsonld	toRdf positive evaluation	#tdi11
+jsonld	sophia_jsonld	toRdf positive evaluation	#tdi12
+jsonld	sophia_jsonld	toRdf positive evaluation	#te014
+jsonld	sophia_jsonld	toRdf positive evaluation	#te026
+jsonld	sophia_jsonld	toRdf positive evaluation	#te071
+jsonld	sophia_jsonld	toRdf positive evaluation	#te122
+jsonld	sophia_jsonld	toRdf positive evaluation	#tli12
+jsonld	sophia_jsonld	toRdf negative evaluation (rejected)	#te115
+jsonld	sophia_jsonld	toRdf negative evaluation (rejected)	#te116
+jsonld	sophia_jsonld	toRdf negative evaluation (rejected)	#ter02
+jsonld	sophia_jsonld	toRdf negative evaluation (rejected)	#ter03
+jsonld	sophia_jsonld	toRdf negative evaluation (rejected)	#ter24
+jsonld	sophia_jsonld	toRdf negative evaluation (rejected)	#ter32
+jsonld	sophia_jsonld	fromRdf round trip	#t0027
+jsonld	sophia_jsonld	fromRdf round trip	#tdi05
+jsonld	sophia_jsonld	fromRdf round trip	#tdi06
+jsonld	sophia_jsonld	fromRdf round trip	#tdi11
+jsonld	sophia_jsonld	fromRdf round trip	#tdi12
+jsonld	oxixml-jsonld	toRdf positive evaluation	#t0118
+jsonld	oxixml-jsonld	toRdf positive evaluation	#te014
+jsonld	oxixml-jsonld	toRdf positive evaluation	#te026
+jsonld	oxixml-jsonld	toRdf positive evaluation	#te071
+jsonld	oxixml-jsonld	toRdf positive evaluation	#te075
+jsonld	oxixml-jsonld	toRdf negative evaluation (rejected)	#te115
+jsonld	oxixml-jsonld	toRdf negative evaluation (rejected)	#te116
+jsonld	oxixml-jsonld	toRdf negative evaluation (rejected)	#ter24
+jsonld	oxixml-jsonld	toRdf negative evaluation (rejected)	#ter32
+jsonld	oxixml-jsonld	toRdf negative evaluation (exact error code)	#te115
+jsonld	oxixml-jsonld	toRdf negative evaluation (exact error code)	#te116
+jsonld	oxixml-jsonld	toRdf negative evaluation (exact error code)	#ter02
+jsonld	oxixml-jsonld	toRdf negative evaluation (exact error code)	#ter03
+jsonld	oxixml-jsonld	toRdf negative evaluation (exact error code)	#ter24
+jsonld	oxixml-jsonld	toRdf negative evaluation (exact error code)	#ter32
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#t0016
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#t0017
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#t0018
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#t0118
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#t0122
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#t0123
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tc013
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tc031
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tc034
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi02
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi04
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi05
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi06
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi09
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi10
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi11
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi12
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tdi13
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te005
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te026
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te028
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te029
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te040
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te048
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te050
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te051
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te056
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te057
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te059
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te060
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te062
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te066
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te071
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te075
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te076
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te077
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te078
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te089
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te090
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te091
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te126
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te127
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#te128
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tli12
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tli13
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tm005
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tso05
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tso06
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tso08
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tso09
+jsonld	rdf-reader-jsonld	toRdf positive evaluation	#tso11
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#tc029
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#te115
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#te116
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#tep02
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ter21
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ter24
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ter32
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ter42
+jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ttn01
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0001
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0006
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0007
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0008
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0014
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0015
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0017
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0018
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0020
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0021
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0023
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0025
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0026
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0027
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0029
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0033
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0048
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0049
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0050
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0051
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0053
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0054
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0055
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0056
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0057
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0059
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0060
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0067
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0068
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0069
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0070
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0072
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0083
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0084
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0088
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0091
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0093
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0099
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0104
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0106
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0112
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0115
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0117
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0118
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0119
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0120
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0126
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0174
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0175
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0177
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0178
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0182
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0186
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0187
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0188
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0196
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0197
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0207
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0213
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0214
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0216
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0217
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0219
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0220
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0221
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0224
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0225
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0232
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0233
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0246
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0247
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0248
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0249
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0250
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0251
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0252
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0253
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0254
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0255
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0257
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0259
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0261
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0262
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0269
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0271
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0272
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0273
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0274
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0275
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0276
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0277
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0278
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0279
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0281
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0282
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0283
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0284
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0287
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0289
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0290
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0291
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0292
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0293
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0296
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0297
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0298
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0301
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0302
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0317
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0318
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0321
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0322
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0323
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0324
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0325
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0326
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0327
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0328
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0329
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0330
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0331
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0332
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0333
+rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0334
+rdfa	rdf-rdfa-codec	XHTML5+RDFa 1.1	0198
+rdfa	rudof_rdfa	XHTML5+RDFa 1.1	0121
+rdfa	rudof_rdfa	XHTML5+RDFa 1.1	0198
+rdfa	rudof_rdfa	XHTML5+RDFa 1.1	0319
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0001
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0006
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0007
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0008
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0014
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0015
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0017
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0018
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0020
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0021
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0023
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0025
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0026
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0027
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0029
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0033
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0048
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0049
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0050
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0051
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0053
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0054
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0055
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0056
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0057
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0059
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0060
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0067
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0068
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0069
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0070
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0072
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0083
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0084
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0088
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0091
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0093
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0099
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0104
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0106
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0112
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0115
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0117
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0118
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0119
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0120
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0121
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0126
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0147
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0174
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0175
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0177
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0178
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0179
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0182
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0183
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0186
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0187
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0188
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0196
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0197
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0198
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0207
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0213
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0214
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0216
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0217
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0219
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0220
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0221
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0224
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0225
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0232
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0233
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0246
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0247
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0248
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0249
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0250
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0251
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0252
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0253
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0254
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0255
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0256
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0257
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0259
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0261
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0262
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0269
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0271
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0272
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0273
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0274
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0275
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0276
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0277
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0278
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0279
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0281
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0282
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0283
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0284
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0287
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0289
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0290
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0291
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0292
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0293
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0296
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0297
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0298
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0301
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0302
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0317
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0318
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0319
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0321
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0322
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0323
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0324
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0325
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0326
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0327
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0328
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0329
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0330
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0331
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0332
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0333
+rdfa	graph-rdfa-processor	XHTML5+RDFa 1.1	0334
+rdfa	rdf-rdfa-codec	XHTML1+RDFa 1.1	0198
+rdfa	rudof_rdfa	XHTML1+RDFa 1.1	0061
+rdfa	rudof_rdfa	XHTML1+RDFa 1.1	0062
+rdfa	rudof_rdfa	XHTML1+RDFa 1.1	0076
+rdfa	rudof_rdfa	XHTML1+RDFa 1.1	0077
+rdfa	rudof_rdfa	XHTML1+RDFa 1.1	0113
+rdfa	rudof_rdfa	XHTML1+RDFa 1.1	0121
+rdfa	rudof_rdfa	XHTML1+RDFa 1.1	0198
+rdfa	rudof_rdfa	XHTML1+RDFa 1.1	0226
+rdfa	rudof_rdfa	XHTML1+RDFa 1.1	0260
+rdfa	rudof_rdfa	XHTML1+RDFa 1.1	0319
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0001
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0006
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0007
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0008
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0012
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0013
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0014
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0015
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0017
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0018
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0020
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0021
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0023
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0025
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0026
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0027
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0029
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0033
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0035
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0039
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0048
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0049
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0050
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0051
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0053
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0054
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0055
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0056
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0057
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0059
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0060
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0061
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0062
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0067
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0068
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0069
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0070
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0072
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0076
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0077
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0083
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0084
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0088
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0091
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0093
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0099
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0104
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0106
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0108
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0112
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0113
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0114
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0115
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0117
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0118
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0119
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0120
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0121
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0126
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0147
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0172
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0173
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0174
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0175
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0177
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0178
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0179
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0182
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0183
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0186
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0187
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0188
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0196
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0197
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0198
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0207
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0213
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0214
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0216
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0217
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0219
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0220
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0221
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0222
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0223
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0224
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0225
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0226
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0227
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0230
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0232
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0233
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0246
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0247
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0248
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0249
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0250
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0251
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0252
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0253
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0254
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0255
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0256
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0257
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0259
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0260
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0261
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0262
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0269
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0271
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0289
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0290
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0291
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0292
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0293
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0296
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0297
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0298
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0301
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0302
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0318
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0319
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0320
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0329
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0330
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0331
+rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0332
+profile	owl-profile-validator	DL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI4.6-2D004
+profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI5.26-2D001
+profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI5.26-2D002
+profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DbackwardCompatibleWith-2D002
+profile	owl-profile-validator	QL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	owl-profile-validator	QL verdict	TestCase-3AWebOnt-2DbackwardCompatibleWith-2D002
+profile	owl-profile-validator	RL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+functional	horned-owl	Functional = reference	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
+functional	horned-owl	Functional = reference	New-2DFeature-2DKeys-2D007/premise
+functional	horned-owl	Functional = reference	New-2DFeature-2DKeys-2D007/non-conclusion
+functional	horned-owl	Functional = reference	New-2DFeature-2DObjectPropertyChain-2D001/conclusion
+functional	horned-owl	Functional = reference	New-2DFeature-2DObjectQCR-2D001/premise
+functional	horned-owl	Functional = reference	New-2DFeature-2DRational-2D002/premise
+functional	horned-owl	Functional = reference	New-2DFeature-2DRational-2D003/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DI5.26-2D001/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DI5.26-2D002/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DI5.26-2D003/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DI5.26-2D004/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DI5.26-2D005/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2Dcardinality-2D004/conclusion
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D003/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D004/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D005/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D006/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D007/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D008/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D009/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DequivalentClass-2D004/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DequivalentClass-2D009/premise
+owlxml	horned-owl	OWL/XML = reference	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
+owlxml	horned-owl	OWL/XML = reference	New-2DFeature-2DKeys-2D007/premise
+owlxml	horned-owl	OWL/XML = reference	New-2DFeature-2DKeys-2D007/non-conclusion
+owlxml	horned-owl	OWL/XML = reference	New-2DFeature-2DObjectPropertyChain-2D001/conclusion
+owlxml	horned-owl	OWL/XML = reference	New-2DFeature-2DObjectQCR-2D001/premise
+owlxml	horned-owl	OWL/XML = reference	New-2DFeature-2DRational-2D002/premise
+owlxml	horned-owl	OWL/XML = reference	New-2DFeature-2DRational-2D003/premise
+manchester	horned-owl	Manchester = reference	Datatype-2DDataComplementOf-2D001/premise
+manchester	horned-owl	Manchester = reference	Datatype-2DFloat-2DDiscrete-2D001/premise
+manchester	horned-owl	Manchester = reference	DisjointClasses-2D001/premise
+manchester	horned-owl	Manchester = reference	DisjointClasses-2D001/conclusion
+manchester	horned-owl	Manchester = reference	DisjointClasses-2D002/premise
+manchester	horned-owl	Manchester = reference	DisjointClasses-2D003/premise
+manchester	horned-owl	Manchester = reference	DisjointClasses-2D003/conclusion
+manchester	horned-owl	Manchester = reference	FS2RDF-2Ddifferent-2Dindividuals-2D2-2Dar/premise
+manchester	horned-owl	Manchester = reference	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
+manchester	horned-owl	Manchester = reference	FS2RDF-2Dsame-2Dindividual-2D2-2Dar/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DAsymmetricProperty-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DBottomDataProperty-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DBottomObjectProperty-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDataQCR-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDataQCR-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointDataProperties-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointDataProperties-2D002/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointObjectProperties-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointObjectProperties-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointObjectProperties-2D002/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointUnion-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointUnion-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DIrreflexiveProperty-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D002/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D003/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D003/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D004/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D004/non-conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D005/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D006/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D007/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D007/non-conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DNegativeDataPropertyAssertion-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DNegativeObjectPropertyAssertion-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DObjectPropertyChain-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DObjectPropertyChain-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DObjectQCR-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DObjectQCR-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DObjectQCR-2D002/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DObjectQCR-2D002/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DRational-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DRational-2D002/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DRational-2D003/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DReflexiveProperty-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DSelfRestriction-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DSelfRestriction-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DSelfRestriction-2D002/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DSelfRestriction-2D002/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DTopObjectProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	Bnode2somevaluesfrom/premise
+manchester	horned-owl	Manchester writer round trip	Bnode2somevaluesfrom/conclusion
+manchester	horned-owl	Manchester writer round trip	Datatype-2DDataComplementOf-2D001/premise
+manchester	horned-owl	Manchester writer round trip	Datatype-2DFloat-2DDiscrete-2D001/premise
+manchester	horned-owl	Manchester writer round trip	DisjointClasses-2D001/premise
+manchester	horned-owl	Manchester writer round trip	DisjointClasses-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	DisjointClasses-2D002/premise
+manchester	horned-owl	Manchester writer round trip	DisjointClasses-2D003/premise
+manchester	horned-owl	Manchester writer round trip	DisjointClasses-2D003/conclusion
+manchester	horned-owl	Manchester writer round trip	FS2RDF-2Ddifferent-2Dindividuals-2D2-2Dar/premise
+manchester	horned-owl	Manchester writer round trip	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
+manchester	horned-owl	Manchester writer round trip	FS2RDF-2Dsame-2Dindividual-2D2-2Dar/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DAsymmetricProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DBottomDataProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DBottomObjectProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDataQCR-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDataQCR-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointDataProperties-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointDataProperties-2D002/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointObjectProperties-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointObjectProperties-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointObjectProperties-2D002/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointUnion-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointUnion-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DIrreflexiveProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D002/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D003/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D003/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D004/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D004/non-conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D005/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D006/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D007/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D007/non-conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DNegativeDataPropertyAssertion-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DNegativeObjectPropertyAssertion-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectPropertyChain-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectPropertyChain-2DBJP-2D003/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectPropertyChain-2DBJP-2D004/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectQCR-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectQCR-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectQCR-2D002/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectQCR-2D002/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DRational-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DRational-2D002/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DRational-2D003/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DReflexiveProperty-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DSelfRestriction-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DSelfRestriction-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DSelfRestriction-2D002/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DSelfRestriction-2D002/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DTopObjectProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	Owl2-2Drl-2Dinvalid-2Dmincard/premise
+manchester	horned-owl	Manchester writer round trip	Owl2-2Drl-2Dinvalid-2Doneof/premise
+manchester	horned-owl	Manchester writer round trip	Qualified-2Dcardinality-2Dboolean/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dcomplement-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dintersection-2Dinst-2Dcomp/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dintersection-2Dinst-2Dcomp/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dintersection-2Dinst-2Dexpr/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dintersection-2Dinst-2Dexpr/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dintersection-2Dterm/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dunion-2Dinst-2Dcomp/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dunion-2Dinst-2Dcomp/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dunion-2Dterm/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchain-2Ddef/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dterm/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dfunctional-2Dinst/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Ddata/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Ddata/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Dinst/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dirreflexive-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dsymmetric-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dtransitive-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dterm/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dclass-2Dthing-2Dterm/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Denum-2Dinst-2Dincluded/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dirrflxv/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dsameas/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Dirrflxv/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dinst/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D1/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D2/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubst/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Drflxv/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsubst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsym/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsym/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dtrans/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dtrans/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dinv-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dkey-2Ddef/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dkey-2Ddef/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw-2Ddistinctmembers/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dndis-2Dalldisjointclasses-2Dfw/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfs-2Ddomain-2Dcond/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfs-2Drange-2Dcond/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfs-2Dsubclass-2Dcond/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfs-2Dsubclass-2Dcond/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfs-2Dsubclass-2Dtrans/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfs-2Dsubclass-2Dtrans/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfsext-2Ddomain-2Dsuperclass/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsuperclass/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dallvalues-2Dcmp-2Dclass/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dallvalues-2Dcmp-2Dclass/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dallvalues-2Dcmp-2Dprop/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dallvalues-2Dinst-2Dobj/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dallvalues-2Dinst-2Dobj/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dhasvalue-2Dcmp-2Dprop/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dhasvalue-2Dinst-2Dobj/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dhasvalue-2Dinst-2Dsubj/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dmaxcard-2Dinst-2Dobj-2Done/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dmaxcard-2Dinst-2Dobj-2Done/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dmaxcard-2Dinst-2Dobj-2Dzero/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dmaxqcr-2Dinst-2Dobj-2Done/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dmaxqcr-2Dinst-2Dobj-2Done/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dmaxqcr-2Dinst-2Dobj-2Dzero/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dsomevalues-2Dcmp-2Dclass/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dsomevalues-2Dcmp-2Dclass/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dsomevalues-2Dcmp-2Dprop/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dsomevalues-2Dinst-2Dsubj/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dsomevalues-2Dinst-2Dsubj/conclusion
+manchester	horned-owl	Manchester writer round trip	Somevaluesfrom2bnode/premise
+manchester	horned-owl	Manchester writer round trip	Somevaluesfrom2bnode/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI4.5-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI4.5-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI4.5-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI4.6-2D004/non-conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.26-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.26-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.26-2D003/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.26-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.26-2D005/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.8-2D010/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.8-2D010/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DInverseFunctionalProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DInverseFunctionalProperty-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DOntology-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DOntology-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DRestriction-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DRestriction-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DSymmetricProperty-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DSymmetricProperty-2D002/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DSymmetricProperty-2D003/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DSymmetricProperty-2D003/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DThing-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DTransitiveProperty-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DTransitiveProperty-2D002/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DallValuesFrom-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DallValuesFrom-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DallValuesFrom-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DallValuesFrom-2D002/non-conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dcardinality-2D004/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D016/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D024/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D026/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D028/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D029/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D030/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D035/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D201/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D201/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D205/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D205/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D207/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D207/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D208/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D208/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D209/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D209/non-conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D501/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D502/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D616/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D624/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D626/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D628/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D629/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D630/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D661/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D661/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D665/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D665/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D667/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D667/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D905/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdifferentFrom-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdifferentFrom-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D003/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D005/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D006/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D007/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D008/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D009/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentClass-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentClass-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentClass-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentClass-2D009/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentProperty-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentProperty-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dimports-2D011/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dimports-2D011/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DmaxCardinality-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D102/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D103/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D302-2DDirect/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D302-2DDirect/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DoneOf-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DoneOf-2D004/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DsameAs-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DsomeValuesFrom-2D003/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DsomeValuesFrom-2D003/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DunionOf-2D003/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DunionOf-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DunionOf-2D004/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Deqclass/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Deqprop/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dinst/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dirrflxv/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dinst/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Drflxv/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D1/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D2/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubst/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsym/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsym/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dtrans/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dtrans/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dinst/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Drflxv/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D1/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D2/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubst/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsym/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsym/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dtrans/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dtrans/conclusion
+mapping	horned-owl	RDF/XML writer round trip	Rdfbased-2Dsem-2Dchain-2Ddef/premise
+mapping	horned-owl	RDF/XML writer round trip	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dinst/premise
+mapping	horned-owl	RDF/XML writer round trip	Rdfbased-2Dsem-2Dchar-2Dirreflexive-2Dinst/premise
+mapping	horned-owl	RDF/XML writer round trip	Rdfbased-2Dsem-2Dinv-2Dinst/premise
+mapping	horned-owl	RDF/XML writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D001/premise
+mapping	horned-owl	RDF/XML writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D002/premise
+functional	horned-pest	Functional = reference	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
+functional	horned-pest	Functional = reference	New-2DFeature-2DKeys-2D007/premise
+functional	horned-pest	Functional = reference	New-2DFeature-2DKeys-2D007/non-conclusion
+functional	horned-pest	Functional = reference	New-2DFeature-2DObjectPropertyChain-2D001/conclusion
+functional	horned-pest	Functional = reference	New-2DFeature-2DObjectQCR-2D001/premise
+functional	horned-pest	Functional = reference	New-2DFeature-2DRational-2D002/premise
+functional	horned-pest	Functional = reference	New-2DFeature-2DRational-2D003/premise
+functional	snomed-owl	Functional parse	Consistent-2Ddataproperty-2Ddisjointness/premise
+functional	snomed-owl	Functional parse	Consistent-2DdateTime/premise
+functional	snomed-owl	Functional parse	Consistent-2Dinteger-2Dfiller/premise
+functional	snomed-owl	Functional parse	Contradicting-2Ddatatype-2Drestrictions/premise
+functional	snomed-owl	Functional parse	Contradicting-2DdateTime-2Drestrictions/premise
+functional	snomed-owl	Functional parse	Datacomplement-2Dplus-2Drestrictions/premise
+functional	snomed-owl	Functional parse	Datatype-2DDataComplementOf-2D001/premise
+functional	snomed-owl	Functional parse	Datatype-2DFloat-2DDiscrete-2D001/premise
+functional	snomed-owl	Functional parse	Datatype-2Drestriction-2Dmin-2Dmax-2Dinconsistency/premise
+functional	snomed-owl	Functional parse	Datatype-2Drestrictions-2Ddifferent-2Dtypes/premise
+functional	snomed-owl	Functional parse	Different-2Dtypes-2Dplus-2Dcomplement/premise
+functional	snomed-owl	Functional parse	DisjointClasses-2D001/premise
+functional	snomed-owl	Functional parse	DisjointClasses-2D001/conclusion
+functional	snomed-owl	Functional parse	DisjointClasses-2D002/premise
+functional	snomed-owl	Functional parse	DisjointClasses-2D003/premise
+functional	snomed-owl	Functional parse	DisjointClasses-2D003/conclusion
+functional	snomed-owl	Functional parse	FS2RDF-2Ddifferent-2Dindividuals-2D2-2Dar/premise
+functional	snomed-owl	Functional parse	FS2RDF-2Ddifferent-2Dindividuals-2D3-2Dar/premise
+functional	snomed-owl	Functional parse	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
+functional	snomed-owl	Functional parse	FS2RDF-2Dsame-2Dindividual-2D2-2Dar/premise
+functional	snomed-owl	Functional parse	Functionality-2Dclash/premise
+functional	snomed-owl	Functional parse	Inconsistent-2Dbyte-2Dfiller/premise
+functional	snomed-owl	Functional parse	Inconsistent-2Ddisjoint-2Ddataproperties/premise
+functional	snomed-owl	Functional parse	Inconsistent-2Dinteger-2Dfiller/premise
+functional	snomed-owl	Functional parse	Inconsistent_datatypes/premise
+functional	snomed-owl	Functional parse	Minus-2Dinf-2Dnot-2Dowlreal/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DAnnotationAnnotations-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DAsymmetricProperty-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DAxiomAnnotations-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DBottomDataProperty-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DBottomObjectProperty-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDataQCR-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDataQCR-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointDataProperties-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointDataProperties-2D002/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointDataProperties-2D002/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointObjectProperties-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointObjectProperties-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointObjectProperties-2D002/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointObjectProperties-2D002/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointUnion-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointUnion-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DIrreflexiveProperty-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D002/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D003/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D003/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D004/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D004/non-conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D005/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D006/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D007/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D007/non-conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DNegativeDataPropertyAssertion-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DNegativeObjectPropertyAssertion-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DObjectPropertyChain-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DObjectPropertyChain-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DObjectQCR-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DObjectQCR-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DObjectQCR-2D002/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DObjectQCR-2D002/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DRational-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DRational-2D002/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DRational-2D003/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DReflexiveProperty-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DReflexiveProperty-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DSelfRestriction-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DSelfRestriction-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DSelfRestriction-2D002/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DSelfRestriction-2D002/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DTopObjectProperty-2D001/premise
+functional	snomed-owl	Functional parse	Owlreal-2Dplus-2DoneOf/premise
+functional	snomed-owl	Functional parse	Plus-2Dand-2Dminus-2D0-2Dintegers/premise
+functional	snomed-owl	Functional parse	Plus-2Dminus-2D0-2Dplus-2Ddisjointness/premise
+functional	snomed-owl	Functional parse	Qualified-2Dcardinality-2Dboolean/premise
+functional	snomed-owl	Functional parse	Qualified-2Dcardinality-2Dboolean/conclusion
+functional	snomed-owl	Functional parse	String-2Dinteger-2Dclash/premise
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dterm
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dchar-2Dfunctional-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dchar-2Dsymmetric-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dchar-2Dtransitive-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dterm
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dterm
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dirrflxv
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dsameas
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Deqclass
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Deqprop
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dirrflxv
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Drflxv
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D1
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D2
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsym
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dtrans
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Drflxv
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D1
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D2
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsym
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dtrans
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Drflxv
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsubst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsym
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dtrans
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw-2Ddistinctmembers
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dndis-2Dalldisjointproperties-2Dfw
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dnpa-2Ddat-2Dfw
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dnpa-2Dind-2Dfw
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dbackwardcompatiblewith-2Dtype-2Dannot
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dcomment-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Ddeprecated-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dincompatiblewith-2Dtype-2Dannot
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Disdefinedby-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dlabel-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dpriorversion-2Dtype-2Dannot
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dseealso-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dversioninfo-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dcond
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dtrans
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Drdfsext-2Ddomain-2Dsubprop
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsubprop
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D001
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D002
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D003
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D004
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D005
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DInverseFunctionalProperty-2D001
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DSymmetricProperty-2D003
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2Dcardinality-2D004
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D003
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D004
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D005
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D006
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D007
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D008
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D009
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DequivalentClass-2D004
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DequivalentClass-2D009
+profile	horned-profile	EL verdict	Functionality-2Dclash
+profile	horned-profile	EL verdict	Plus-2Dminus-2D0-2Dplus-2Ddisjointness
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dchar-2Dfunctional-2Dinst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dchar-2Dtransitive-2Dinst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dterm
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dterm
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dirrflxv
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dsameas
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Deqclass
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Deqprop
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dinst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dirrflxv
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dinst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Drflxv
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D1
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D2
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsym
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dtrans
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dinst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Drflxv
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D1
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D2
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsym
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dtrans
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Drflxv
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsubst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsym
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dtrans
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw-2Ddistinctmembers
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dndis-2Dalldisjointproperties-2Dfw
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dnpa-2Ddat-2Dfw
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dnpa-2Dind-2Dfw
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dbackwardcompatiblewith-2Dtype-2Dannot
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dcomment-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Ddeprecated-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dincompatiblewith-2Dtype-2Dannot
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Disdefinedby-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dlabel-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dpriorversion-2Dtype-2Dannot
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dseealso-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dversioninfo-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dcond
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dtrans
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Drdfsext-2Ddomain-2Dsubprop
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsubprop
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI4.6-2D004
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI5.26-2D001
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI5.26-2D002
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI5.26-2D005
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D003
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D004
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D005
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D006
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D007
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D008
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D009
+profile	horned-profile	QL verdict	New-2DFeature-2DIrreflexiveProperty-2D001
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dterm
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dchar-2Dsymmetric-2Dinst
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dterm
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dterm
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dirrflxv
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Deqclass
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Deqprop
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dinst
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dirrflxv
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dinst
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Drflxv
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D1
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D2
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubst
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsym
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dtrans
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dinst
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Drflxv
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D1
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D2
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubst
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsym
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dtrans
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dndis-2Dalldisjointproperties-2Dfw
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dnpa-2Ddat-2Dfw
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dnpa-2Dind-2Dfw
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dbackwardcompatiblewith-2Dtype-2Dannot
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dcomment-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Ddeprecated-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dincompatiblewith-2Dtype-2Dannot
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Disdefinedby-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dlabel-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dpriorversion-2Dtype-2Dannot
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dseealso-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dversioninfo-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dcond
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dtrans
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Drdfsext-2Ddomain-2Dsubprop
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsubprop
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DI5.26-2D001
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DI5.26-2D002
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DI5.26-2D005
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DSymmetricProperty-2D003
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D104
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D003
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D004
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D005
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D006
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D007
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D008
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D009
+profile	horned-profile	RL verdict	Consistent-2Dinteger-2Dfiller
+profile	horned-profile	RL verdict	Inconsistent-2Dinteger-2Dfiller
+profile	horned-profile	RL verdict	New-2DFeature-2DReflexiveProperty-2D001
+profile	horned-profile	RL verdict	New-2DFeature-2DTopObjectProperty-2D001
+profile	horned-profile	RL verdict	Owl2-2Drl-2Dinvalid-2Dowlreal
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dterm
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dchar-2Dfunctional-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dchar-2Dsymmetric-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dchar-2Dtransitive-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dterm
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dirrflxv
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dsameas
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Deqclass
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Deqprop
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dirrflxv
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Drflxv
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D1
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D2
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsym
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dtrans
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Drflxv
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D1
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D2
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsym
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dtrans
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Drflxv
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsubst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsym
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dtrans
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw-2Ddistinctmembers
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dndis-2Dalldisjointproperties-2Dfw
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dnpa-2Ddat-2Dfw
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dnpa-2Dind-2Dfw
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dbackwardcompatiblewith-2Dtype-2Dannot
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dcomment-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Ddeprecated-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dincompatiblewith-2Dtype-2Dannot
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Disdefinedby-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dlabel-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dpriorversion-2Dtype-2Dannot
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dseealso-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dversioninfo-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dcond
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dtrans
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Drdfsext-2Ddomain-2Dsubprop
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsubprop
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.26-2D001
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.26-2D002
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.26-2D005
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.8-2D008
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D003
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D004
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D005
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D006
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D007
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D008
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D009
