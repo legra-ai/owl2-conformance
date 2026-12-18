@@ -3,7 +3,8 @@
 use std::sync::Arc;
 
 use super::guard::{Run, guarded};
-use super::model::{Quad, isomorphic};
+use super::iso::isomorphic;
+use super::model::Quad;
 
 /// The four syntaxes of the Turtle family.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

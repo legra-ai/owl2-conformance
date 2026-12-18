@@ -3,6 +3,7 @@
 
 pub(crate) mod adapter;
 pub(crate) mod guard;
+pub(crate) mod iso;
 pub(crate) mod model;
 pub(crate) mod ours;
 pub(crate) mod ox_family;
@@ -79,7 +80,7 @@ const BASE: &str = "http://example.org/base/";
 
 /// Runs every implementation over the line fixtures.
 pub async fn run(fixtures: &Fixtures, report: &mut Report) {
-    model::self_check();
+    iso::self_check();
     let root = fixtures.path("rdf-line-codec", "tests/fixtures/w3c");
     let all = implementations();
     for partition in &PARTITIONS {
