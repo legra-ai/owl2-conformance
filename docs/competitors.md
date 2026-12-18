@@ -500,15 +500,15 @@ Our codec: `rdf-jsonld-codec` (first row of every table).
 ### Compliance, measured (`tests/competitors`, same pinned W3C fixtures for every row)
 
 <!-- compliance:jsonld -->
-| Implementation | Version | toRdf positive evaluation | toRdf positive syntax | toRdf negative evaluation (rejected) | toRdf negative evaluation (exact error code) | fromRdf round trip |
-| --- | --- | --- | --- | --- | --- | --- |
-| **rdf-jsonld-codec** (ours) | 0.0.3 | 346 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | 53 / 54 |
-| oxjsonld | 0.2.8 | 326 / 346 | 16 / 16 | 102 / 106 | 100 / 106 | 47 / 54 |
-| json-ld | 0.23.0 | 334 / 346 | 16 / 16 | 100 / 106 | n/a | 0 / 54 |
-| sophia_jsonld | 0.10.0 | 336 / 346 | 16 / 16 | 100 / 106 | n/a | 49 / 54 |
-| oxixml-jsonld | 0.1.3 | 341 / 346 | 16 / 16 | 102 / 106 | 100 / 106 | 54 / 54 |
-| rdf-reader-jsonld | 0.5.0 | 295 / 346 | 16 / 16 | 97 / 106 | n/a | n/a |
-| jsonld | 0.30.1 | 340 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | n/a |
+| Implementation | Version | toRdf positive evaluation | toRdf positive syntax | toRdf negative evaluation (rejected) | toRdf negative evaluation (exact error code) | fromRdf round trip | fromRdf round trip (indexed writer, list cell types folded) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **rdf-jsonld-codec** (ours) | 0.0.4 | 346 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | 53 / 54 | 54 / 54 |
+| oxjsonld | 0.2.8 | 326 / 346 | 16 / 16 | 102 / 106 | 100 / 106 | 47 / 54 | n/a |
+| json-ld | 0.23.0 | 334 / 346 | 16 / 16 | 100 / 106 | n/a | 0 / 54 | n/a |
+| sophia_jsonld | 0.10.0 | 336 / 346 | 16 / 16 | 100 / 106 | n/a | 49 / 54 | n/a |
+| oxixml-jsonld | 0.1.3 | 341 / 346 | 16 / 16 | 102 / 106 | 100 / 106 | 54 / 54 | n/a |
+| rdf-reader-jsonld | 0.5.0 | 295 / 346 | 16 / 16 | 97 / 106 | n/a | n/a | n/a |
+| jsonld | 0.30.1 | 340 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | n/a | n/a |
 <!-- /compliance:jsonld -->
 
 #### Evidence
@@ -744,7 +744,7 @@ Our codec: `owl-functional-codec` (first row of every table).
 <!-- compliance:functional -->
 | Implementation | Version | Functional parse | Functional = reference | Functional writer round trip |
 | --- | --- | --- | --- | --- |
-| **owl-functional-codec** (ours) | 0.0.7 | 77 / 78 | 51 / 53 | 348 / 348 |
+| **owl-functional-codec** (ours) | 0.0.9 | 77 / 78 | 51 / 53 | 348 / 348 |
 | horned-owl | 7.1.0 | 78 / 78 | 50 / 57 | 470 / 485 |
 | horned-pest | 0.2.0 | 78 / 78 | 50 / 57 | n/a |
 | tree-sitter-owl-fn | 1.5.1 | 78 / 78 | n/a | n/a |
@@ -840,7 +840,7 @@ Our codec: `owl-xml-codec` (first row of every table).
 <!-- compliance:owlxml -->
 | Implementation | Version | OWL/XML = reference | OWL/XML writer round trip | OWL/XML parse (written documents) |
 | --- | --- | --- | --- | --- |
-| **owl-xml-codec** (ours) | 0.0.7 | 75 / 77 | 348 / 348 | n/a |
+| **owl-xml-codec** (ours) | 0.0.8 | 75 / 77 | 348 / 348 | n/a |
 | horned-owl | 7.1.0 | 50 / 57 | 485 / 485 | 77 / 77 |
 <!-- /compliance:owlxml -->
 
@@ -928,7 +928,7 @@ Our codec: `owl-manchester-codec` (first row of every table).
 <!-- compliance:manchester -->
 | Implementation | Version | Manchester = reference | Manchester writer round trip | Manchester parse (written documents) |
 | --- | --- | --- | --- | --- |
-| **owl-manchester-codec** (ours) | 0.0.5 | 74 / 77 | 341 / 348 | n/a |
+| **owl-manchester-codec** (ours) | 0.0.6 | 74 / 77 | 341 / 348 | n/a |
 | horned-owl | 7.1.0 | 6 / 57 | 259 / 485 | 76 / 76 |
 | horned-pest | 0.2.0 | - | n/a | 76 / 76 |
 | tree-sitter-owl-ms | 1.5.1 | n/a | n/a | 76 / 76 |
@@ -1022,7 +1022,7 @@ Our codec: `owl-rdf-mapping` (first row of every table).
 <!-- compliance:mapping -->
 | Implementation | Version | RDF/XML read | RDF/XML writer round trip |
 | --- | --- | --- | --- |
-| **owl-rdf-mapping** (ours) | 0.0.22 | 486 / 486 | 507 / 507 |
+| **owl-rdf-mapping** (ours) | 0.0.23 | 486 / 486 | 507 / 507 |
 | horned-owl | 7.1.0 | 464 / 486 | 479 / 485 |
 <!-- /compliance:mapping -->
 
@@ -1115,7 +1115,7 @@ Our codec: `owl-profile-validator` (first row of every table).
 <!-- compliance:profile -->
 | Implementation | Version | DL verdict | EL verdict | QL verdict | RL verdict |
 | --- | --- | --- | --- | --- | --- |
-| **owl-profile-validator** (ours) | 0.0.3 | 346 / 355 | 346 / 355 | 348 / 355 | 347 / 355 |
+| **owl-profile-validator** (ours) | 0.0.15 | 346 / 355 | 346 / 355 | 348 / 355 | 347 / 355 |
 | horned-profile | 7.1.0 | 285 / 355 | 292 / 355 | 299 / 355 | 287 / 355 |
 <!-- /compliance:profile -->
 
@@ -1198,6 +1198,13 @@ Per-case ids are in [competitors-failures.tsv](competitors-failures.tsv).
 - **RDFa:** cases are decided by the pinned SPARQL ASK queries. graph-rdfa-processor
   emits unparsable N-Triples (literal subjects, raw newlines), parsed leniently
   line by line; it and rudof_rdfa read HTML text only (XML and inlist columns n/a).
+- **JSON-LD fromRdf, our two writers:** the `fromRdf round trip` column is our streaming
+  `write_quad` writer, the one comparable with the other rows: 53/54. It fails `t0016`
+  because it cannot prove a list cell folds before later quads arrive, so it keeps the
+  cell and its `rdf:type rdf:List` statement; the expected document drops them. The
+  `indexed writer` column is `write_indexed_dataset` over an exact index with
+  `IndexedWriteOptions::fold_list_cell_types`, which folds such cells: 54/54. No
+  competitor has a second writer mode, so that column is n/a for them.
 - **JSON-LD:** the same document loader (W3C base mapped to the local fixture
   directory, nothing else) is given to every implementation. `json-ld` 0.23
   hangs on about 28 toRdf cases (3 s cap, counted failures); its `fromRdf` path

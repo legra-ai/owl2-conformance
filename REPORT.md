@@ -15,7 +15,7 @@ Columns: pass / total | fail | erratum | blocked
 | --- | --- |
 | Functional | 51 / 53 | 0 | 2 | 0 |
 | OWL/XML | 75 / 77 | 0 | 2 | 0 |
-| RDF/XML | 0 / 3 | 2 | 1 | 0 |
+| RDF/XML | 0 / 3 | 0 | 3 | 0 |
 | Turtle | 75 / 77 | 0 | 2 | 0 |
 | Manchester | 74 / 77 | 0 | 3 | 0 |
 
@@ -51,7 +51,7 @@ Columns: pass / total | fail | erratum | blocked
 - 3: test labels not DL by OWL 1 typing; OWL 2 Mapping Table 6 types the property
 - 6: an RDF/XML rendering needs declarations of its premise or another rendering to be OWL 2 DL
 - 4: a rendering has an axiom its normative RDF/XML rendering lacks
-- 2: test labels DL but an RDF/XML list ends in an IRI, not rdf:nil (Mapping §3 Table 3)
+- 4: test labels DL but an RDF/XML list ends in an IRI, not rdf:nil (Mapping §3 Table 3)
 - 2: test labels DL but types a blank node owl:NamedIndividual (Mapping §3.1.2 Table 7)
 - 2: test labels DL but a blank owl:oneOf lacks rdf:type owl:Class (Mapping §3.2.4 Table 13)
 
@@ -67,8 +67,6 @@ Columns: pass / total | fail | erratum | blocked
 - `Consistent-2Dinteger-2Dfiller` (d) RL: RL: expected false, validator says true (Member)
 - `Functionality-2Dclash` (d) EL: EL: expected false, validator says true (Member)
 - `Inconsistent-2Dinteger-2Dfiller` (d) RL: RL: expected false, validator says true (Member)
-- `New-2DFeature-2DRational-2D002` (b) RDF/XML premise: RDF/XML does not map to OWL: 1 root(s) refused; first <http://example.org/a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:02: malformed or ambiguous RDF mapping: required mapping triple missing
-- `New-2DFeature-2DRational-2D003` (b) RDF/XML premise: RDF/XML does not map to OWL: 1 root(s) refused; first <http://example.org/a> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> _:02: malformed or ambiguous RDF mapping: required mapping triple missing
 - `Plus-2Dminus-2D0-2Dplus-2Ddisjointness` (d) EL: EL: expected true, validator says false (Excluded("literal datatype: LiteralDatatypeViolation { profile: El, axiom: DataPropertyAssertion { property: Iri { scheme: \"http\", authority: Some(Authority { userinfo: None, host: \"example.org\", host_parsed: RegName(\"example.org\"), port: None }), path: \"/numberOfChildren\", query: None, fragment: None }, source: Named(Iri { scheme: \"http\",
 - `TestCase-3AWebOnt-2DI4.6-2D004` (d) EL: EL: expected false, validator says true (Member; Member)
 - `TestCase-3AWebOnt-2DI5.26-2D001` (d) EL: EL: expected true, validator says false (Excluded("assertion individual: AssertionIndividualViolation { profile: El, axiom: ClassAssertion { class: Named(Iri { scheme: \"http\", authority: Some(Authority { userinfo: None, host: \"www.w3.org\", host_parsed: RegName(\"www.w3.org\"), port: None }), path: \"/2002/03owlt/I5.26/consistent001\", query: None, fragment: Some(\"B\") }), individual: 

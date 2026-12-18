@@ -82,7 +82,8 @@ impl TestCase {
         for label in Label::ALL {
             outcome.verdicts.push((
                 label,
-                self.verdict_check(&structural, imports.as_ref().err(), owl1_typing, label),
+                self.verdict_check(&structural, imports.as_ref().err(), owl1_typing, label)
+                    .await,
             ));
         }
         Ok(outcome)
@@ -90,22 +91,25 @@ impl TestCase {
 
     /// The erratum under which the verdict matches the label, once each
     /// explained RDF/XML graph is repaired.
-    fn explained_erratum(
+    async fn explained_erratum(
         ontologies: &[Normative],
         label: Label,
         expected: bool,
     ) -> Option<Erratum> {
-        let erratum = ontologies
-            .iter()
-            .find_map(|role| role.explained_verdict(label))
-            .map(|(_, erratum)| erratum)?;
-        let member = |role: &Normative| {
-            let verdict = role
-                .explained_verdict(label)
-                .map_or_else(|| role.verdict(label), |(verdict, _)| verdict);
-            matches!(verdict, Verdict::Member)
-        };
-        (ontologies.iter().all(member) == expected).then_some(erratum)
+        let mut erratum = None;
+        let mut all_members = true;
+        for role in ontologies {
+            let verdict = match role.explained_verdict(label).await {
+                Some((verdict, explained)) => {
+                    erratum.get_or_insert(explained);
+                    verdict
+                }
+                None => role.verdict(label).await,
+            };
+            all_members &= matches!(verdict, Verdict::Member);
+        }
+        let erratum = erratum?;
+        (all_members == expected).then_some(erratum)
     }
 
     fn scope(&self, role: OntologyRole) -> Result<DocumentScope, HarnessError> {
@@ -179,7 +183,7 @@ impl TestCase {
 
     /// A test is in a profile when every ontology of the test is (OWL 2
     /// Conformance §2.2: premise, conclusion and non-conclusion alike).
-    fn verdict_check(
+    async fn verdict_check(
         &self,
         ontologies: &[Normative],
         imports: Option<&ImportFailure>,
@@ -198,7 +202,7 @@ impl TestCase {
         }
         let mut actual = true;
         for ontology in ontologies {
-            match ontology.verdict(label) {
+            match ontology.verdict(label).await {
                 Verdict::Member => {}
                 Verdict::Excluded(_) => actual = false,
                 Verdict::Undecided(reason) => {
@@ -209,7 +213,7 @@ impl TestCase {
         if actual == expected {
             return Check::Pass;
         }
-        if let Some(erratum) = Self::explained_erratum(ontologies, label, expected) {
+        if let Some(erratum) = Self::explained_erratum(ontologies, label, expected).await {
             return Check::Erratum(erratum);
         }
         if !expected && owl1_typing {
@@ -218,10 +222,10 @@ impl TestCase {
         if let Some(erratum) = Erratum::of_label(ontologies, label, expected) {
             return Check::Erratum(erratum);
         }
-        let reasons: Vec<String> = ontologies // bounded: at most four roles
-            .iter()
-            .map(|ontology| format!("{:?}", ontology.verdict(label)))
-            .collect();
+        let mut reasons: Vec<String> = Vec::new(); // bounded: at most four roles
+        for ontology in ontologies {
+            reasons.push(format!("{:?}", ontology.verdict(label).await));
+        }
         Check::Fail(format!(
             "{label}: expected {expected}, validator says {actual} ({})",
             reasons.join("; ")

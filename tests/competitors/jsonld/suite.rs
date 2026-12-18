@@ -14,6 +14,32 @@ const POSITIVE_SYNTAX: &str = "toRdf positive syntax";
 const NEGATIVE_EVALUATION: &str = "toRdf negative evaluation (rejected)";
 const NEGATIVE_CODE: &str = "toRdf negative evaluation (exact error code)";
 const FROM_RDF: &str = "fromRdf round trip";
+const FROM_RDF_INDEXED: &str = "fromRdf round trip (indexed writer, list cell types folded)";
+
+/// One way of serializing RDF as JSON-LD, scored as its own `fromRdf` column.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WriterMode {
+    /// The implementation's ordinary serializer. For ours, the streaming
+    /// `write_quad` writer, which keeps list cells typed `rdf:List` explicit,
+    /// so W3C `t0016` reads back with those type statements.
+    Ordinary,
+    /// Ours only: `write_indexed_dataset` over an exact index with
+    /// `IndexedWriteOptions::fold_list_cell_types`, the W3C FromRDF folding.
+    IndexedListFolding,
+}
+
+impl WriterMode {
+    /// Every mode, in column order.
+    const ALL: [Self; 2] = [Self::Ordinary, Self::IndexedListFolding];
+
+    /// The column title.
+    fn suite(self) -> &'static str {
+        match self {
+            Self::Ordinary => FROM_RDF,
+            Self::IndexedListFolding => FROM_RDF_INDEXED,
+        }
+    }
+}
 
 /// One JSON-LD implementation under test.
 pub trait Implementation: Send + Sync + 'static {
@@ -47,6 +73,25 @@ pub trait Implementation: Send + Sync + 'static {
         _expected: &[u8],
     ) -> Result<(Dataset, Dataset), Failure> {
         Err(Failure::rejected("no serializer", None))
+    }
+
+    /// The writer modes this implementation offers; each is scored separately.
+    fn writer_modes(&self) -> &'static [WriterMode] {
+        &[WriterMode::Ordinary]
+    }
+
+    /// [`Implementation::round_trip`] with the writer of `mode`.
+    fn round_trip_with(
+        &self,
+        mode: WriterMode,
+        case: &FromRdfCase,
+        nquads: &[u8],
+        expected: &[u8],
+    ) -> Result<(Dataset, Dataset), Failure> {
+        match mode {
+            WriterMode::Ordinary => self.round_trip(case, nquads, expected),
+            WriterMode::IndexedListFolding => Err(Failure::rejected("no indexed writer", None)),
+        }
     }
 }
 
@@ -156,16 +201,34 @@ pub async fn score_to_rdf<I: Implementation>(
     }
 }
 
-/// Runs the `fromRdf` suite for one implementation and pushes its row.
+/// Runs the `fromRdf` suite for one implementation, one row per writer mode.
 pub async fn score_from_rdf<I: Implementation>(
     implementation: &Arc<I>,
     cases: &[PreparedFromRdf],
     report: &mut Report,
 ) {
     if let Some(reason) = implementation.no_serializer() {
-        unsupported(report, implementation.as_ref(), FROM_RDF, reason);
+        for mode in WriterMode::ALL {
+            unsupported(report, implementation.as_ref(), mode.suite(), reason);
+        }
         return;
     }
+    for mode in WriterMode::ALL {
+        if !implementation.writer_modes().contains(&mode) {
+            let reason = "no indexed writer mode";
+            unsupported(report, implementation.as_ref(), mode.suite(), reason);
+            continue;
+        }
+        let outcomes = score_writer_mode(implementation, mode, cases).await;
+        push(report, implementation.as_ref(), mode.suite(), &outcomes);
+    }
+}
+
+async fn score_writer_mode<I: Implementation>(
+    implementation: &Arc<I>,
+    mode: WriterMode,
+    cases: &[PreparedFromRdf],
+) -> Outcomes {
     let mut outcomes = Outcomes::default();
     for prepared in cases {
         let case = prepared.case.clone();
@@ -173,7 +236,8 @@ pub async fn score_from_rdf<I: Implementation>(
         let expected = prepared.expected.clone();
         let worker = Arc::clone(implementation);
         let result = on_thread(move || {
-            worker.round_trip(
+            worker.round_trip_with(
+                mode,
                 &case,
                 &nquads,
                 expected.as_deref().map_or(&[][..], Vec::as_slice),
@@ -188,7 +252,7 @@ pub async fn score_from_rdf<I: Implementation>(
         };
         outcomes.record(&prepared.case.id, passed);
     }
-    push(report, implementation.as_ref(), FROM_RDF, &outcomes);
+    outcomes
 }
 
 fn push<I: Implementation>(report: &mut Report, imp: &I, suite: &str, outcomes: &Outcomes) {

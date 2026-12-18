@@ -84,6 +84,8 @@ impl RoleDocuments {
                 SINGLE
             } else if self.omits_declarations(*syntax).await {
                 Check::Erratum(Erratum::RenderingOmitsDeclaration)
+            } else if let Some(erratum) = self.repairs_to_agreement(*syntax).await {
+                Check::Erratum(erratum)
             } else {
                 Check::Fail(format!("{syntax} does not map to OWL: {failure}"))
             };
@@ -128,6 +130,18 @@ impl RoleDocuments {
             checks.push((*syntax, check));
         }
         checks
+    }
+
+    /// The erratum of the unmapped `syntax` rendering when its graph has a
+    /// documented malformation (`ERRATA.md`, malformed RDF/XML graphs) and,
+    /// once repaired, gives the ontology of every mapped rendering. The
+    /// refusal itself stands; the erratum explains it.
+    async fn repairs_to_agreement(&self, syntax: Syntax) -> Option<Erratum> {
+        let (repaired, erratum) = self.repaired(syntax).await?;
+        self.ontologies
+            .iter()
+            .all(|(_, other)| repaired.structural_difference(other).is_none())
+            .then_some(erratum)
     }
 
     /// Whether `written` is the Functional `source` read back, up to the

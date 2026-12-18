@@ -33,9 +33,9 @@ pub(crate) enum Normative {
 impl Normative {
     /// The verdict for `label`. A graph outside the reverse mapping is in
     /// no OWL 2 DL profile (OWL 2 Conformance §2.2).
-    pub(crate) fn verdict(&self, label: Label) -> Verdict {
+    pub(crate) async fn verdict(&self, label: Label) -> Verdict {
         match self {
-            Self::Ontology(ontology) => ontology.verdict(label),
+            Self::Ontology(ontology) => ontology.verdict(label).await,
             Self::NotDl(failure) | Self::Explained { failure, .. } => {
                 Verdict::Excluded(format!("not an OWL 2 DL ontology document: {failure}"))
             }
@@ -65,11 +65,11 @@ impl Normative {
 
     /// The verdict and erratum once the erratum is repaired; `None` when
     /// nothing needed repair.
-    pub(crate) fn explained_verdict(&self, label: Label) -> Option<(Verdict, Erratum)> {
+    pub(crate) async fn explained_verdict(&self, label: Label) -> Option<(Verdict, Erratum)> {
         match self {
             Self::Explained {
                 ontology, erratum, ..
-            } => Some((ontology.verdict(label), *erratum)),
+            } => Some((ontology.verdict(label).await, *erratum)),
             _ => None,
         }
     }
