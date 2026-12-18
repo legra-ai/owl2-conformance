@@ -50,16 +50,6 @@ jobs:
       - uses: actions/checkout@v7
         with: { repository: legra-ai/rdf-rdfa-codec, ref: b4972dcc7a47b7ca3ebab042d3408de584ace4d7, path: fixtures/rdf-rdfa-codec }
       - run: cargo clippy --locked --tests -- -D warnings
-      - name: DEBUG plain conformance run
-        run: |
-          cargo tree --locked -i owl-manchester-codec
-          cargo run --locked --release -- corpus/owl2-testcases-all.rdf REPORT.md
-          git diff --stat REPORT.md
-          cargo run --locked --release --quiet -- corpus/owl2-testcases-all.rdf 2>/dev/null | grep -E '^\| Manchester' | sed 's/^/DBG relative-stdout /'
-          cargo run --locked --release --quiet -- "$PWD/corpus/owl2-testcases-all.rdf" 2>/dev/null | grep -E '^\| Manchester' | sed 's/^/DBG absolute-stdout /'
-          grep -E '^\| Manchester' REPORT.md | sed 's/^/DBG file-after-run /'
-          git show HEAD:REPORT.md | grep -E '^\| Manchester' | sed 's/^/DBG committed /'
-          git rev-parse HEAD | sed 's/^/DBG head /'
       - name: Run every competitor over the pinned suites and require the committed tables
         env:
           OWL2_FIXTURES: ${{ github.workspace }}/fixtures
