@@ -18,12 +18,16 @@ impl TestCaseId {
     pub(crate) fn as_str(&self) -> &str {
         &self.0
     }
+
+    /// The last path segment of the IRI, e.g. `Bnode2somevaluesfrom`.
+    pub(crate) fn local(&self) -> &str {
+        self.0.rsplit('/').next().unwrap_or(&self.0)
+    }
 }
 
 impl fmt::Display for TestCaseId {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let local = self.0.rsplit('/').next().unwrap_or(&self.0);
-        formatter.write_str(local)
+        formatter.write_str(self.local())
     }
 }
 

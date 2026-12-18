@@ -3071,8 +3071,9 @@ dependencies = [
 
 [[package]]
 name = "owl-profile-validator"
-version = "0.0.15"
-source = "git+https://github.com/legra-ai/owl-profile-validator?rev=127ce2437912a0cf7dd2f13fc3230ebb8871752f#127ce2437912a0cf7dd2f13fc3230ebb8871752f"
+version = "0.0.19"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3b7104075c9ba70700e0b32c8b7f02fa10a63d06c67c1a8008e9552441267da7"
 dependencies = [
  "futures-core",
  "iri-rfc3987",

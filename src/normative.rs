@@ -1,6 +1,8 @@
 //! The ontology a role's profile verdicts are taken on.
 
+use crate::closure::OntologyClosure;
 use crate::erratum::Erratum;
+use crate::error::HarnessError;
 use crate::imports::ImportClosure;
 use crate::label::Label;
 use crate::mapping::MappingFailure;
@@ -11,8 +13,8 @@ use crate::verdict::Verdict;
 #[derive(Debug)]
 pub(crate) enum Normative {
     /// The structural ontology, mapped from RDF/XML or read from the only
-    /// rendering available.
-    Ontology(Box<ParsedOntology>),
+    /// rendering available, with the documents it imports.
+    Ontology(Box<OntologyClosure>),
     /// The RDF/XML graph does not map on its own (so it is not OWL 2 DL),
     /// but maps once the documented `erratum` is repaired: declarations
     /// borrowed from elsewhere, or a missing ontology header.
@@ -33,45 +35,51 @@ pub(crate) enum Normative {
 impl Normative {
     /// The verdict for `label`. A graph outside the reverse mapping is in
     /// no OWL 2 DL profile (OWL 2 Conformance §2.2).
-    pub(crate) async fn verdict(&self, label: Label) -> Verdict {
-        match self {
-            Self::Ontology(ontology) => ontology.verdict(label).await,
+    pub(crate) async fn verdict(&self, label: Label) -> Result<Verdict, HarnessError> {
+        Ok(match self {
+            Self::Ontology(closure) => closure.verdict(label).await?,
             Self::NotDl(failure) | Self::Explained { failure, .. } => {
                 Verdict::Excluded(format!("not an OWL 2 DL ontology document: {failure}"))
             }
-            Self::Unread | Self::Erratum(_) => {
-                Verdict::Undecided("no rendering could be read".to_owned())
-            }
-        }
+            Self::Unread | Self::Erratum(_) => Verdict::Unread,
+        })
     }
 
-    /// This role's ontology with the axioms of everything it imports.
+    /// This role's ontology with every document it imports.
     pub(crate) fn with_imports(self, imports: &ImportClosure) -> Self {
         match self {
-            Self::Ontology(ontology) if !ontology.imports().is_empty() => {
-                Self::Ontology(Box::new(imports.axiom_closure(&ontology)))
+            Self::Ontology(closure) if !closure.root().imports().is_empty() => {
+                Self::Ontology(Box::new(imports.closure_of(*closure)))
             }
             other => other,
         }
     }
 
-    /// The structural ontology, when the role has one.
+    /// The role's own structural ontology, when it has one.
     pub(crate) fn ontology(&self) -> Option<&ParsedOntology> {
+        self.closure().map(OntologyClosure::root)
+    }
+
+    /// The role's imports closure, when it has an ontology.
+    pub(crate) fn closure(&self) -> Option<&OntologyClosure> {
         match self {
-            Self::Ontology(ontology) => Some(ontology),
+            Self::Ontology(closure) => Some(closure),
             _ => None,
         }
     }
 
     /// The verdict and erratum once the erratum is repaired; `None` when
     /// nothing needed repair.
-    pub(crate) async fn explained_verdict(&self, label: Label) -> Option<(Verdict, Erratum)> {
-        match self {
+    pub(crate) async fn explained_verdict(
+        &self,
+        label: Label,
+    ) -> Result<Option<(Verdict, Erratum)>, HarnessError> {
+        Ok(match self {
             Self::Explained {
                 ontology, erratum, ..
-            } => Some((ontology.verdict(label).await, *erratum)),
+            } => Some((ontology.verdict(label).await?, *erratum)),
             _ => None,
-        }
+        })
     }
 
     /// The erratum that left this role without a readable rendering.

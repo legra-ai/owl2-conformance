@@ -39,13 +39,27 @@ non-conclusion, input):
   blank-node labels;
 - **(d)** owl-profile-validator's DL, EL, QL and RL verdicts, taken over all
   ontologies of the case, match the case's `test:species` / `test:profile`.
-  Verdicts are taken on the normative RDF/XML rendering. An RDF graph that
-  the reverse mapping refuses is not an OWL 2 DL ontology document, so it is
-  outside every profile. Imported ontologies come from the manifest's
+  Each verdict is one `MembershipScan` of the validator: the harness asks
+  "is this closure in OWL 2 DL / EL / QL / RL" and the validator runs every
+  check of that target, the OWL 2 DL restrictions included for a profile.
+  The harness assembles no verdict from single checks. Verdicts are taken on
+  the normative RDF/XML rendering. An RDF graph that the reverse mapping
+  refuses is not an OWL 2 DL ontology document, so it is outside every
+  profile. Imported ontologies come from the manifest's
   `test:importedOntology` entries: their declarations type the importing
-  document's reverse mapping, and verdicts are taken on the axiom closure.
-  Imports may be circular, so the declarations of the whole closure are
-  gathered before any document is mapped.
+  document's reverse mapping, and the scan reads the imports closure as a
+  stream, one ontology document after another: its ontology header (ontology
+  and version IRI), its ontology annotations, then its axioms. Imports may
+  be circular, so the declarations of the whole closure are gathered before
+  any document is mapped.
+
+  A scan answers member, not a member, or **undecided** (no violation found,
+  but a check ran out of its work budget or met a literal beyond its
+  limits). One ontology that is not a member settles the case. Otherwise an
+  undecided ontology leaves the case undecided: it is counted in its own
+  column and listed under "Undecided", never as a pass and never as a
+  failure. A label that contradicts the Profiles grammar is reported as an
+  erratum with its normative citation ([ERRATA.md](ERRATA.md)).
 
 Every reader and writer is Tokio-async; each round trip runs writer and reader
 concurrently over an 8 KiB `tokio::io::duplex` pipe, so the writer is

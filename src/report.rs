@@ -9,13 +9,14 @@ use crate::outcome::{CaseOutcome, Check};
 use crate::syntax::Syntax;
 use crate::test_case::TestCaseId;
 
-/// Pass, fail and blocked counts.
+/// Pass, fail, erratum, undecided and blocked counts.
 #[derive(Debug, Default, Clone, Copy)]
 struct Tally {
     pass: usize,
     fail: usize,
     blocked: usize,
     erratum: usize,
+    undecided: usize,
 }
 
 impl Tally {
@@ -25,6 +26,7 @@ impl Tally {
             Check::Fail(_) => self.fail += 1,
             Check::Blocked(_) => self.blocked += 1,
             Check::Erratum(_) => self.erratum += 1,
+            Check::Undecided(_) => self.undecided += 1,
             Check::NotApplicable(_) => {}
         }
     }
@@ -32,11 +34,11 @@ impl Tally {
 
 impl fmt::Display for Tally {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let total = self.pass + self.fail + self.blocked + self.erratum;
+        let total = self.pass + self.fail + self.blocked + self.erratum + self.undecided;
         write!(
             formatter,
-            "{} / {} | {} | {} | {}",
-            self.pass, total, self.fail, self.erratum, self.blocked
+            "{} / {} | {} | {} | {} | {}",
+            self.pass, total, self.fail, self.erratum, self.undecided, self.blocked
         )
     }
 }
@@ -50,6 +52,7 @@ pub(crate) struct Report {
     round_trips: BTreeMap<Syntax, Tally>,
     verdicts: BTreeMap<Label, Tally>,
     failures: Vec<(TestCaseId, String)>, // bounded: one line per failing check of the fixed corpus
+    undecided: Vec<(TestCaseId, String)>, // bounded: one line per undecided check of the fixed corpus
     blocked: BTreeMap<&'static str, usize>,
     not_applicable: BTreeMap<&'static str, usize>,
     errata: BTreeMap<Erratum, usize>,
@@ -85,6 +88,11 @@ impl Report {
                 line.truncate(400);
                 self.failures.push((id.clone(), line));
             }
+            Check::Undecided(reason) => {
+                let mut line = format!("{}: {reason}", subject());
+                line.truncate(400);
+                self.undecided.push((id.clone(), line));
+            }
             Check::Blocked(reason) => *self.blocked.entry(reason).or_default() += 1,
             Check::Erratum(erratum) => *self.errata.entry(*erratum).or_default() += 1,
             Check::NotApplicable(reason) => *self.not_applicable.entry(reason).or_default() += 1,
@@ -96,7 +104,10 @@ impl Report {
     pub(crate) fn markdown(&self) -> String {
         let mut out = String::new();
         let _ = writeln!(out, "Approved test cases: {}\n", self.cases);
-        let _ = writeln!(out, "Columns: pass / total | fail | erratum | blocked\n");
+        let _ = writeln!(
+            out,
+            "Columns: pass / total | fail | erratum | undecided | blocked\n"
+        );
         let _ = writeln!(
             out,
             "## (a) Parse, per syntax\n\n| Syntax | Result |\n| --- | --- |"
@@ -129,6 +140,13 @@ impl Report {
         for (erratum, count) in &self.errata {
             let _ = writeln!(out, "- {count}: {erratum}");
         }
+        let _ = writeln!(
+            out,
+            "\n## Undecided (no violation found, but a check could not finish)\n"
+        );
+        for (id, line) in &self.undecided {
+            let _ = writeln!(out, "- `{id}` {}", line.replace('\n', " "));
+        }
         let _ = writeln!(out, "\n## Blocked checks\n");
         for (reason, count) in &self.blocked {
             let _ = writeln!(out, "- {count}: {reason}");
@@ -142,5 +160,41 @@ impl Report {
             let _ = writeln!(out, "- `{id}` {}", line.replace('\n', " "));
         }
         out
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_undecided_verdict_has_its_own_column_and_section() {
+        let id = TestCaseId::new("http://owl.semanticweb.org/id/Some-2Dcase".to_owned());
+        let mut outcome = CaseOutcome::default();
+        outcome.verdicts.push((
+            Label::El,
+            Check::Undecided("EL: ElChainRanges gave up after 1 work units".to_owned()),
+        ));
+        outcome.verdicts.push((Label::Ql, Check::Pass));
+        let mut report = Report::default();
+        report.add(&id, &outcome);
+        let markdown = report.markdown();
+        // pass / total | fail | erratum | undecided | blocked
+        assert!(
+            markdown.contains("| EL | 0 / 1 | 0 | 0 | 1 | 0 |"),
+            "{markdown}"
+        );
+        assert!(
+            markdown.contains("| QL | 1 / 1 | 0 | 0 | 0 | 0 |"),
+            "{markdown}"
+        );
+        assert!(
+            markdown.contains(
+                "## Undecided (no violation found, but a check could not finish)\n\n\
+                 - `Some-2Dcase` (d) EL: EL: ElChainRanges gave up after 1 work units\n"
+            ),
+            "{markdown}"
+        );
+        assert!(markdown.ends_with("## Failures\n\n"), "{markdown}");
     }
 }

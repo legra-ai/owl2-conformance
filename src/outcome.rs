@@ -13,6 +13,10 @@ pub(crate) enum Check {
     Blocked(&'static str),
     /// Fails for a documented test-case or syntax erratum.
     Erratum(Erratum),
+    /// The validator found no violation but a check could not finish, so
+    /// the case is neither in nor outside the label; the reason names the
+    /// checks. Never counted as a pass or as a failure.
+    Undecided(String),
     /// The check has no subject here; not counted in the totals.
     NotApplicable(&'static str),
 }

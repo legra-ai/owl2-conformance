@@ -20,15 +20,42 @@ pub(crate) enum Erratum {
     /// The test labels its premise OWL 2 RL although it contains
     /// `ReflexiveObjectProperty`, which OWL 2 Profiles (2012) §4.2.5 excludes.
     RlLabelWithReflexiveProperty,
-    /// OWL 2 Profiles (2012) §3.1 lists irreflexive properties among QL
-    /// features but the normative QL grammar (§3.2.5, §6.2) omits
-    /// `IrreflexiveObjectProperty`; owl-profile-validator abstains, the
-    /// test follows the grammar.
-    QlIrreflexiveSpecConflict,
+    /// The test labels an ontology OWL 2 EL although an assertion has an
+    /// anonymous individual, which OWL 2 Profiles (2012) §2.2.1 excludes
+    /// ("OWL 2 EL does not support anonymous individuals";
+    /// `Individual := NamedIndividual`).
+    ElLabelWithAnonymousIndividual,
     /// The test labels an ontology OWL 2 QL although an assertion has an
     /// anonymous individual, which OWL 2 Profiles (2012) §3.2.1 excludes
     /// ("OWL 2 QL does not support anonymous individuals").
     QlLabelWithAnonymousIndividual,
+    /// The test labels an ontology OWL 2 EL although an annotation
+    /// assertion has an anonymous individual as subject or value. §2.2.1
+    /// excludes anonymous individuals and the complete EL grammar (§6.1)
+    /// has no `AnonymousIndividual := nodeID` production.
+    ElLabelWithAnonymousAnnotation,
+    /// The same for OWL 2 QL (§3.2.1; complete grammar §6.2).
+    QlLabelWithAnonymousAnnotation,
+    /// The test labels an ontology OWL 2 EL although a data property
+    /// assertion has a value of a datatype that §2.2.1 says "MUST NOT be
+    /// used in OWL 2 EL" (`xsd:float` in `Plus-minus-0-plus-disjointness`).
+    ElLabelWithForbiddenDatatype,
+    /// `WebOnt-I4.6-004` is labelled not OWL 2 EL, but its ontologies are
+    /// `EquivalentClasses` of two classes and `SameIndividual` of two named
+    /// individuals; §2.2.5 keeps the assertions of the structural
+    /// specification and the complete EL grammar (§6.1) lists
+    /// `SameIndividual`.
+    ElLabelDeniesSameIndividual,
+    /// `Consistent-integer-filler` and `Inconsistent-integer-filler` are
+    /// labelled not OWL 2 RL, but §4.2.5 takes a `superClassExpression` in
+    /// `ClassAssertion`, and §4.2.3 lists `DataAllValuesFrom`,
+    /// `DataHasValue` and `ObjectComplementOf` of a `subClassExpression`
+    /// among them.
+    RlLabelDeniesSuperClassAssertion,
+    /// `Functionality-clash` is labelled not OWL 2 EL, but §2.2.3 lists
+    /// `DataHasValue` among the EL class expressions, §2.2.5 lists
+    /// `FunctionalDataProperty`, and §2.2.1 lists `xsd:integer`.
+    ElLabelDeniesDataHasValue,
     /// Two renderings of one ontology disagree on declarations: one lacks
     /// declarations the other has (`New-Feature-Keys-007` non-conclusion,
     /// `New-Feature-ObjectPropertyChain-001` conclusion).
@@ -86,11 +113,29 @@ impl fmt::Display for Erratum {
             Self::RlLabelWithReflexiveProperty => {
                 "test labels RL but uses ReflexiveObjectProperty (excluded by OWL 2 Profiles 2012 §4.2.5)"
             }
+            Self::ElLabelWithAnonymousIndividual => {
+                "test labels EL but asserts an anonymous individual (excluded by OWL 2 Profiles 2012 §2.2.1)"
+            }
             Self::QlLabelWithAnonymousIndividual => {
                 "test labels QL but asserts an anonymous individual (excluded by OWL 2 Profiles 2012 §3.2.1)"
             }
-            Self::QlIrreflexiveSpecConflict => {
-                "OWL 2 Profiles 2012 lists QL irreflexivity in §3.1 but its grammar omits it; validator abstains"
+            Self::ElLabelWithAnonymousAnnotation => {
+                "test labels EL but annotates an anonymous individual (excluded by OWL 2 Profiles 2012 §2.2.1, §6.1)"
+            }
+            Self::QlLabelWithAnonymousAnnotation => {
+                "test labels QL but annotates an anonymous individual (excluded by OWL 2 Profiles 2012 §3.2.1, §6.2)"
+            }
+            Self::ElLabelWithForbiddenDatatype => {
+                "test labels EL but asserts a value of a datatype that MUST NOT be used in EL (OWL 2 Profiles 2012 §2.2.1)"
+            }
+            Self::ElLabelDeniesSameIndividual => {
+                "test labels not EL but EL has SameIndividual (OWL 2 Profiles 2012 §2.2.5, §6.1)"
+            }
+            Self::RlLabelDeniesSuperClassAssertion => {
+                "test labels not RL but RL class assertions take DataAllValuesFrom, DataHasValue and ObjectComplementOf (OWL 2 Profiles 2012 §4.2.3, §4.2.5)"
+            }
+            Self::ElLabelDeniesDataHasValue => {
+                "test labels not EL but EL has DataHasValue and FunctionalDataProperty (OWL 2 Profiles 2012 §2.2.3, §2.2.5)"
             }
             Self::RenderingOmitsDeclaration => {
                 "two renderings of one ontology disagree on its declarations"

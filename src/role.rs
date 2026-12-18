@@ -4,6 +4,7 @@ mod agreement;
 
 use owl_structural_model::Axiom;
 
+use crate::closure::OntologyClosure;
 use crate::erratum::Erratum;
 use crate::graph::Graph;
 use crate::graph_repair::GraphRepair;
@@ -130,7 +131,7 @@ impl RoleDocuments {
             .into_iter()
             .nth(position)
             .map_or(Normative::Unread, |(_, ontology)| {
-                Normative::Ontology(Box::new(ontology))
+                Normative::Ontology(Box::new(OntologyClosure::alone(ontology)))
             })
     }
 

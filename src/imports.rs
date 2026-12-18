@@ -7,6 +7,7 @@ use iri_rfc3987::Iri;
 use owl_rdf_mapping::{DeclarationLookup, DeclaredKinds};
 use owl_structural_model::Axiom;
 
+use crate::closure::OntologyClosure;
 use crate::graph::Graph;
 use crate::mapping::MappingFailure;
 use crate::ontology::ParsedOntology;
@@ -127,27 +128,23 @@ impl ImportClosure {
         &self.declarations
     }
 
-    /// `ontology` with the axioms of every ontology it imports, directly or
-    /// indirectly: the axiom closure profiles are defined on.
-    pub(crate) fn axiom_closure(&self, ontology: &ParsedOntology) -> ParsedOntology {
-        let mut closure = ontology.clone();
-        let mut pending: Vec<&str> = ontology.imports().iter().map(Iri::as_str).collect();
+    /// `ontology` with every ontology document it imports, directly or
+    /// indirectly, each once: the imports closure verdicts are taken on.
+    pub(crate) fn closure_of(&self, ontology: OntologyClosure) -> OntologyClosure {
+        let mut pending: Vec<&str> = ontology.root().imports().iter().map(Iri::as_str).collect();
         let mut seen: Vec<&str> = Vec::new(); // bounded: a handful per case
+        let mut imported: Vec<ParsedOntology> = Vec::new(); // bounded: a handful per case
         while let Some(iri) = pending.pop() {
             if seen.contains(&iri) {
                 continue;
             }
             seen.push(iri);
-            if let Some(imported) = self.ontologies.get(iri) {
-                imported
-                    .axioms()
-                    .iter()
-                    .cloned()
-                    .for_each(|axiom| closure.add_axiom(axiom));
-                pending.extend(imported.imports().iter().map(Iri::as_str));
+            if let Some(document) = self.ontologies.get(iri) {
+                pending.extend(document.imports().iter().map(Iri::as_str));
+                imported.push(document.clone());
             }
         }
-        closure
+        ontology.with_imported(imported)
     }
 }
 

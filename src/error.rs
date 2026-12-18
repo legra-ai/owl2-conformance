@@ -19,6 +19,8 @@ pub(crate) enum HarnessError {
     Usage(&'static str),
     #[error("cannot write the report: {0}")]
     Report(io::Error),
+    #[error("the membership scan refused the harness's closure stream: {0}")]
+    Membership(String),
 }
 
 impl HarnessError {

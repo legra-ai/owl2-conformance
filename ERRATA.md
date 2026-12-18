@@ -15,22 +15,47 @@ follows the Recommendation and refuses these documents with
 `ReadError::PrefixDeclaration`. Detection: the document has a `Prefix(` whose
 name is one of the four standard prefixes.
 
-### `New-Feature-ReflexiveProperty-001` labelled OWL 2 RL
+### Profile labels that contradict the Profiles grammar
 
-The case is labelled `test:profile test:RL` but its premise contains
-`ReflexiveObjectProperty`, which the OWL 2 RL grammar
-([Profiles §4.2.5](https://www.w3.org/TR/owl2-profiles/#Axioms_3)) does not contain.
-owl-profile-validator reports `ExcludedKind(ReflexiveObjectProperty)`.
-Detection: an RL-labelled case whose ontology has a `ReflexiveObjectProperty`
-axiom.
+The grammar of each profile is given in its "Profile Specification" section
+and in full in
+[OWL 2 Profiles §6](https://www.w3.org/TR/owl2-profiles/#Appendix:_Complete_Grammars_for_Profiles).
+A profile label covers every ontology of its case
+([Conformance §3.1.1.1](https://www.w3.org/TR/owl2-conformance/#Profile_and_Species_Identification_Tests)).
+For the cases below the label and the grammar disagree. owl-profile-validator
+follows the grammar; its `docs/standards.md` lists the same cases and its
+`tests/w3c_profile_labels.rs` pins each verdict. The reported verdict is the
+validator's; the erratum explains the disagreement (`src/label_erratum.rs`).
 
-### `TestCase:WebOnt-description-logic-104` labelled OWL 2 QL
+A label that **claims** a profile is refuted by one construct the profile
+excludes. Detection: the case is labelled with the profile, the validator
+says it is outside, and an ontology of the case has that construct.
 
-The premise asserts `ClassAssertion(:Unsatisfiable _:x)` about an anonymous
-individual. [Profiles §3.2.1](https://www.w3.org/TR/owl2-profiles/#Entities_2):
-"OWL 2 QL does not support anonymous individuals" (`Individual :=
-NamedIndividual`). Detection: a QL-labelled case whose ontology has an
-assertion with an anonymous individual operand.
+| Case | Label | Construct | Normative text |
+| --- | --- | --- | --- |
+| `WebOnt-description-logic-104`, `WebOnt-I5.26-001`, `WebOnt-I5.26-002` | QL | an assertion about an anonymous individual, such as `ClassAssertion(:B _:x)` | [§3.2.1](https://www.w3.org/TR/owl2-profiles/#Entities_2): "OWL 2 QL does not support anonymous individuals", `Individual := NamedIndividual` |
+| `WebOnt-I5.26-001`, `WebOnt-I5.26-002` | EL | the same assertion | [§2.2.1](https://www.w3.org/TR/owl2-profiles/#Entities): "OWL 2 EL does not support anonymous individuals", `Individual := NamedIndividual` |
+| `WebOnt-backwardCompatibleWith-002` | EL, QL | an annotation assertion whose subject is an anonymous individual: `AnnotationAssertion(owl:backwardCompatibleWith _:x <http://www.example.org/>)` | §2.2.1 and §3.2.1 as above. The complete grammars §6.1 (EL) and §6.2 (QL) keep `AnnotationSubject := IRI \| AnonymousIndividual` but, unlike §6.3 (RL), have no `AnonymousIndividual := nodeID` production, so no anonymous individual can be written |
+| `Plus-minus-0-plus-disjointness` | EL | a data property assertion with an `xsd:float` value | §2.2.1: "the following datatypes MUST NOT be used in OWL 2 EL: xsd:double, xsd:float, […]" |
+| `New-Feature-ReflexiveProperty-001` | RL | `ReflexiveObjectProperty` | [§4.2.5](https://www.w3.org/TR/owl2-profiles/#Axioms_3): the RL `ObjectPropertyAxiom` production does not contain it |
+
+A label that **denies** a profile cannot be refuted by one construct: every
+axiom of the case must be derivable. These errata are therefore pinned to
+the test case. Detection: the case is the one named, it is labelled outside
+the profile, the validator says every ontology of it is inside, and the
+construct the citation is about is present.
+
+| Case | Label | Construct | Normative text |
+| --- | --- | --- | --- |
+| `WebOnt-I4.6-004` | not EL | `SameIndividual(:C1 :C2)` (non-conclusion; the premise is `EquivalentClasses(:C1 :C2)`) | [§2.2.5](https://www.w3.org/TR/owl2-profiles/#Axioms): "The assertions in OWL 2 EL […] are the same as in the structural specification"; §6.1 lists `SameIndividual` |
+| `Consistent-integer-filler` | not RL | `ClassAssertion(DataAllValuesFrom(:dp xsd:integer) :a)`, beside `SubClassOf(:A DataHasValue(:dp "18"^^xsd:integer))` | §4.2.5 and §6.3: `ClassAssertion := 'ClassAssertion' '(' axiomAnnotations superClassExpression Individual ')'`; [§4.2.3](https://www.w3.org/TR/owl2-profiles/#Class_Expressions_3): `superClassExpression` lists `DataAllValuesFrom` and `DataHasValue`; [§4.2.1](https://www.w3.org/TR/owl2-profiles/#Entities_3) lists `xsd:integer` |
+| `Inconsistent-integer-filler` | not RL | `ClassAssertion(DataHasValue(:hasAge "18"^^xsd:integer) :a)` and `ClassAssertion(ObjectComplementOf(:Eighteen) :a)` | §4.2.3: `DataHasValue` is a `subClassExpression` and a `superClassExpression`; `superObjectComplementOf := 'ObjectComplementOf' '(' subClassExpression ')'`; §4.2.5 as above |
+| `Functionality-clash` | not EL | `ClassAssertion(DataHasValue(:hasAge "18"^^xsd:integer) :a)` with `FunctionalDataProperty(:hasAge)` | [§2.2.3](https://www.w3.org/TR/owl2-profiles/#Class_Expressions): `ClassExpression` lists `DataHasValue`; §2.2.5: `DataPropertyAxiom` lists `FunctionalDataProperty`; §2.2.1 lists `xsd:integer` |
+
+`New-Feature-IrreflexiveProperty-001` is not an erratum. It is labelled not
+QL, and the QL `ObjectPropertyAxiom` production (§3.2.5, §6.2) has no
+`IrreflexiveObjectProperty`, although the feature overview of §3.1 lists it.
+The validator follows the grammar, so the verdict matches the label.
 
 ### `New-Feature-Keys-007` renderings disagree
 
@@ -99,18 +124,6 @@ ontology of the case's other renderings (check b) (`src/graph_repair.rs`).
   only removes redundant types and adds none. Detection: a blank subject of
   `owl:oneOf` that has no `rdf:type` triple and whose list's first member is
   not a literal. Repair: add `rdf:type owl:Class`.
-
-## A conflict inside the Recommendation
-
-### OWL 2 QL and irreflexive properties (`New-Feature-IrreflexiveProperty-001`)
-
-[OWL 2 Profiles §3.1](https://www.w3.org/TR/owl2-profiles/#Feature_Overview_2)
-lists "irreflexive properties (IrreflexiveObjectProperty)" among the OWL 2 QL
-features, but the normative QL grammar (§3.2.5 and §6.2) omits
-`IrreflexiveObjectProperty`. owl-profile-validator deliberately abstains on
-this form for QL (see its README); the approved test follows the grammar and
-labels the case not-QL. Detection: a case labelled not-QL whose ontology has
-an `IrreflexiveObjectProperty` axiom.
 
 ## Limits of a concrete syntax
 

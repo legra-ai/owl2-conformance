@@ -50,6 +50,8 @@ jobs:
       - uses: actions/checkout@v7
         with: { repository: legra-ai/rdf-rdfa-codec, ref: b4972dcc7a47b7ca3ebab042d3408de584ace4d7, path: fixtures/rdf-rdfa-codec }
       - run: cargo clippy --locked --tests -- -D warnings
+      - name: Run the harness's own unit tests
+        run: cargo test --locked --bins
       - name: Run every competitor over the pinned suites and require the committed tables
         env:
           OWL2_FIXTURES: ${{ github.workspace }}/fixtures
