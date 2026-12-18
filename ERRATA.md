@@ -110,18 +110,24 @@ an `IrreflexiveObjectProperty` axiom.
 
 ## Limits of a concrete syntax
 
-### Manchester entity frames declare their entity
-
-In Manchester Syntax every assertion about an individual is written in an
-`Individual:` frame, and a frame declares its entity. An ontology that asserts
-facts about an individual without declaring it therefore gains a
-`Declaration(NamedIndividual(..))` after a Manchester round trip. Detection:
-the re-read ontology contains every original axiom, and every extra axiom is a
-declaration.
+Manchester frame declarations are not an erratum. OWL 2 Manchester Syntax
+(2012) [§4.2](https://www.w3.org/TR/owl2-manchester-syntax/#Formal_Description_for_Mapping_to_OWL_2_Functional-Style_Syntax)
+produces a declaration for every frame, and by the grammar of
+[§2.5](https://www.w3.org/TR/owl2-manchester-syntax/#Frames_and_Miscellaneous) some axioms
+exist only inside their subject's frame: `SubClassOf:` and `HasKey:` of a
+named class in its `Class:` frame, and class and (negative) property
+assertions about a named individual in its `Individual:` frame. Checks (b) and
+(c) therefore compare a Manchester rendering with the original ontology plus
+the declarations of exactly those frame entities (`src/manchester_frames.rs`).
+Any other extra declaration, or any other difference, still fails. The two
+Manchester (b) errata are the `New-Feature-Keys-007` errata of its Functional
+source, reproduced.
 
 ### Manchester Syntax has no general class axioms
 
-A subclass axiom whose subclass is a class expression, such as
+[Manchester Syntax §2.5](https://www.w3.org/TR/owl2-manchester-syntax/#Frames_and_Miscellaneous):
+`SubClassOf:` occurs only in `classFrame`, whose subject is a class IRI, and
+`misc` has no subclass form. A subclass axiom whose subclass is a class expression, such as
 `SubClassOf(ObjectAllValuesFrom(:r :c) :d)`, has no Manchester form: every
 `SubClassOf:` clause belongs to a named class's frame (owl-manchester-codec
 README, "Typed errors report forms that Manchester syntax cannot express").
@@ -130,7 +136,9 @@ non-named subclass.
 
 ### Manchester annotations need a framed subject
 
-An annotation assertion is written in its subject's frame, and a frame
+[Manchester Syntax §2.5](https://www.w3.org/TR/owl2-manchester-syntax/#Frames_and_Miscellaneous):
+`Annotations:` about an IRI occurs only in an entity frame, and by §4.2 every
+frame declares its entity with the frame's kind. An annotation assertion is written in its subject's frame, and a frame
 header names an entity kind. When no axiom of the ontology gives the IRI a
 kind (no declaration, no assertion or subclass axiom about it), as for an
 individual used only inside `ObjectOneOf`, the assertion cannot be written.

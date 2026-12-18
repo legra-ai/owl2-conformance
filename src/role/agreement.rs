@@ -135,8 +135,7 @@ impl RoleDocuments {
     /// exactly as its source does.
     fn reproduces(syntax: Syntax, source: &ParsedOntology, written: &ParsedOntology) -> bool {
         source.structural_difference(written).is_none()
-            || (syntax == Syntax::Manchester
-                && Erratum::manchester_declarations(source, written).is_some())
+            || (syntax == Syntax::Manchester && source.agrees_in_manchester(written))
     }
 
     async fn compare(
@@ -149,10 +148,8 @@ impl RoleDocuments {
         let Some(difference) = reference.structural_difference(other) else {
             return Check::Pass;
         };
-        if syntax == Syntax::Manchester
-            && let Some(erratum) = Erratum::manchester_declarations(reference, other)
-        {
-            return Check::Erratum(erratum);
+        if syntax == Syntax::Manchester && reference.agrees_in_manchester(other) {
+            return Check::Pass;
         }
         let graph = self
             .rdf_xml_graph()

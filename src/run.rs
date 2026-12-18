@@ -244,10 +244,9 @@ impl RoundTrip {
                         None => Check::Pass,
                         Some(_)
                             if syntax == Syntax::Manchester
-                                && let Some(erratum) =
-                                    Erratum::manchester_declarations(expected, actual) =>
+                                && expected.agrees_in_manchester(actual) =>
                         {
-                            Check::Erratum(erratum)
+                            Check::Pass
                         }
                         Some(difference) => Check::Fail(difference.to_string()),
                     }
