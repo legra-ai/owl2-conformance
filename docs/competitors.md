@@ -922,7 +922,7 @@ Our codec: `owl-manchester-codec` (first row of every table).
 <!-- compliance:manchester -->
 | Implementation | Version | Manchester = reference | Manchester writer round trip | Manchester parse (written documents) |
 | --- | --- | --- | --- | --- |
-| **owl-manchester-codec** (ours) | 0.0.4 | 10 / 42 | 193 / 326 | n/a |
+| **owl-manchester-codec** (ours) | 0.0.4 | 40 / 42 | 320 / 326 | n/a |
 | horned-owl | 7.1.0 | 6 / 57 | 259 / 485 | 42 / 42 |
 | horned-pest | 0.2.0 | - | n/a | 42 / 42 |
 | tree-sitter-owl-ms | 1.5.1 | n/a | n/a | 42 / 42 |

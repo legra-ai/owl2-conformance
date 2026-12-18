@@ -53,17 +53,6 @@ impl Conformance {
             ));
         }
         let text = String::from_utf8_lossy(&output.stdout).into_owned();
-        for line in text.lines().filter(|line| line.starts_with("| Manchester")) {
-            eprintln!("conformance binary: {line}");
-        }
-        eprintln!(
-            "conformance binary stderr: {}",
-            String::from_utf8_lossy(&output.stderr)
-                .lines()
-                .take(5)
-                .collect::<Vec<_>>()
-                .join(" / ")
-        );
         Ok(Self { text })
     }
 
