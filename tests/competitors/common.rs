@@ -280,6 +280,8 @@ impl Report {
         let committed_document = std::fs::read_to_string(DOCUMENT).map_err(|e| e.to_string())?;
         let committed_failures = std::fs::read_to_string(FAILURES).unwrap_or_default();
         if committed_document != document || committed_failures != failures {
+            report_difference(DOCUMENT, &committed_document, &document);
+            report_difference(FAILURES, &committed_failures, &failures);
             return Err("compliance tables are stale: rerun with -- --write and commit".to_owned());
         }
         Ok(())
@@ -307,4 +309,22 @@ fn replace_region(document: &str, name: &str, table: &str) -> Result<String, Str
 /// Reads a file as bytes, panicking with the path on failure (fixtures are pinned).
 pub fn read(path: &Path) -> Vec<u8> {
     std::fs::read(path).unwrap_or_else(|e| panic!("{}: {e}", path.display()))
+}
+
+/// Prints the first differing lines of a committed file and its regeneration.
+fn report_difference(name: &str, committed: &str, generated: &str) {
+    let committed: Vec<&str> = committed.lines().collect();
+    let generated: Vec<&str> = generated.lines().collect();
+    let mut shown = 0;
+    for index in 0..committed.len().max(generated.len()) {
+        let old = committed.get(index).copied().unwrap_or("<missing>");
+        let new = generated.get(index).copied().unwrap_or("<missing>");
+        if old != new && shown < 20 {
+            eprintln!(
+                "{name}:{}\n  committed: {old}\n  generated: {new}",
+                index + 1
+            );
+            shown += 1;
+        }
+    }
 }
