@@ -31,3 +31,46 @@ thiserror = "2"
 [[bin]]
 name = "owl2-conformance"
 path = "src/main.rs"
+
+# Competitor compliance harness (tests/competitors): every crate below is a
+# development dependency, so none of them reaches the conformance binary.
+[dev-dependencies]
+rdf-jsonld-codec = "0.0.1"
+rdf-rdfa-codec = "0.0.8"
+oxrdf = { version = "0.3", features = ["rdfc-10"] }
+oxttl = "0.2.6"
+oxrdfxml = "0.2.6"
+oxjsonld = "0.2.8"
+oxiri = "0.3.1"
+rio_api = "0.8.6"
+rio_turtle = "0.8.6"
+rio_xml = "0.8.6"
+sophia_api = "0.10.0"
+sophia_turtle = "0.10.0"
+sophia_xml = "0.10.0"
+sophia_jsonld = "0.10.0"
+nquads-syntax = "0.21.0"
+turtle-syntax = "6.0.0"
+json-ld = "0.23.0"
+oxixml-turtle = "0.1.3"
+oxixml-rdfxml = "0.1.3"
+oxixml-jsonld = "0.1.3"
+oxixml-rdfa = "0.1.3"
+rudof_rdfa = "0.3.49"
+graph-rdfa-processor = "0.4.0"
+rdf-reader-ntriples = "0.5.0"
+rdf-reader-nquads = "0.5.0"
+rdf-reader-turtle = "0.5.0"
+rdf-reader-trig = "0.5.0"
+rdf-reader-rdfxml = "0.5.0"
+rdf-reader-jsonld = "0.5.0"
+rdftk_io = "0.3.4"
+horned-pest = "0.2.0"
+horned-profile = "7.1.0"
+tree-sitter-owl-ms = "1.5.1"
+snomed-owl = "0.62.0"
+
+[[test]]
+name = "competitors"
+path = "tests/competitors/main.rs"
+harness = false

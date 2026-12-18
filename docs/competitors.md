@@ -89,3 +89,55 @@ validator crate was found besides horned-owl/horned-bin profile tooling (?).
 - **owl-rdf-mapping**: horned-owl (RDF reader/writer implements the mapping); OWLAPI 5.
 - **iri-namespace**: prefixmap, curie, oxiri, iref, sophia_iri, rdf-types; Jena PrefixMap, RDF4J Namespaces, rdflib NamespaceManager.
 - **owl-profile-validator** (survey only): horned-bin/horned-owl profile tooling (?), whelk (EL reasoning, not validation); OWLAPI 5 `OWL2ELProfile`/`OWL2QLProfile`/`OWL2RLProfile`/`OWL2DLProfile`, stain/profilechecker, ELK.
+
+# Compliance matrices (generated)
+
+## line
+
+<!-- compliance:line -->
+<!-- /compliance:line -->
+
+## turtle
+
+<!-- compliance:turtle -->
+<!-- /compliance:turtle -->
+
+## rdfxml
+
+<!-- compliance:rdfxml -->
+<!-- /compliance:rdfxml -->
+
+## jsonld
+
+<!-- compliance:jsonld -->
+<!-- /compliance:jsonld -->
+
+## rdfa
+
+<!-- compliance:rdfa -->
+<!-- /compliance:rdfa -->
+
+## functional
+
+<!-- compliance:functional -->
+<!-- /compliance:functional -->
+
+## owlxml
+
+<!-- compliance:owlxml -->
+<!-- /compliance:owlxml -->
+
+## manchester
+
+<!-- compliance:manchester -->
+<!-- /compliance:manchester -->
+
+## mapping
+
+<!-- compliance:mapping -->
+<!-- /compliance:mapping -->
+
+## profile
+
+<!-- compliance:profile -->
+<!-- /compliance:profile -->
