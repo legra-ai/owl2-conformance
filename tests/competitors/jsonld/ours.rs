@@ -5,16 +5,17 @@ use std::num::NonZeroUsize;
 use iri_rfc3987::Iri;
 use rdf_jsonld_codec::{
     ContextCacheLimits, ContextLimits, ContextResolver, DecodeError, DocumentLoader,
-    DocumentRequest, ExpandContext, InputForm, JsonLdReader, JsonLdWriter, JsonLiteralForm,
-    LoadRefusal, ProcessingMode, RdfDirection, ReadLimits, ReadOptions, RemoteDocument,
-    WriteOptions,
+    DocumentRequest, ExpandContext, IndexedWriteOptions, InputForm, JsonLdReader, JsonLdWriter,
+    JsonLiteralForm, LoadRefusal, ProcessingMode, RdfDirection, ReadLimits, ReadOptions,
+    RemoteDocument, WriteOptions,
 };
 
 use super::dataset::Dataset;
 use super::documents::Documents;
 use super::guard::Failure;
+use super::indexed::FixtureIndex;
 use super::manifest::{Direction, FromRdfCase, Mode, ToRdfCase};
-use super::suite::Implementation;
+use super::suite::{Implementation, WriterMode};
 
 const LIMIT: usize = 8 * 1024 * 1024;
 const SCOPE: &str = "urn:w3c:fromrdf";
@@ -140,31 +141,56 @@ impl Ours {
         Ok(dataset)
     }
 
-    async fn write(case: &FromRdfCase, nquads: &[u8]) -> Result<Vec<u8>, Failure> {
-        let options = WriteOptions {
+    fn write_options(case: &FromRdfCase) -> Result<WriteOptions, Failure> {
+        Ok(WriteOptions {
             scope: iri(SCOPE)?,
             max_item_bytes: 1 << 20,
             use_rdf_type: case.rdf_type,
             use_native_types: case.native_types,
             rdf_direction: case.direction.map(direction),
-        };
+        })
+    }
+
+    fn quads(nquads: &[u8]) -> Result<Vec<rdf_structural_model::Quad>, Failure> {
         let text = std::str::from_utf8(nquads).map_err(Failure::crashed)?;
-        let mut writer = JsonLdWriter::new(Vec::new(), options);
         let syntax =
             rdf_line_codec::LineSyntax::new(iri(SCOPE)?, rdf_line_codec::RdfVersion::V12, 32);
+        let mut quads = Vec::new();
         for line in text.lines() {
             let parsed = syntax
                 .parse_nquad(line.as_bytes())
                 .map_err(Failure::crashed)?;
-            if let Some(quad) = parsed {
-                writer
-                    .write_quad(&quad)
-                    .await
-                    .map_err(|e| Failure::rejected(e, None))?;
-            }
+            quads.extend(parsed);
+        }
+        Ok(quads)
+    }
+
+    /// `write_quad` per quad: the streaming writer, which keeps list cells
+    /// typed `rdf:List` explicit (W3C FromRDF `t0016`).
+    async fn write_streaming(case: &FromRdfCase, nquads: &[u8]) -> Result<Vec<u8>, Failure> {
+        let mut writer = JsonLdWriter::new(Vec::new(), Self::write_options(case)?);
+        for quad in Self::quads(nquads)? {
+            writer
+                .write_quad(&quad)
+                .await
+                .map_err(|e| Failure::rejected(e, None))?;
         }
         writer
             .finish()
+            .await
+            .map_err(|e| Failure::rejected(e, None))
+    }
+
+    /// `write_indexed_dataset` over an exact index with
+    /// `IndexedWriteOptions::fold_list_cell_types`, the W3C FromRDF list folding.
+    async fn write_indexed(case: &FromRdfCase, nquads: &[u8]) -> Result<Vec<u8>, Failure> {
+        let index = FixtureIndex::new(Self::quads(nquads)?);
+        let budget = NonZeroUsize::new(1 << 20).ok_or_else(|| Failure::crashed("zero budget"))?;
+        JsonLdWriter::new(Vec::new(), Self::write_options(case)?)
+            .write_indexed_dataset(
+                &index,
+                IndexedWriteOptions::new(budget).fold_list_cell_types(),
+            )
             .await
             .map_err(|e| Failure::rejected(e, None))
     }
@@ -191,14 +217,22 @@ impl Implementation for Ours {
         runtime()?.block_on(self.read_case(case, input))
     }
 
-    fn round_trip(
+    fn writer_modes(&self) -> &'static [WriterMode] {
+        &[WriterMode::Ordinary, WriterMode::IndexedListFolding]
+    }
+
+    fn round_trip_with(
         &self,
+        mode: WriterMode,
         case: &FromRdfCase,
         nquads: &[u8],
         expected: &[u8],
     ) -> Result<(Dataset, Dataset), Failure> {
         runtime()?.block_on(async {
-            let written = Self::write(case, nquads).await?;
+            let written = match mode {
+                WriterMode::Ordinary => Self::write_streaming(case, nquads).await?,
+                WriterMode::IndexedListFolding => Self::write_indexed(case, nquads).await?,
+            };
             let actual = Self::read_plain(&written, case.direction).await?;
             let expected = Self::read_plain(expected, case.direction).await?;
             Ok((actual, expected))

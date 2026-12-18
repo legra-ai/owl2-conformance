@@ -14,6 +14,7 @@
 mod dataset;
 mod documents;
 mod guard;
+mod indexed;
 mod json_ld;
 mod manifest;
 mod mskvarc;

@@ -3,14 +3,12 @@
 use std::fmt;
 
 use owl_profile_validator::{
-    AnnotationPropertyDeclarationCoverage, ClosureCheck, DatatypeAdmission,
-    DatatypeDefinitionOrder, DatatypeDefinitions, DeclarationDisjointness, DefinedDatatypeUses,
-    EntityDeclarationCoverage, OntologyDocument, Profile, ReservedDeclarations,
-    check_anonymous_individual_graph, check_dl_anonymous_operands,
-    check_property_hierarchy_regularity, check_reserved_ontology_iri,
-    check_simple_object_properties,
+    AnnotationPropertyDeclarationCoverage, AnonymousIndividualGraph, AnonymousOperands,
+    AxiomPosition, ClosureCheck, DatatypeAdmission, DatatypeDefinitionOrder, DatatypeDefinitions,
+    DeclarationDisjointness, DefinedDatatypeUses, DocumentId, EntityDeclarationCoverage, Profile,
+    PropertyHierarchyRegularity, ReservedDeclarations, ScopedAxiom, SimpleObjectProperties,
+    check_reserved_ontology_iri,
 };
-use owl_structural_model::Axiom;
 
 use crate::label::Label;
 use crate::ontology::ParsedOntology;
@@ -41,8 +39,8 @@ impl Verdict {
 
 impl ParsedOntology {
     /// The verdict for `label`. Profiles are restrictions of OWL 2 DL.
-    pub(crate) fn verdict(&self, label: Label) -> Verdict {
-        let dl = self.dl_verdict();
+    pub(crate) async fn verdict(&self, label: Label) -> Verdict {
+        let dl = self.dl_verdict().await;
         let profile = match label {
             Label::Dl => return dl,
             Label::El => Profile::El,
@@ -50,7 +48,7 @@ impl ParsedOntology {
             Label::Rl => Profile::Rl,
         };
         match dl {
-            Verdict::Member => ProfileRules::new(profile).verdict(self),
+            Verdict::Member => ProfileRules::new(profile).verdict(self).await,
             other => other,
         }
     }
@@ -59,102 +57,120 @@ impl ParsedOntology {
         WORK_PER_AXIOM.saturating_mul(self.axioms().len().max(1))
     }
 
-    fn dl_verdict(&self) -> Verdict {
+    async fn dl_verdict(&self) -> Verdict {
         let budget = self.budget();
         let axioms = self.axioms();
-        if let Some(position) = check_reserved_ontology_iri(&self.id()) {
+        if let Some(position) = check_reserved_ontology_iri(&self.id()).await {
             return Verdict::excluded("reserved ontology IRI", position);
         }
-        let closure = [
+        let checks = [
             closure(
                 EntityDeclarationCoverage::new(budget),
                 axioms,
                 "entity declaration coverage",
-            ),
+            )
+            .await,
             closure(
                 AnnotationPropertyDeclarationCoverage::new(budget),
                 axioms,
                 "annotation property declarations",
-            ),
+            )
+            .await,
             closure(
                 ReservedDeclarations::new(budget),
                 axioms,
                 "reserved vocabulary declarations",
-            ),
+            )
+            .await,
             closure(
                 DeclarationDisjointness::new(budget),
                 axioms,
                 "declaration disjointness",
-            ),
-            closure(DatatypeAdmission::new(budget), axioms, "datatype admission"),
+            )
+            .await,
+            closure(DatatypeAdmission::new(budget), axioms, "datatype admission").await,
             closure(
                 DatatypeDefinitions::new(budget),
                 axioms,
                 "datatype definitions",
-            ),
+            )
+            .await,
             closure(
                 DatatypeDefinitionOrder::new(budget),
                 axioms,
                 "datatype definition order",
-            ),
+            )
+            .await,
             closure(
                 DefinedDatatypeUses::new(budget),
                 axioms,
                 "defined datatype uses",
-            ),
+            )
+            .await,
+            closure(
+                SimpleObjectProperties::new(budget),
+                axioms,
+                "simple object properties",
+            )
+            .await,
+            closure(
+                PropertyHierarchyRegularity::new(budget),
+                axioms,
+                "property hierarchy regularity",
+            )
+            .await,
         ];
-        if let Some(verdict) = closure
+        if let Some(verdict) = checks
             .into_iter()
             .find(|verdict| *verdict != Verdict::Member)
         {
             return verdict;
         }
-        match check_simple_object_properties(axioms, budget) {
-            Ok(None) => {}
-            Ok(Some(violation)) => return Verdict::excluded("simple object properties", violation),
-            Err(limit) => return Verdict::undecided("simple object properties", limit),
+        // One document: the anonymous individuals of this ontology share a scope.
+        let scoped: Vec<ScopedAxiom> = axioms
+            .iter()
+            .map(|axiom| ScopedAxiom::new(DocumentId::new(0), axiom.clone()))
+            .collect();
+        let documents = [
+            closure(
+                AnonymousIndividualGraph::new(budget),
+                &scoped,
+                "anonymous individual graph",
+            )
+            .await,
+            closure(
+                AnonymousOperands::new(budget),
+                &scoped,
+                "anonymous operands",
+            )
+            .await,
+        ];
+        if let Some(verdict) = documents
+            .into_iter()
+            .find(|verdict| *verdict != Verdict::Member)
+        {
+            return verdict;
         }
-        match check_property_hierarchy_regularity(axioms, budget) {
-            Ok(None) => {}
-            Ok(Some(violation)) => {
-                return Verdict::excluded("property hierarchy regularity", violation);
-            }
-            Err(limit) => return Verdict::undecided("property hierarchy regularity", limit),
-        }
-        let documents = [OntologyDocument::new(axioms)];
-        match check_anonymous_individual_graph(&documents, budget) {
-            Ok(None) => {}
-            Ok(Some(violation)) => {
-                return Verdict::excluded("anonymous individual graph", violation);
-            }
-            Err(limit) => return Verdict::undecided("anonymous individual graph", limit),
-        }
-        match check_dl_anonymous_operands(&documents, budget) {
-            Ok(None) => {}
-            Ok(Some(violation)) => return Verdict::excluded("anonymous operands", violation),
-            Err(limit) => return Verdict::undecided("anonymous operands", limit),
-        }
-        ProfileRules::dl().verdict(self)
+        ProfileRules::dl().verdict(self).await
     }
 }
 
-/// Feed the axioms through `check` one at a time.
-fn closure<C>(mut check: C, axioms: &[Axiom], rule: &str) -> Verdict
+/// Feed the items through `check` one at a time.
+pub(crate) async fn closure<C, I>(mut check: C, items: &[I], rule: &str) -> Verdict
 where
-    C: ClosureCheck<Axiom>,
+    C: ClosureCheck<I>,
     C::Violation: fmt::Debug,
     C::Error: fmt::Debug,
 {
-    for (ordinal, axiom) in axioms.iter().enumerate() {
+    for (ordinal, item) in (0u64..).zip(items) {
         if check.is_decided() {
             break;
         }
-        let position = owl_profile_validator::AxiomPosition::new(ordinal as u64);
-        if let Err(error) = check.observe(position, axiom) {
+        if let Err(error) = check.observe(AxiomPosition::new(ordinal), item).await {
             return Verdict::undecided(rule, error);
         }
     }
-    match check.finish() {
+    match check.finish().await {
         Ok(None) => Verdict::Member,
         Ok(Some(violation)) => Verdict::excluded(rule, violation),
         Err(error) => Verdict::undecided(rule, error),
