@@ -55,7 +55,9 @@ jobs:
           cargo tree --locked -i owl-manchester-codec
           cargo run --locked --release -- corpus/owl2-testcases-all.rdf REPORT.md
           git diff --stat REPORT.md
-          git status --short | head
+          cargo run --locked --release --quiet -- corpus/owl2-testcases-all.rdf 2>/dev/null | grep -E '^\| Manchester' | sed 's/^/DBG relative-stdout /'
+          cargo run --locked --release --quiet -- "$PWD/corpus/owl2-testcases-all.rdf" 2>/dev/null | grep -E '^\| Manchester' | sed 's/^/DBG absolute-stdout /'
+          cd fixtures/.. && env | grep -E '^(CARGO|RUST)' | sed 's/^/DBG env /'
       - name: Run every competitor over the pinned suites and require the committed tables
         env:
           OWL2_FIXTURES: ${{ github.workspace }}/fixtures
