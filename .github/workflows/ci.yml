@@ -27,3 +27,30 @@ jobs:
         run: |
           cargo run --locked --release -- corpus/owl2-testcases-all.rdf REPORT.md
           git diff --exit-code REPORT.md
+
+  competitor-compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
+        with:
+          toolchain: 1.99.1
+          components: clippy, rustfmt
+          rustflags: -D warnings
+      # The fixtures are the codec repositories' own pinned W3C suites,
+      # checked out at the commits recorded here.
+      - uses: actions/checkout@v7
+        with: { repository: legra-ai/rdf-line-codec, ref: 803f1011be906a1548986d53dda54c87e6bfb47d, path: fixtures/rdf-line-codec }
+      - uses: actions/checkout@v7
+        with: { repository: legra-ai/rdf-turtle-codec, ref: 5c4a91af099b6de517228b3844dc2a34469bf63f, path: fixtures/rdf-turtle-codec }
+      - uses: actions/checkout@v7
+        with: { repository: legra-ai/rdf-xml-codec, ref: a744901b8f2d52e83c8fb0b128ecd8e8463a003a, path: fixtures/rdf-xml-codec }
+      - uses: actions/checkout@v7
+        with: { repository: legra-ai/rdf-jsonld-codec, ref: c16c2597ae7b687dbcf01ff6f718df63ca7a09db, path: fixtures/rdf-jsonld-codec }
+      - uses: actions/checkout@v7
+        with: { repository: legra-ai/rdf-rdfa-codec, ref: b4972dcc7a47b7ca3ebab042d3408de584ace4d7, path: fixtures/rdf-rdfa-codec }
+      - run: cargo clippy --locked --tests -- -D warnings
+      - name: Run every competitor over the pinned suites and require the committed tables
+        env:
+          OWL2_FIXTURES: ${{ github.workspace }}/fixtures
+        run: cargo test --locked --release --test competitors
