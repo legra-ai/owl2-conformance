@@ -120,24 +120,48 @@ validator crate was found besides horned-owl/horned-bin profile tooling (?).
 ## functional
 
 <!-- compliance:functional -->
+| Implementation | Version | Functional parse | Functional = reference | Functional writer round trip |
+| --- | --- | --- | --- | --- |
+| **owl-functional-codec** (ours) | 0.0.3 | 42 / 78 | 39 / 41 | 326 / 326 |
+| horned-owl | 7.1.0 | 78 / 78 | 50 / 57 | 470 / 485 |
+| horned-pest | 0.2.0 | 78 / 78 | 50 / 57 | n/a |
+| snomed-owl | 0.62.0 | 0 / 78 | n/a | n/a |
 <!-- /compliance:functional -->
 
 ## owlxml
 
 <!-- compliance:owlxml -->
+| Implementation | Version | OWL/XML = reference | OWL/XML writer round trip | OWL/XML parse (written documents) |
+| --- | --- | --- | --- | --- |
+| **owl-xml-codec** (ours) | 0.0.6 | 40 / 42 | 326 / 326 | n/a |
+| horned-owl | 7.1.0 | 50 / 57 | 485 / 485 | 42 / 42 |
 <!-- /compliance:owlxml -->
 
 ## manchester
 
 <!-- compliance:manchester -->
+| Implementation | Version | Manchester = reference | Manchester writer round trip | Manchester parse (written documents) |
+| --- | --- | --- | --- | --- |
+| **owl-manchester-codec** (ours) | 0.0.4 | 10 / 42 | 193 / 326 | n/a |
+| horned-owl | 7.1.0 | 6 / 57 | 259 / 485 | 42 / 42 |
+| horned-pest | 0.2.0 | - | n/a | 42 / 42 |
+| tree-sitter-owl-ms | 1.5.1 | n/a | n/a | 42 / 42 |
 <!-- /compliance:manchester -->
 
 ## mapping
 
 <!-- compliance:mapping -->
+| Implementation | Version | RDF/XML read | RDF/XML writer round trip |
+| --- | --- | --- | --- |
+| **owl-rdf-mapping** (ours) | 0.0.22 | 486 / 486 | 486 / 486 |
+| horned-owl | 7.1.0 | 464 / 486 | 479 / 485 |
 <!-- /compliance:mapping -->
 
 ## profile
 
 <!-- compliance:profile -->
+| Implementation | Version | DL verdict | EL verdict | QL verdict | RL verdict |
+| --- | --- | --- | --- | --- | --- |
+| **owl-profile-validator** (ours) | 0.0.3 | 325 / 355 | 327 / 355 | 327 / 355 | 328 / 355 |
+| horned-profile | 7.1.0 | 285 / 355 | 292 / 355 | 299 / 355 | 287 / 355 |
 <!-- /compliance:profile -->

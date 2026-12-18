@@ -1,1 +1,686 @@
 format	implementation	suite	case
+profile	owl-profile-validator	DL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI4.6-2D004
+profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI5.26-2D001
+profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI5.26-2D002
+profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DbackwardCompatibleWith-2D002
+profile	owl-profile-validator	QL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	owl-profile-validator	QL verdict	TestCase-3AWebOnt-2DbackwardCompatibleWith-2D002
+profile	owl-profile-validator	RL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+functional	horned-owl	Functional = reference	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
+functional	horned-owl	Functional = reference	New-2DFeature-2DKeys-2D007/premise
+functional	horned-owl	Functional = reference	New-2DFeature-2DKeys-2D007/non-conclusion
+functional	horned-owl	Functional = reference	New-2DFeature-2DObjectPropertyChain-2D001/conclusion
+functional	horned-owl	Functional = reference	New-2DFeature-2DObjectQCR-2D001/premise
+functional	horned-owl	Functional = reference	New-2DFeature-2DRational-2D002/premise
+functional	horned-owl	Functional = reference	New-2DFeature-2DRational-2D003/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DI5.26-2D001/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DI5.26-2D002/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DI5.26-2D003/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DI5.26-2D004/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DI5.26-2D005/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2Dcardinality-2D004/conclusion
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D003/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D004/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D005/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D006/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D007/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D008/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D009/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DequivalentClass-2D004/premise
+functional	horned-owl	Functional writer round trip	TestCase-3AWebOnt-2DequivalentClass-2D009/premise
+owlxml	horned-owl	OWL/XML = reference	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
+owlxml	horned-owl	OWL/XML = reference	New-2DFeature-2DKeys-2D007/premise
+owlxml	horned-owl	OWL/XML = reference	New-2DFeature-2DKeys-2D007/non-conclusion
+owlxml	horned-owl	OWL/XML = reference	New-2DFeature-2DObjectPropertyChain-2D001/conclusion
+owlxml	horned-owl	OWL/XML = reference	New-2DFeature-2DObjectQCR-2D001/premise
+owlxml	horned-owl	OWL/XML = reference	New-2DFeature-2DRational-2D002/premise
+owlxml	horned-owl	OWL/XML = reference	New-2DFeature-2DRational-2D003/premise
+manchester	horned-owl	Manchester = reference	Datatype-2DDataComplementOf-2D001/premise
+manchester	horned-owl	Manchester = reference	Datatype-2DFloat-2DDiscrete-2D001/premise
+manchester	horned-owl	Manchester = reference	DisjointClasses-2D001/premise
+manchester	horned-owl	Manchester = reference	DisjointClasses-2D001/conclusion
+manchester	horned-owl	Manchester = reference	DisjointClasses-2D002/premise
+manchester	horned-owl	Manchester = reference	DisjointClasses-2D003/premise
+manchester	horned-owl	Manchester = reference	DisjointClasses-2D003/conclusion
+manchester	horned-owl	Manchester = reference	FS2RDF-2Ddifferent-2Dindividuals-2D2-2Dar/premise
+manchester	horned-owl	Manchester = reference	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
+manchester	horned-owl	Manchester = reference	FS2RDF-2Dsame-2Dindividual-2D2-2Dar/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DAsymmetricProperty-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DBottomDataProperty-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DBottomObjectProperty-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDataQCR-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDataQCR-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointDataProperties-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointDataProperties-2D002/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointObjectProperties-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointObjectProperties-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointObjectProperties-2D002/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointUnion-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DDisjointUnion-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DIrreflexiveProperty-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D002/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D003/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D003/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D004/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D004/non-conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D005/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D006/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D007/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DKeys-2D007/non-conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DNegativeDataPropertyAssertion-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DNegativeObjectPropertyAssertion-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DObjectPropertyChain-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DObjectPropertyChain-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DObjectQCR-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DObjectQCR-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DObjectQCR-2D002/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DObjectQCR-2D002/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DRational-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DRational-2D002/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DRational-2D003/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DReflexiveProperty-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DSelfRestriction-2D001/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DSelfRestriction-2D001/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DSelfRestriction-2D002/premise
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DSelfRestriction-2D002/conclusion
+manchester	horned-owl	Manchester = reference	New-2DFeature-2DTopObjectProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	Bnode2somevaluesfrom/premise
+manchester	horned-owl	Manchester writer round trip	Bnode2somevaluesfrom/conclusion
+manchester	horned-owl	Manchester writer round trip	Datatype-2DDataComplementOf-2D001/premise
+manchester	horned-owl	Manchester writer round trip	Datatype-2DFloat-2DDiscrete-2D001/premise
+manchester	horned-owl	Manchester writer round trip	DisjointClasses-2D001/premise
+manchester	horned-owl	Manchester writer round trip	DisjointClasses-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	DisjointClasses-2D002/premise
+manchester	horned-owl	Manchester writer round trip	DisjointClasses-2D003/premise
+manchester	horned-owl	Manchester writer round trip	DisjointClasses-2D003/conclusion
+manchester	horned-owl	Manchester writer round trip	FS2RDF-2Ddifferent-2Dindividuals-2D2-2Dar/premise
+manchester	horned-owl	Manchester writer round trip	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
+manchester	horned-owl	Manchester writer round trip	FS2RDF-2Dsame-2Dindividual-2D2-2Dar/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DAsymmetricProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DBottomDataProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DBottomObjectProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDataQCR-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDataQCR-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointDataProperties-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointDataProperties-2D002/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointObjectProperties-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointObjectProperties-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointObjectProperties-2D002/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointUnion-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DDisjointUnion-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DIrreflexiveProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D002/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D003/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D003/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D004/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D004/non-conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D005/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D006/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D007/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DKeys-2D007/non-conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DNegativeDataPropertyAssertion-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DNegativeObjectPropertyAssertion-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectPropertyChain-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectPropertyChain-2DBJP-2D003/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectPropertyChain-2DBJP-2D004/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectQCR-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectQCR-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectQCR-2D002/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DObjectQCR-2D002/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DRational-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DRational-2D002/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DRational-2D003/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DReflexiveProperty-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DSelfRestriction-2D001/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DSelfRestriction-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DSelfRestriction-2D002/premise
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DSelfRestriction-2D002/conclusion
+manchester	horned-owl	Manchester writer round trip	New-2DFeature-2DTopObjectProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	Owl2-2Drl-2Dinvalid-2Dmincard/premise
+manchester	horned-owl	Manchester writer round trip	Owl2-2Drl-2Dinvalid-2Doneof/premise
+manchester	horned-owl	Manchester writer round trip	Qualified-2Dcardinality-2Dboolean/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dcomplement-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dintersection-2Dinst-2Dcomp/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dintersection-2Dinst-2Dcomp/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dintersection-2Dinst-2Dexpr/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dintersection-2Dinst-2Dexpr/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dintersection-2Dterm/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dunion-2Dinst-2Dcomp/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dunion-2Dinst-2Dcomp/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dbool-2Dunion-2Dterm/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchain-2Ddef/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dterm/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dfunctional-2Dinst/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Ddata/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Ddata/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Dinst/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dirreflexive-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dsymmetric-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dchar-2Dtransitive-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dterm/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dclass-2Dthing-2Dterm/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Denum-2Dinst-2Dincluded/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dirrflxv/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dsameas/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Dirrflxv/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dinst/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D1/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D2/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubst/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Drflxv/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsubst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsym/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsym/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dtrans/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dtrans/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dinv-2Dinst/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dkey-2Ddef/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dkey-2Ddef/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw-2Ddistinctmembers/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Dndis-2Dalldisjointclasses-2Dfw/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfs-2Ddomain-2Dcond/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfs-2Drange-2Dcond/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfs-2Dsubclass-2Dcond/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfs-2Dsubclass-2Dcond/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfs-2Dsubclass-2Dtrans/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfs-2Dsubclass-2Dtrans/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfsext-2Ddomain-2Dsuperclass/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsuperclass/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dallvalues-2Dcmp-2Dclass/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dallvalues-2Dcmp-2Dclass/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dallvalues-2Dcmp-2Dprop/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dallvalues-2Dinst-2Dobj/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dallvalues-2Dinst-2Dobj/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dhasvalue-2Dcmp-2Dprop/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dhasvalue-2Dinst-2Dobj/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dhasvalue-2Dinst-2Dsubj/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dmaxcard-2Dinst-2Dobj-2Done/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dmaxcard-2Dinst-2Dobj-2Done/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dmaxcard-2Dinst-2Dobj-2Dzero/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dmaxqcr-2Dinst-2Dobj-2Done/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dmaxqcr-2Dinst-2Dobj-2Done/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dmaxqcr-2Dinst-2Dobj-2Dzero/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dsomevalues-2Dcmp-2Dclass/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dsomevalues-2Dcmp-2Dclass/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dsomevalues-2Dcmp-2Dprop/conclusion
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dsomevalues-2Dinst-2Dsubj/premise
+manchester	horned-owl	Manchester writer round trip	Rdfbased-2Dsem-2Drestrict-2Dsomevalues-2Dinst-2Dsubj/conclusion
+manchester	horned-owl	Manchester writer round trip	Somevaluesfrom2bnode/premise
+manchester	horned-owl	Manchester writer round trip	Somevaluesfrom2bnode/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI4.5-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI4.5-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI4.5-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI4.6-2D004/non-conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.26-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.26-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.26-2D003/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.26-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.26-2D005/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.8-2D010/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DI5.8-2D010/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DInverseFunctionalProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DInverseFunctionalProperty-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DOntology-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DOntology-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DRestriction-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DRestriction-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DSymmetricProperty-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DSymmetricProperty-2D002/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DSymmetricProperty-2D003/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DSymmetricProperty-2D003/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DThing-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DTransitiveProperty-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DTransitiveProperty-2D002/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DallValuesFrom-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DallValuesFrom-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DallValuesFrom-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DallValuesFrom-2D002/non-conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dcardinality-2D004/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D016/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D024/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D026/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D028/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D029/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D030/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D035/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D201/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D201/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D205/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D205/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D207/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D207/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D208/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D208/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D209/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D209/non-conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D501/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D502/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D616/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D624/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D626/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D628/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D629/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D630/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D661/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D661/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D665/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D665/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D667/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D667/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D905/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdifferentFrom-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdifferentFrom-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D003/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D005/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D006/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D007/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D008/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DdisjointWith-2D009/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentClass-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentClass-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentClass-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentClass-2D009/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentProperty-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentProperty-2D001/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DequivalentProperty-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dimports-2D011/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dimports-2D011/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DmaxCardinality-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D002/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D102/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D103/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D302-2DDirect/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D302-2DDirect/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DoneOf-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DoneOf-2D004/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DsameAs-2D001/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DsomeValuesFrom-2D003/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DsomeValuesFrom-2D003/conclusion
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DunionOf-2D003/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DunionOf-2D004/premise
+manchester	horned-owl	Manchester writer round trip	TestCase-3AWebOnt-2DunionOf-2D004/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Deqclass/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Deqprop/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dinst/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dirrflxv/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dinst/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Drflxv/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D1/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D2/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubst/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsym/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsym/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dtrans/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dtrans/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dinst/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Drflxv/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D1/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D2/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubst/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsym/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsym/conclusion
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dtrans/premise
+mapping	horned-owl	RDF/XML read	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dtrans/conclusion
+mapping	horned-owl	RDF/XML writer round trip	Rdfbased-2Dsem-2Dchain-2Ddef/premise
+mapping	horned-owl	RDF/XML writer round trip	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dinst/premise
+mapping	horned-owl	RDF/XML writer round trip	Rdfbased-2Dsem-2Dchar-2Dirreflexive-2Dinst/premise
+mapping	horned-owl	RDF/XML writer round trip	Rdfbased-2Dsem-2Dinv-2Dinst/premise
+mapping	horned-owl	RDF/XML writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D001/premise
+mapping	horned-owl	RDF/XML writer round trip	TestCase-3AWebOnt-2Dmiscellaneous-2D002/premise
+functional	horned-pest	Functional = reference	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
+functional	horned-pest	Functional = reference	New-2DFeature-2DKeys-2D007/premise
+functional	horned-pest	Functional = reference	New-2DFeature-2DKeys-2D007/non-conclusion
+functional	horned-pest	Functional = reference	New-2DFeature-2DObjectPropertyChain-2D001/conclusion
+functional	horned-pest	Functional = reference	New-2DFeature-2DObjectQCR-2D001/premise
+functional	horned-pest	Functional = reference	New-2DFeature-2DRational-2D002/premise
+functional	horned-pest	Functional = reference	New-2DFeature-2DRational-2D003/premise
+functional	snomed-owl	Functional parse	Consistent-2Ddataproperty-2Ddisjointness/premise
+functional	snomed-owl	Functional parse	Consistent-2DdateTime/premise
+functional	snomed-owl	Functional parse	Consistent-2Dinteger-2Dfiller/premise
+functional	snomed-owl	Functional parse	Contradicting-2Ddatatype-2Drestrictions/premise
+functional	snomed-owl	Functional parse	Contradicting-2DdateTime-2Drestrictions/premise
+functional	snomed-owl	Functional parse	Datacomplement-2Dplus-2Drestrictions/premise
+functional	snomed-owl	Functional parse	Datatype-2DDataComplementOf-2D001/premise
+functional	snomed-owl	Functional parse	Datatype-2DFloat-2DDiscrete-2D001/premise
+functional	snomed-owl	Functional parse	Datatype-2Drestriction-2Dmin-2Dmax-2Dinconsistency/premise
+functional	snomed-owl	Functional parse	Datatype-2Drestrictions-2Ddifferent-2Dtypes/premise
+functional	snomed-owl	Functional parse	Different-2Dtypes-2Dplus-2Dcomplement/premise
+functional	snomed-owl	Functional parse	DisjointClasses-2D001/premise
+functional	snomed-owl	Functional parse	DisjointClasses-2D001/conclusion
+functional	snomed-owl	Functional parse	DisjointClasses-2D002/premise
+functional	snomed-owl	Functional parse	DisjointClasses-2D003/premise
+functional	snomed-owl	Functional parse	DisjointClasses-2D003/conclusion
+functional	snomed-owl	Functional parse	FS2RDF-2Ddifferent-2Dindividuals-2D2-2Dar/premise
+functional	snomed-owl	Functional parse	FS2RDF-2Ddifferent-2Dindividuals-2D3-2Dar/premise
+functional	snomed-owl	Functional parse	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
+functional	snomed-owl	Functional parse	FS2RDF-2Dsame-2Dindividual-2D2-2Dar/premise
+functional	snomed-owl	Functional parse	Functionality-2Dclash/premise
+functional	snomed-owl	Functional parse	Inconsistent-2Dbyte-2Dfiller/premise
+functional	snomed-owl	Functional parse	Inconsistent-2Ddisjoint-2Ddataproperties/premise
+functional	snomed-owl	Functional parse	Inconsistent-2Dinteger-2Dfiller/premise
+functional	snomed-owl	Functional parse	Inconsistent_datatypes/premise
+functional	snomed-owl	Functional parse	Minus-2Dinf-2Dnot-2Dowlreal/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DAnnotationAnnotations-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DAsymmetricProperty-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DAxiomAnnotations-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DBottomDataProperty-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DBottomObjectProperty-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDataQCR-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDataQCR-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointDataProperties-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointDataProperties-2D002/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointDataProperties-2D002/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointObjectProperties-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointObjectProperties-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointObjectProperties-2D002/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointObjectProperties-2D002/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointUnion-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DDisjointUnion-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DIrreflexiveProperty-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D002/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D003/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D003/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D004/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D004/non-conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D005/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D006/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D007/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DKeys-2D007/non-conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DNegativeDataPropertyAssertion-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DNegativeObjectPropertyAssertion-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DObjectPropertyChain-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DObjectPropertyChain-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DObjectQCR-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DObjectQCR-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DObjectQCR-2D002/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DObjectQCR-2D002/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DRational-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DRational-2D002/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DRational-2D003/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DReflexiveProperty-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DReflexiveProperty-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DSelfRestriction-2D001/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DSelfRestriction-2D001/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DSelfRestriction-2D002/premise
+functional	snomed-owl	Functional parse	New-2DFeature-2DSelfRestriction-2D002/conclusion
+functional	snomed-owl	Functional parse	New-2DFeature-2DTopObjectProperty-2D001/premise
+functional	snomed-owl	Functional parse	Owlreal-2Dplus-2DoneOf/premise
+functional	snomed-owl	Functional parse	Plus-2Dand-2Dminus-2D0-2Dintegers/premise
+functional	snomed-owl	Functional parse	Plus-2Dminus-2D0-2Dplus-2Ddisjointness/premise
+functional	snomed-owl	Functional parse	Qualified-2Dcardinality-2Dboolean/premise
+functional	snomed-owl	Functional parse	Qualified-2Dcardinality-2Dboolean/conclusion
+functional	snomed-owl	Functional parse	String-2Dinteger-2Dclash/premise
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dterm
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dchar-2Dfunctional-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dchar-2Dsymmetric-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dchar-2Dtransitive-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dterm
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dterm
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dirrflxv
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dsameas
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Deqclass
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Deqprop
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dirrflxv
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Drflxv
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D1
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D2
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsym
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dtrans
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dinst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Drflxv
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D1
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D2
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsym
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dtrans
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Drflxv
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsubst
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsym
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dtrans
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw-2Ddistinctmembers
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dndis-2Dalldisjointproperties-2Dfw
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dnpa-2Ddat-2Dfw
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dnpa-2Dind-2Dfw
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dbackwardcompatiblewith-2Dtype-2Dannot
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dcomment-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Ddeprecated-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dincompatiblewith-2Dtype-2Dannot
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Disdefinedby-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dlabel-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dpriorversion-2Dtype-2Dannot
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dseealso-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Dprop-2Dversioninfo-2Dtype
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dcond
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dtrans
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Drdfsext-2Ddomain-2Dsubprop
+profile	horned-profile	DL verdict	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsubprop
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D001
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D002
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D003
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D004
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D005
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DInverseFunctionalProperty-2D001
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DSymmetricProperty-2D003
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2Dcardinality-2D004
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D003
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D004
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D005
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D006
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D007
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D008
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D009
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DequivalentClass-2D004
+profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DequivalentClass-2D009
+profile	horned-profile	EL verdict	Functionality-2Dclash
+profile	horned-profile	EL verdict	Plus-2Dminus-2D0-2Dplus-2Ddisjointness
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dchar-2Dfunctional-2Dinst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dchar-2Dtransitive-2Dinst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dterm
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dterm
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dirrflxv
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dsameas
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Deqclass
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Deqprop
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dinst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dirrflxv
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dinst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Drflxv
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D1
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D2
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsym
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dtrans
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dinst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Drflxv
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D1
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D2
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsym
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dtrans
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Drflxv
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsubst
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsym
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dtrans
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw-2Ddistinctmembers
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dndis-2Dalldisjointproperties-2Dfw
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dnpa-2Ddat-2Dfw
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dnpa-2Dind-2Dfw
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dbackwardcompatiblewith-2Dtype-2Dannot
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dcomment-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Ddeprecated-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dincompatiblewith-2Dtype-2Dannot
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Disdefinedby-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dlabel-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dpriorversion-2Dtype-2Dannot
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dseealso-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dprop-2Dversioninfo-2Dtype
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dcond
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dtrans
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Drdfsext-2Ddomain-2Dsubprop
+profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsubprop
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI4.6-2D004
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI5.26-2D001
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI5.26-2D002
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI5.26-2D005
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D003
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D004
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D005
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D006
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D007
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D008
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D009
+profile	horned-profile	QL verdict	New-2DFeature-2DIrreflexiveProperty-2D001
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dterm
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dchar-2Dsymmetric-2Dinst
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dterm
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dterm
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dirrflxv
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Deqclass
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Deqprop
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dinst
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dirrflxv
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dinst
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Drflxv
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D1
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D2
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubst
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsym
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dtrans
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dinst
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Drflxv
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D1
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D2
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubst
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsym
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dtrans
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dndis-2Dalldisjointproperties-2Dfw
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dnpa-2Ddat-2Dfw
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dnpa-2Dind-2Dfw
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dbackwardcompatiblewith-2Dtype-2Dannot
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dcomment-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Ddeprecated-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dincompatiblewith-2Dtype-2Dannot
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Disdefinedby-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dlabel-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dpriorversion-2Dtype-2Dannot
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dseealso-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dprop-2Dversioninfo-2Dtype
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dcond
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dtrans
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Drdfsext-2Ddomain-2Dsubprop
+profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsubprop
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DI5.26-2D001
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DI5.26-2D002
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DI5.26-2D005
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DSymmetricProperty-2D003
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D104
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D003
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D004
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D005
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D006
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D007
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D008
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D009
+profile	horned-profile	RL verdict	Consistent-2Dinteger-2Dfiller
+profile	horned-profile	RL verdict	Inconsistent-2Dinteger-2Dfiller
+profile	horned-profile	RL verdict	New-2DFeature-2DReflexiveProperty-2D001
+profile	horned-profile	RL verdict	New-2DFeature-2DTopObjectProperty-2D001
+profile	horned-profile	RL verdict	Owl2-2Drl-2Dinvalid-2Dowlreal
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dterm
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dchar-2Dfunctional-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dchar-2Dinversefunc-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dchar-2Dsymmetric-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dchar-2Dtransitive-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dext
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dterm
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dclass-2Dnothing-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dclass-2Dthing-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dirrflxv
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Ddifferent-2Dsameas
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisclass-2Deqclass
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Deqprop
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Ddisprop-2Dirrflxv
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Drflxv
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D1
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubclass-2D2
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsubst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dsym
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqclass-2Dtrans
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dinst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Drflxv
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D1
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubprop-2D2
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsubst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dsym
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Deqprop-2Dtrans
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Drflxv
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsubst
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dsym
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Deqdis-2Dsameas-2Dtrans
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dndis-2Dalldifferent-2Dfw-2Ddistinctmembers
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dndis-2Dalldisjointproperties-2Dfw
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dnpa-2Ddat-2Dfw
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dnpa-2Dind-2Dfw
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dbackwardcompatiblewith-2Dtype-2Dannot
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dcomment-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Ddeprecated-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dincompatiblewith-2Dtype-2Dannot
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Disdefinedby-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dlabel-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dpriorversion-2Dtype-2Dannot
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dseealso-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Dprop-2Dversioninfo-2Dtype
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dcond
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dtrans
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Drdfsext-2Ddomain-2Dsubprop
+profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsubprop
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.26-2D001
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.26-2D002
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.26-2D005
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.8-2D008
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D003
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D004
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D005
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D006
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D007
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D008
+profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D009
