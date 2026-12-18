@@ -64,6 +64,10 @@ rdf-reader-turtle = "0.5.0"
 rdf-reader-trig = "0.5.0"
 rdf-reader-rdfxml = "0.5.0"
 rdf-reader-jsonld = "0.5.0"
+# W3C JSON-LD manifests.
+serde_json = "1"
+# rdf-reader-jsonld yields rdf-model statements; the traits are needed to read them.
+rdf-model = { version = "0.5.0", default-features = false, features = ["oxrdf"] }
 rdftk_io = "0.3.4"
 horned-pest = "0.2.0"
 horned-profile = "7.1.0"

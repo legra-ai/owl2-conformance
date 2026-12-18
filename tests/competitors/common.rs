@@ -73,12 +73,7 @@ pub struct Row {
 
 impl Row {
     /// A scored row.
-    pub fn scored(
-        format: Format,
-        implementation: &str,
-        suite: &str,
-        outcomes: &Outcomes,
-    ) -> Self {
+    pub fn scored(format: Format, implementation: &str, suite: &str, outcomes: &Outcomes) -> Self {
         Self {
             format,
             implementation: implementation.to_owned(),
@@ -148,7 +143,11 @@ pub fn locked_version(package: &str) -> String {
             }
         }
     }
-    if versions.is_empty() { "?".to_owned() } else { versions.join(", ") }
+    if versions.is_empty() {
+        "?".to_owned()
+    } else {
+        versions.join(", ")
+    }
 }
 
 /// The directory holding one checkout per codec repository.
@@ -162,7 +161,11 @@ impl Fixtures {
         let root = std::env::var_os("OWL2_FIXTURES")
             .map(PathBuf::from)
             .ok_or_else(|| "set OWL2_FIXTURES to the directory of codec checkouts".to_owned())?;
-        if root.is_dir() { Ok(Self { root }) } else { Err(format!("{} is not a directory", root.display())) }
+        if root.is_dir() {
+            Ok(Self { root })
+        } else {
+            Err(format!("{} is not a directory", root.display()))
+        }
     }
 
     /// A path inside a codec repository checkout, e.g. `("rdf-line-codec", "tests/fixtures/w3c")`.
@@ -187,14 +190,21 @@ impl Report {
 
     /// Renders one format's table: our rows first, suites as columns.
     fn table(&self, format: Format) -> String {
-        let rows: Vec<&Row> = self.rows.iter().filter(|row| row.format == format).collect();
+        let rows: Vec<&Row> = self
+            .rows
+            .iter()
+            .filter(|row| row.format == format)
+            .collect();
         let mut suites: Vec<&str> = Vec::new();
         let mut implementations: Vec<(&str, &str, bool)> = Vec::new();
         for row in &rows {
             if !suites.contains(&row.suite.as_str()) {
                 suites.push(&row.suite);
             }
-            if !implementations.iter().any(|(name, ..)| *name == row.implementation) {
+            if !implementations
+                .iter()
+                .any(|(name, ..)| *name == row.implementation)
+            {
                 implementations.push((&row.implementation, &row.version, row.ours));
             }
         }
@@ -209,10 +219,16 @@ impl Report {
         out.push_str(&rule);
         out.push('\n');
         for (name, version, ours) in implementations {
-            let label = if ours { format!("**{name}** (ours)") } else { name.to_owned() };
+            let label = if ours {
+                format!("**{name}** (ours)")
+            } else {
+                name.to_owned()
+            };
             let _ = write!(out, "| {label} | {version} |");
             for suite in &suites {
-                let cell = rows.iter().find(|r| r.implementation == name && r.suite == *suite);
+                let cell = rows
+                    .iter()
+                    .find(|r| r.implementation == name && r.suite == *suite);
                 let text = match cell {
                     None => "-".to_owned(),
                     Some(row) if row.not_applicable.is_some() => "n/a".to_owned(),
@@ -228,7 +244,8 @@ impl Report {
     /// Replaces every `<!-- compliance:NAME -->` region and writes the failure list,
     /// or, without `write`, fails when either differs from what is committed.
     pub fn publish(&self, write: bool) -> Result<(), String> {
-        let mut document = std::fs::read_to_string(DOCUMENT).map_err(|e| format!("{DOCUMENT}: {e}"))?;
+        let mut document =
+            std::fs::read_to_string(DOCUMENT).map_err(|e| format!("{DOCUMENT}: {e}"))?;
         let mut formats: Vec<Format> = self.rows.iter().map(|row| row.format).collect();
         formats.sort();
         formats.dedup();
@@ -238,7 +255,13 @@ impl Report {
         let mut failures = String::from("format\timplementation\tsuite\tcase\n");
         for row in &self.rows {
             for case in &row.failed {
-                let _ = writeln!(failures, "{}\t{}\t{}\t{case}", row.format.marker(), row.implementation, row.suite);
+                let _ = writeln!(
+                    failures,
+                    "{}\t{}\t{}\t{case}",
+                    row.format.marker(),
+                    row.implementation,
+                    row.suite
+                );
             }
         }
         if write {
@@ -258,9 +281,19 @@ impl Report {
 fn replace_region(document: &str, name: &str, table: &str) -> Result<String, String> {
     let begin = format!("<!-- compliance:{name} -->");
     let end = format!("<!-- /compliance:{name} -->");
-    let start = document.find(&begin).ok_or_else(|| format!("missing marker {begin}"))? + begin.len();
-    let stop = document.find(&end).ok_or_else(|| format!("missing marker {end}"))?;
-    Ok(format!("{}\n{}{}", &document[..start], table, &document[stop..]))
+    let start = document
+        .find(&begin)
+        .ok_or_else(|| format!("missing marker {begin}"))?
+        + begin.len();
+    let stop = document
+        .find(&end)
+        .ok_or_else(|| format!("missing marker {end}"))?;
+    Ok(format!(
+        "{}\n{}{}",
+        &document[..start],
+        table,
+        &document[stop..]
+    ))
 }
 
 /// Reads a file as bytes, panicking with the path on failure (fixtures are pinned).
