@@ -5,8 +5,10 @@ use std::process::Command;
 
 use crate::common::{Format, Outcomes, Report, Row};
 
-/// The conformance binary, built with this test target.
-const BINARY: &str = env!("CARGO_BIN_EXE_owl2-conformance");
+/// The conformance binary is built by a nested `cargo run`, not taken from this
+/// test target: the target's dev-dependencies unify features across the
+/// dependency graph and would change the codecs the binary links.
+const BINARY: &str = "cargo run --locked --release --quiet --bin owl2-conformance";
 const MANIFEST: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/corpus/owl2-testcases-all.rdf");
 
 /// The package names of our codecs, for the row labels.
@@ -29,8 +31,19 @@ struct Conformance {
 
 impl Conformance {
     fn run() -> Result<Self, String> {
-        let output = Command::new(BINARY)
+        let cargo = std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into());
+        let output = Command::new(cargo)
+            .args([
+                "run",
+                "--locked",
+                "--release",
+                "--quiet",
+                "--bin",
+                "owl2-conformance",
+                "--",
+            ])
             .arg(MANIFEST)
+            .current_dir(env!("CARGO_MANIFEST_DIR"))
             .output()
             .map_err(|e| format!("cannot run {BINARY}: {e}"))?;
         if !output.status.success() {
