@@ -17,7 +17,7 @@ Columns: pass / total | fail | erratum | blocked
 | OWL/XML | 40 / 42 | 0 | 2 | 0 |
 | RDF/XML | 0 / 1 | 0 | 1 | 0 |
 | Turtle | 40 / 42 | 0 | 2 | 0 |
-| Manchester | 10 / 42 | 0 | 32 | 0 |
+| Manchester | 40 / 42 | 0 | 2 | 0 |
 
 ## (c) Writer round trip, per syntax
 
@@ -27,7 +27,7 @@ Columns: pass / total | fail | erratum | blocked
 | OWL/XML | 326 / 326 | 0 | 0 | 0 |
 | RDF/XML | 486 / 486 | 0 | 0 | 0 |
 | Turtle | 486 / 486 | 0 | 0 | 0 |
-| Manchester | 193 / 326 | 0 | 133 | 0 |
+| Manchester | 320 / 326 | 0 | 6 | 0 |
 
 ## (d) Profile verdicts, per label
 
@@ -41,7 +41,6 @@ Columns: pass / total | fail | erratum | blocked
 ## Errata (see ERRATA.md)
 
 - 116: test document redeclares a standard prefix (forbidden by OWL 2 Syntax 2012 §3.7)
-- 157: Manchester entity frames declare their entity (syntax limit)
 - 5: Manchester syntax cannot express a general class axiom (syntax limit)
 - 1: Manchester syntax cannot frame an annotation about an IRI of unknown kind (syntax limit)
 - 1: test labels RL but uses ReflexiveObjectProperty (excluded by OWL 2 Profiles 2012 §4.2.5)
