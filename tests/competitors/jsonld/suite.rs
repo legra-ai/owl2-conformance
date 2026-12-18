@@ -167,7 +167,6 @@ pub async fn score_from_rdf<I: Implementation>(
         return;
     }
     let mut outcomes = Outcomes::default();
-    let mut hangs = Hangs::default();
     for prepared in cases {
         let case = prepared.case.clone();
         let nquads = Arc::clone(&prepared.nquads);
