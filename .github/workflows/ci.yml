@@ -50,6 +50,12 @@ jobs:
       - uses: actions/checkout@v7
         with: { repository: legra-ai/rdf-rdfa-codec, ref: b4972dcc7a47b7ca3ebab042d3408de584ace4d7, path: fixtures/rdf-rdfa-codec }
       - run: cargo clippy --locked --tests -- -D warnings
+      - name: DEBUG plain conformance run
+        run: |
+          cargo tree --locked -i owl-manchester-codec
+          cargo run --locked --release -- corpus/owl2-testcases-all.rdf REPORT.md
+          git diff --stat REPORT.md
+          git status --short | head
       - name: Run every competitor over the pinned suites and require the committed tables
         env:
           OWL2_FIXTURES: ${{ github.workspace }}/fixtures
