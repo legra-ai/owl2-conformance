@@ -9,12 +9,14 @@ pub(crate) mod ours;
 pub(crate) mod ox_family;
 pub(crate) mod oxixml_impl;
 pub(crate) mod oxttl_impl;
+pub(crate) mod purrdf_impl;
 pub(crate) mod rdftk_impl;
 pub(crate) mod reader_impl;
 pub(crate) mod rio_impl;
 pub(crate) mod runner;
 pub(crate) mod sophia_impl;
 pub(crate) mod syntax_only;
+pub(crate) mod turtle_next_impl;
 
 use std::path::Path;
 use std::sync::Arc;
@@ -73,6 +75,7 @@ fn implementations() -> Vec<Impl> {
         Arc::new(reader_impl::Reader::NTriples),
         Arc::new(reader_impl::Reader::NQuads),
         Arc::new(rdftk_impl::Rdftk),
+        Arc::new(purrdf_impl::Purrdf),
     ]
 }
 

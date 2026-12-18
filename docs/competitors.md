@@ -57,15 +57,15 @@ benchmark answers speed; the sections below answer features and compliance.
 
 | Crate | Latest | Released | Versions | Harness runs |
 | --- | --- | --- | --- | --- |
-| rdf-line-codec | 0.0.15 | 2026-12-17 | 15 | 0.0.13 |
-| rdf-turtle-codec | 0.0.9 | 2026-12-17 | 9 | 0.0.5 |
-| rdf-xml-codec | 0.0.10 | 2026-12-17 | 10 | 0.0.9 |
-| rdf-jsonld-codec | 0.0.2 | 2026-12-18 | 2 | 0.0.1 |
-| rdf-rdfa-codec | 0.0.9 | 2026-12-18 | 9 | 0.0.8 |
-| owl-functional-codec | 0.0.7 | 2026-12-17 | 7 | 0.0.3 |
-| owl-xml-codec | 0.0.7 | 2026-12-17 | 7 | 0.0.6 |
-| owl-manchester-codec | 0.0.5 | 2026-12-17 | 5 | 0.0.4 |
-| owl-rdf-mapping | 0.0.22 | 2026-12-17 | 22 | git 0a4745b |
+| rdf-line-codec | 0.0.15 | 2026-12-17 | 15 | 0.0.15 |
+| rdf-turtle-codec | 0.0.9 | 2026-12-17 | 9 | 0.0.9 |
+| rdf-xml-codec | 0.0.11 | 2026-12-18 | 11 | 0.0.11 |
+| rdf-jsonld-codec | 0.0.3 | 2026-12-18 | 3 | 0.0.3 |
+| rdf-rdfa-codec | 0.0.9 | 2026-12-18 | 9 | 0.0.9 |
+| owl-functional-codec | 0.0.7 | 2026-12-17 | 7 | 0.0.7 |
+| owl-xml-codec | 0.0.7 | 2026-12-17 | 7 | 0.0.7 |
+| owl-manchester-codec | 0.0.5 | 2026-12-17 | 5 | 0.0.5 |
+| owl-rdf-mapping | 0.0.22 | 2026-12-17 | 22 | 0.0.22 |
 | owl-profile-validator | 0.0.14 | 2026-12-18 | 14 | git a0bc793 |
 
 All readers/writers are Tokio-async and stream with back-pressure (see README).
@@ -122,7 +122,7 @@ Forks/mirrors of oxttl (same API; not separately assessed): pometry-oxttl 0.2.5 
 <!-- compliance:line -->
 | Implementation | Version | N-Triples 1.1 syntax | N-Triples 1.1 round-trip | N-Quads 1.1 syntax | N-Quads 1.1 round-trip | N-Triples 1.2 syntax | N-Triples 1.2 round-trip | N-Quads 1.2 syntax | N-Quads 1.2 round-trip | N-Triples 1.2 canonical | N-Quads 1.2 canonical |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **rdf-line-codec** (ours) | 0.0.13 | 70 / 70 | 41 / 41 | 87 / 87 | 53 / 53 | 34 / 34 | 8 / 8 | 31 / 31 | 7 / 7 | 41 / 41 | 41 / 41 |
+| **rdf-line-codec** (ours) | 0.0.15 | 70 / 70 | 41 / 41 | 87 / 87 | 53 / 53 | 34 / 34 | 8 / 8 | 31 / 31 | 7 / 7 | 41 / 41 | 41 / 41 |
 | oxttl | 0.2.6 | 70 / 70 | 41 / 41 | 87 / 87 | 53 / 53 | 33 / 34 | 7 / 8 | 31 / 31 | 7 / 7 | 41 / 41 | 41 / 41 |
 | rio_turtle | 0.8.6 | 70 / 70 | 41 / 41 | 87 / 87 | 53 / 53 | 20 / 34 | 0 / 8 | 18 / 31 | 0 / 7 | 25 / 41 | 27 / 41 |
 | sophia_turtle | 0.10.0 | 70 / 70 | 41 / 41 | 87 / 87 | 53 / 53 | 34 / 34 | 8 / 8 | 31 / 31 | 7 / 7 | 41 / 41 | 41 / 41 |
@@ -131,6 +131,7 @@ Forks/mirrors of oxttl (same API; not separately assessed): pometry-oxttl 0.2.5 
 | rdf-reader-ntriples | 0.5.0 | 70 / 70 | n/a | n/a | n/a | 33 / 34 | n/a | n/a | n/a | n/a | n/a |
 | rdf-reader-nquads | 0.5.0 | n/a | n/a | 87 / 87 | n/a | n/a | n/a | 31 / 31 | n/a | n/a | n/a |
 | rdftk_io | 0.3.4 | 70 / 70 | 22 / 41 | 49 / 87 | 15 / 53 | 24 / 34 | 0 / 8 | 22 / 31 | 0 / 7 | 14 / 41 | 14 / 41 |
+| purrdf-rdf | 5.1.2 | 68 / 70 | 41 / 41 | 85 / 87 | 53 / 53 | 33 / 34 | 7 / 8 | 31 / 31 | 7 / 7 | 38 / 41 | 40 / 41 |
 <!-- /compliance:line -->
 
 #### Evidence
@@ -263,7 +264,7 @@ Forks of oxttl (same API): pometry-oxttl 0.2.5, oxttl_elevont 0.2.0-beta.1, incr
 <!-- compliance:turtle -->
 | Implementation | Version | Turtle 1.1 syntax | Turtle 1.1 evaluation | Turtle 1.1 round-trip | TriG 1.1 syntax | TriG 1.1 evaluation | TriG 1.1 round-trip | Turtle 1.2 syntax | Turtle 1.2 evaluation | Turtle 1.2 round-trip | TriG 1.2 syntax | TriG 1.2 evaluation | TriG 1.2 round-trip |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **rdf-turtle-codec** (ours) | 0.0.5 | 168 / 168 | 145 / 145 | 145 / 145 | 213 / 213 | 143 / 143 | 143 / 143 | 77 / 77 | 32 / 32 | 32 / 32 | 38 / 38 | 26 / 26 | 26 / 26 |
+| **rdf-turtle-codec** (ours) | 0.0.9 | 168 / 168 | 145 / 145 | 145 / 145 | 213 / 213 | 143 / 143 | 143 / 143 | 77 / 77 | 32 / 32 | 32 / 32 | 38 / 38 | 26 / 26 | 26 / 26 |
 | oxttl | 0.2.6 | 168 / 168 | 145 / 145 | 145 / 145 | 213 / 213 | 143 / 143 | 143 / 143 | 77 / 77 | 32 / 32 | 32 / 32 | 38 / 38 | 26 / 26 | 26 / 26 |
 | rio_turtle | 0.8.6 | 168 / 168 | 145 / 145 | 145 / 145 | 213 / 213 | 143 / 143 | 143 / 143 | 48 / 77 | 0 / 32 | 0 / 32 | 26 / 38 | 0 / 26 | 0 / 26 |
 | sophia_turtle | 0.10.0 | 168 / 168 | 145 / 145 | 145 / 145 | 213 / 213 | 143 / 143 | 143 / 143 | 77 / 77 | 32 / 32 | 32 / 32 | 38 / 38 | 26 / 26 | 26 / 26 |
@@ -272,6 +273,8 @@ Forks of oxttl (same API): pometry-oxttl 0.2.5, oxttl_elevont 0.2.0-beta.1, incr
 | rdf-reader-turtle | 0.5.0 | 168 / 168 | 145 / 145 | n/a | n/a | n/a | n/a | 77 / 77 | 32 / 32 | n/a | n/a | n/a | n/a |
 | rdf-reader-trig | 0.5.0 | n/a | n/a | n/a | 213 / 213 | 143 / 143 | n/a | n/a | n/a | n/a | 38 / 38 | 26 / 26 | n/a |
 | rdftk_io | 0.3.4 | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| purrdf-rdf | 5.1.2 | 162 / 168 | 145 / 145 | 145 / 145 | 197 / 213 | 143 / 143 | 143 / 143 | 77 / 77 | 32 / 32 | 32 / 32 | 38 / 38 | 26 / 26 | 26 / 26 |
+| turtle-syntax-next | 7.0.1 | 161 / 168 | 129 / 145 | n/a | n/a | n/a | n/a | 34 / 77 | 0 / 32 | n/a | n/a | n/a | n/a |
 <!-- /compliance:turtle -->
 
 #### Evidence
@@ -386,13 +389,14 @@ Forks of oxrdfxml (same API): pometry-oxrdfxml 0.2.5 (2026-11-04), incroxigraph-
 <!-- compliance:rdfxml -->
 | Implementation | Version | RDF/XML 1.1 eval | RDF/XML 1.1 negative syntax | RDF/XML 1.1 round trip | RDF/XML 1.2 eval | RDF/XML 1.2 negative syntax | RDF/XML 1.2 round trip |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **rdf-xml-codec** (ours) | 0.0.9 | 126 / 126 | 40 / 40 | 126 / 126 | 29 / 29 | 2 / 2 | 3 / 29 |
+| **rdf-xml-codec** (ours) | 0.0.11 | 126 / 126 | 40 / 40 | 126 / 126 | 29 / 29 | 2 / 2 | 3 / 29 |
 | oxrdfxml | 0.2.6 | 124 / 126 | 40 / 40 | 126 / 126 | 27 / 29 | 2 / 2 | 29 / 29 |
 | rio_xml | 0.8.6 | 126 / 126 | 40 / 40 | 126 / 126 | 3 / 29 | 0 / 2 | 3 / 29 |
 | sophia_xml | 0.10.0 | 124 / 126 | 40 / 40 | 126 / 126 | 27 / 29 | 2 / 2 | 29 / 29 |
 | oxixml-rdfxml | 0.1.3 | 124 / 126 | 40 / 40 | 126 / 126 | 2 / 29 | 0 / 2 | 3 / 29 |
 | rdf-reader-rdfxml | 0.5.0 | 105 / 126 | 40 / 40 | n/a | 27 / 29 | 2 / 2 | n/a |
 | rdftk_io | 0.3.4 | 57 / 126 | 0 / 40 | n/a | 1 / 29 | 0 / 2 | n/a |
+| purrdf-rdf | 5.1.2 | 123 / 126 | 2 / 40 | 126 / 126 | 27 / 29 | 2 / 2 | 12 / 29 |
 <!-- /compliance:rdfxml -->
 
 #### Evidence
@@ -498,12 +502,13 @@ Our codec: `rdf-jsonld-codec` (first row of every table).
 <!-- compliance:jsonld -->
 | Implementation | Version | toRdf positive evaluation | toRdf positive syntax | toRdf negative evaluation (rejected) | toRdf negative evaluation (exact error code) | fromRdf round trip |
 | --- | --- | --- | --- | --- | --- | --- |
-| **rdf-jsonld-codec** (ours) | 0.0.1 | 346 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | 52 / 54 |
+| **rdf-jsonld-codec** (ours) | 0.0.3 | 346 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | 53 / 54 |
 | oxjsonld | 0.2.8 | 326 / 346 | 16 / 16 | 102 / 106 | 100 / 106 | 47 / 54 |
 | json-ld | 0.23.0 | 334 / 346 | 16 / 16 | 100 / 106 | n/a | 0 / 54 |
 | sophia_jsonld | 0.10.0 | 336 / 346 | 16 / 16 | 100 / 106 | n/a | 49 / 54 |
 | oxixml-jsonld | 0.1.3 | 341 / 346 | 16 / 16 | 102 / 106 | 100 / 106 | 54 / 54 |
 | rdf-reader-jsonld | 0.5.0 | 295 / 346 | 16 / 16 | 97 / 106 | n/a | n/a |
+| jsonld | 0.30.1 | 340 / 346 | 16 / 16 | 106 / 106 | 106 / 106 | n/a |
 <!-- /compliance:jsonld -->
 
 #### Evidence
@@ -624,7 +629,7 @@ Our codec: `rdf-rdfa-codec` (first row of every table).
 <!-- compliance:rdfa -->
 | Implementation | Version | XML+RDFa 1.1 | HTML5+RDFa 1.1 | XHTML5+RDFa 1.1 | XHTML1+RDFa 1.1 | RDFa inlist (0218-0227, XML wrapper) |
 | --- | --- | --- | --- | --- | --- | --- |
-| **rdf-rdfa-codec** (ours) | 0.0.8 | 126 / 126 | 170 / 170 | 176 / 177 | 180 / 181 | 10 / 10 |
+| **rdf-rdfa-codec** (ours) | 0.0.9 | 126 / 126 | 170 / 170 | 176 / 177 | 180 / 181 | 10 / 10 |
 | oxixml-rdfa | 0.1.3 | 126 / 126 | 170 / 170 | 177 / 177 | 181 / 181 | 10 / 10 |
 | rudof_rdfa | 0.3.49 | n/a | 170 / 170 | 174 / 177 | 171 / 181 | n/a |
 | graph-rdfa-processor | 0.4.0 | n/a | 46 / 170 | 46 / 177 | 54 / 181 | n/a |
@@ -739,9 +744,10 @@ Our codec: `owl-functional-codec` (first row of every table).
 <!-- compliance:functional -->
 | Implementation | Version | Functional parse | Functional = reference | Functional writer round trip |
 | --- | --- | --- | --- | --- |
-| **owl-functional-codec** (ours) | 0.0.3 | 42 / 78 | 39 / 41 | 326 / 326 |
+| **owl-functional-codec** (ours) | 0.0.7 | 77 / 78 | 51 / 53 | 348 / 348 |
 | horned-owl | 7.1.0 | 78 / 78 | 50 / 57 | 470 / 485 |
 | horned-pest | 0.2.0 | 78 / 78 | 50 / 57 | n/a |
+| tree-sitter-owl-fn | 1.5.1 | 78 / 78 | n/a | n/a |
 | snomed-owl | 0.62.0 | 0 / 78 | n/a | n/a |
 <!-- /compliance:functional -->
 
@@ -834,8 +840,8 @@ Our codec: `owl-xml-codec` (first row of every table).
 <!-- compliance:owlxml -->
 | Implementation | Version | OWL/XML = reference | OWL/XML writer round trip | OWL/XML parse (written documents) |
 | --- | --- | --- | --- | --- |
-| **owl-xml-codec** (ours) | 0.0.6 | 40 / 42 | 326 / 326 | n/a |
-| horned-owl | 7.1.0 | 50 / 57 | 485 / 485 | 42 / 42 |
+| **owl-xml-codec** (ours) | 0.0.7 | 75 / 77 | 348 / 348 | n/a |
+| horned-owl | 7.1.0 | 50 / 57 | 485 / 485 | 77 / 77 |
 <!-- /compliance:owlxml -->
 
 #### Evidence
@@ -922,10 +928,10 @@ Our codec: `owl-manchester-codec` (first row of every table).
 <!-- compliance:manchester -->
 | Implementation | Version | Manchester = reference | Manchester writer round trip | Manchester parse (written documents) |
 | --- | --- | --- | --- | --- |
-| **owl-manchester-codec** (ours) | 0.0.4 | 40 / 42 | 320 / 326 | n/a |
-| horned-owl | 7.1.0 | 6 / 57 | 259 / 485 | 42 / 42 |
-| horned-pest | 0.2.0 | - | n/a | 42 / 42 |
-| tree-sitter-owl-ms | 1.5.1 | n/a | n/a | 42 / 42 |
+| **owl-manchester-codec** (ours) | 0.0.5 | 74 / 77 | 341 / 348 | n/a |
+| horned-owl | 7.1.0 | 6 / 57 | 259 / 485 | 76 / 76 |
+| horned-pest | 0.2.0 | - | n/a | 76 / 76 |
+| tree-sitter-owl-ms | 1.5.1 | n/a | n/a | 76 / 76 |
 <!-- /compliance:manchester -->
 
 #### Evidence
@@ -1016,7 +1022,7 @@ Our codec: `owl-rdf-mapping` (first row of every table).
 <!-- compliance:mapping -->
 | Implementation | Version | RDF/XML read | RDF/XML writer round trip |
 | --- | --- | --- | --- |
-| **owl-rdf-mapping** (ours) | 0.0.22 | 486 / 486 | 486 / 486 |
+| **owl-rdf-mapping** (ours) | 0.0.22 | 486 / 486 | 507 / 507 |
 | horned-owl | 7.1.0 | 464 / 486 | 479 / 485 |
 <!-- /compliance:mapping -->
 
@@ -1109,7 +1115,7 @@ Our codec: `owl-profile-validator` (first row of every table).
 <!-- compliance:profile -->
 | Implementation | Version | DL verdict | EL verdict | QL verdict | RL verdict |
 | --- | --- | --- | --- | --- | --- |
-| **owl-profile-validator** (ours) | 0.0.3 | 325 / 355 | 327 / 355 | 327 / 355 | 328 / 355 |
+| **owl-profile-validator** (ours) | 0.0.3 | 346 / 355 | 346 / 355 | 348 / 355 | 347 / 355 |
 | horned-profile | 7.1.0 | 285 / 355 | 292 / 355 | 299 / 355 | 287 / 355 |
 <!-- /compliance:profile -->
 
@@ -1195,9 +1201,14 @@ Per-case ids are in [competitors-failures.tsv](competitors-failures.tsv).
 - **JSON-LD:** the same document loader (W3C base mapped to the local fixture
   directory, nothing else) is given to every implementation. `json-ld` 0.23
   hangs on about 28 toRdf cases (3 s cap, counted failures); its `fromRdf` path
-  (`linked_data::de::from_rdf_quads`, as its CLI calls it) hung on every case in
-  this adapter, so its 0/54 may reflect the adapter and is not a verdict on the
-  crate. oxjsonld has no `expandContext`, `rdfDirection` or JCS and was run in its
+  (`linked_data::de::from_rdf_quads`, as its CLI calls it) never returns, even on
+  the five-quad case `fromRdf/0001` called directly outside the harness: a stack
+  sample shows unbounded mutual recursion between `deserialize_object`,
+  `deserialize_node_object` and `try_deserialize_list_object`/`is_list_object`
+  in `json_ld::algorithms::serialization::object`. The 0/54 is a defect of the
+  crate, not of the adapter; no upstream issue exists
+  (timothee-haudebourg/json-ld, searched 2026-12-18). `jsonld` 0.30 (the mskvarc
+  fork) implements no fromRdf, so its column is n/a. oxjsonld has no `expandContext`, `rdfDirection` or JCS and was run in its
   default (non-streaming) profile only. rdf-reader-jsonld has no base-IRI or
   loader options. The `expand` fixture has no manifest, so no expansion column.
 - **OWL syntaxes:** the corpus has Functional (78) and RDF/XML (486) renderings
@@ -1227,7 +1238,7 @@ Watched today: oxttl, rio_turtle, sophia_turtle, nquads-syntax (+ oxrdf, rio_api
 | Crate | Why add | Harness |
 | --- | --- | --- |
 | oxixml-turtle 0.1.3 | positioned as oxttl replacement; async + sync; NT/NQ 1.1 | measured |
-| purrdf-rdf 5.1.2 | native NT/NQ 1.2 codec, wasm32 build; sync, whole-dataset | no adapter |
+| purrdf-rdf 5.1.2 | native NT/NQ 1.2 codec, wasm32 build; sync, whole-dataset | measured |
 | rdf-reader-ntriples / rdf-reader-nquads 0.5.0 | async wrappers over oxttl/sophia (little independent signal) | measured |
 | rdftk_io 0.3.4 | writer + old reader; low compliance | measured |
 | n-quads 0.22.0 | fork of nquads-syntax (already watched) | no adapter |
@@ -1243,8 +1254,8 @@ Watched today: oxttl, rio_turtle, sophia_turtle, turtle-syntax (+ oxrdf, rio_api
 | --- | --- | --- |
 | oxixml-turtle 0.1.3 | oxttl replacement; Turtle/TriG/N3 | measured |
 | rdf-reader-turtle / rdf-reader-trig 0.5.0 | async wrappers over oxttl | measured |
-| purrdf-rdf 5.1.2 | native Turtle/TriG codec | no adapter |
-| turtle-syntax-next 7.0.1 | maintained fork of the (dormant, 2023) watched turtle-syntax | no adapter |
+| purrdf-rdf 5.1.2 | native Turtle/TriG codec | measured |
+| turtle-syntax-next 7.0.1 | maintained fork of the (dormant, 2023) watched turtle-syntax; builds triples (Turtle 1.1 only) | measured |
 | rdf-parsers 0.7.1 | error-tolerant parser for editors | no adapter |
 | oxirs-ttl 0.4.1 | blocked as above | blocked |
 | rdftk_io 0.3.4 | Turtle/TriG readers are `todo!()` stubs: do not add | measured (n/a) |
@@ -1255,7 +1266,7 @@ Watched today: oxrdfxml, oxixml-rdfxml, rio_xml, sophia_xml, rdf-reader-rdfxml.
 
 | Crate | Why add | Harness |
 | --- | --- | --- |
-| purrdf-rdf 5.1.2 | native RDF/XML reader and writer | no adapter |
+| purrdf-rdf 5.1.2 | native RDF/XML reader and writer; accepts 38/40 negative cases | measured |
 | rdftk_io 0.3.4 | RDF/XML writer; reader scores 57/126 eval and accepts 0/40 negatives: low value | measured |
 
 ### rdf-jsonld-codec
@@ -1266,7 +1277,7 @@ Watched today: oxjsonld, json-ld, sophia_jsonld.
 | --- | --- | --- |
 | oxixml-jsonld 0.1.3 | full 1.1 API incl. fromRdf; best measured competitor | measured |
 | rdf-reader-jsonld 0.5.0 | async wrapper over oxjsonld | measured |
-| jsonld 0.30.1 (+ jsonld-* family, mskvarc fork of json-ld) | experimental fork; toRdf only, no fromRdf | no adapter |
+| jsonld 0.30.1 (+ jsonld-* family, mskvarc fork of json-ld) | experimental fork; toRdf only, no fromRdf | measured |
 | ojak-jsonld 0.1.1 | `no_std`, bundled contexts only | no adapter |
 | umf-json-ld, ikigai-jsonld, oxilite-jsonld | republished snapshot / wrappers over json-ld: skip | - |
 
@@ -1282,7 +1293,7 @@ Watched today: horned-owl, horned-pest, snomed-owl, snomed-core.
 
 | Crate | Why add / change | Harness |
 | --- | --- | --- |
-| tree-sitter-owl-fn 1.5.1 | editor grammar (syntax tree only) | no adapter |
+| tree-sitter-owl-fn 1.5.1 | editor grammar (syntax tree only); accepts all 78 including the standard-prefix-redeclaration erratum | measured (parse only) |
 | horned-functional 0.4.0 | dormant since 2022, folded into horned-owl: skip | - |
 | (drop) snomed-core | only SCTID types, no parser; snomed-owl accepts the SNOMED subset only and scores 0/78 on the W3C corpus | measured |
 
@@ -1306,7 +1317,7 @@ Watched today: horned-owl (dev-dependencies also horned-pretty-rdf, oxrdfio).
 
 | Crate | Why add | Harness |
 | --- | --- | --- |
-| owlish 0.28.0 | Turtle to OWL and back; dormant since 2023 | no adapter |
+| owlish 0.28.0 | Turtle to OWL and back | skipped: abandoned (last release 2023-07-05, repository last pushed 2023-07-12); it builds, but an unmaintained crate is not a competitor to track |
 | horned-pretty-rdf 2.0.4 | RDF/XML pretty writer; already a dev-dependency, not benchmarked | no adapter |
 
 ### owl-profile-validator

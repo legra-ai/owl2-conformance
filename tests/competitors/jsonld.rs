@@ -16,6 +16,7 @@ mod documents;
 mod guard;
 mod json_ld;
 mod manifest;
+mod mskvarc;
 mod ours;
 mod oxixml;
 mod oxjsonld;
@@ -57,6 +58,8 @@ pub async fn run(fixtures: &Fixtures, report: &mut Report) {
     score(&oxixml, &to_rdf, &from_rdf, report).await;
     let reader = Arc::new(rdf_reader::RdfReaderJsonld);
     score(&reader, &to_rdf, &from_rdf, report).await;
+    let mskvarc = Arc::new(mskvarc::Mskvarc::new(documents.clone()));
+    score(&mskvarc, &to_rdf, &from_rdf, report).await;
     std::panic::set_hook(quiet);
 }
 

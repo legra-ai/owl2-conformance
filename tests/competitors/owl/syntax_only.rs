@@ -1,5 +1,5 @@
 //! Syntax acceptance only: horned-pest (Functional and Manchester readers),
-//! tree-sitter-owl-ms (Manchester grammar) and snomed-owl (the SNOMED CT OWL
+//! tree-sitter-owl-fn and tree-sitter-owl-ms (Functional and Manchester grammars) and snomed-owl (the SNOMED CT OWL
 //! subset of Functional syntax; it parses one axiom per call).
 
 use std::io::Cursor;
@@ -57,6 +57,15 @@ pub fn push(report: &mut Report, corpus: &Corpus, generated: &Generated) {
         "Functional = reference",
         pest_agreement(corpus),
     );
+    let fn_sitter = run(&functional, |text| {
+        tree_sitter_document(text, tree_sitter_owl_fn::LANGUAGE.into())
+    });
+    add(
+        Format::Functional,
+        "tree-sitter-owl-fn",
+        "Functional parse",
+        fn_sitter,
+    );
     let snomed = run(&functional, snomed_document);
     add(Format::Functional, "snomed-owl", "Functional parse", snomed);
     let pest_omn = run(&generated.manchester, |text| {
@@ -70,7 +79,9 @@ pub fn push(report: &mut Report, corpus: &Corpus, generated: &Generated) {
         "Manchester parse (written documents)",
         pest_omn,
     );
-    let sitter = run(&generated.manchester, tree_sitter_document);
+    let sitter = run(&generated.manchester, |text| {
+        tree_sitter_document(text, tree_sitter_owl_ms::LANGUAGE.into())
+    });
     add(
         Format::Manchester,
         "tree-sitter-owl-ms",
@@ -95,6 +106,18 @@ fn unsupported(report: &mut Report) {
         (
             Format::Functional,
             "horned-pest",
+            "Functional writer round trip",
+            no_writer,
+        ),
+        (
+            Format::Functional,
+            "tree-sitter-owl-fn",
+            "Functional = reference",
+            no_model,
+        ),
+        (
+            Format::Functional,
+            "tree-sitter-owl-fn",
             "Functional writer round trip",
             no_writer,
         ),
@@ -171,10 +194,10 @@ fn run(
         .collect()
 }
 
-fn tree_sitter_document(text: &str) -> Verdict {
+fn tree_sitter_document(text: &str, language: tree_sitter::Language) -> Verdict {
     let mut parser = tree_sitter::Parser::new();
     parser
-        .set_language(&tree_sitter_owl_ms::LANGUAGE.into())
+        .set_language(&language)
         .map_err(|e| format!("{e:?}"))?;
     let tree = parser
         .parse(text, None)

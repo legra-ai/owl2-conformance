@@ -136,7 +136,7 @@ impl Graph {
         })? {
             match entry.into_parts() {
                 (_, Ok(item)) => ontology.add_item(item),
-                (root, Err(error)) => refusals.add(root, error),
+                (root, Err(error)) => refusals.add(root.to_triple(), error),
             }
         }
         Ok((ontology, refusals))
