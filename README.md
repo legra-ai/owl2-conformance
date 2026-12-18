@@ -26,7 +26,9 @@ non-conclusion, input):
   normative mapping. A written rendering that reproduces its Functional
   source inherits that source's documented erratum. Anonymous individuals
   are local to their document, so axiom sets are compared modulo a bijective
-  renaming of them. A role with a single rendering has nothing to compare and
+  renaming of them. A Manchester rendering also agrees when it adds only the
+  declarations its frames must add (Manchester Syntax §4.2; see
+  [ERRATA.md](ERRATA.md)). A role with a single rendering has nothing to compare and
   is listed as not applicable;
 - **(c)** each writer round-trips the role's reference ontology (the mapped
   RDF/XML rendering, or else the first rendering read): Functional, OWL/XML

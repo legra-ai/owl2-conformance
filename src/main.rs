@@ -13,6 +13,7 @@ mod graph_repair;
 mod imports;
 mod label;
 mod label_erratum;
+mod manchester_frames;
 mod manchester_limit;
 mod manifest;
 mod mapping;

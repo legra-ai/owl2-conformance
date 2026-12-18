@@ -4,10 +4,6 @@
 
 use std::fmt;
 
-use owl_structural_model::Axiom;
-
-use crate::ontology::{ParsedOntology, StructuralDifference};
-
 /// A known, documented reason a check cannot pass.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum Erratum {
@@ -15,9 +11,6 @@ pub(crate) enum Erratum {
     /// `rdf:`, `rdfs:`), which OWL 2 Structural Specification (2012) §3.7
     /// forbids: "it MUST NOT declare a prefix name listed in Table 2".
     StandardPrefixRedeclared,
-    /// Manchester Syntax entity frames declare their entity, so an
-    /// ontology that uses an undeclared individual gains its declaration.
-    ManchesterFrameDeclares,
     /// Manchester Syntax has no form for a subclass axiom whose subclass is
     /// a class expression (a general class axiom).
     ManchesterGeneralClassAxiom,
@@ -76,26 +69,6 @@ impl Erratum {
             .any(|rest| STANDARD.iter().any(|prefix| rest.starts_with(prefix)))
             .then_some(Self::StandardPrefixRedeclared)
     }
-
-    /// Whether a Manchester round trip differs only by declarations of
-    /// individuals that the original uses without declaring.
-    pub(crate) fn manchester_declarations(
-        expected: &ParsedOntology,
-        actual: &ParsedOntology,
-    ) -> Option<Self> {
-        let undeclared_only = actual.axioms().iter().all(|axiom| {
-            expected.axioms().contains(axiom) || matches!(axiom, Axiom::Declaration { .. })
-        });
-        let nothing_lost = expected
-            .axioms()
-            .iter()
-            .all(|axiom| actual.axioms().contains(axiom));
-        let same_header = matches!(
-            expected.structural_difference(actual),
-            Some(StructuralDifference::Axioms { missing: None, .. })
-        );
-        (undeclared_only && nothing_lost && same_header).then_some(Self::ManchesterFrameDeclares)
-    }
 }
 
 impl fmt::Display for Erratum {
@@ -103,9 +76,6 @@ impl fmt::Display for Erratum {
         formatter.write_str(match self {
             Self::StandardPrefixRedeclared => {
                 "test document redeclares a standard prefix (forbidden by OWL 2 Syntax 2012 §3.7)"
-            }
-            Self::ManchesterFrameDeclares => {
-                "Manchester entity frames declare their entity (syntax limit)"
             }
             Self::ManchesterGeneralClassAxiom => {
                 "Manchester syntax cannot express a general class axiom (syntax limit)"
