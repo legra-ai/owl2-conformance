@@ -57,7 +57,9 @@ jobs:
           git diff --stat REPORT.md
           cargo run --locked --release --quiet -- corpus/owl2-testcases-all.rdf 2>/dev/null | grep -E '^\| Manchester' | sed 's/^/DBG relative-stdout /'
           cargo run --locked --release --quiet -- "$PWD/corpus/owl2-testcases-all.rdf" 2>/dev/null | grep -E '^\| Manchester' | sed 's/^/DBG absolute-stdout /'
-          cd fixtures/.. && env | grep -E '^(CARGO|RUST)' | sed 's/^/DBG env /'
+          grep -E '^\| Manchester' REPORT.md | sed 's/^/DBG file-after-run /'
+          git show HEAD:REPORT.md | grep -E '^\| Manchester' | sed 's/^/DBG committed /'
+          git rev-parse HEAD | sed 's/^/DBG head /'
       - name: Run every competitor over the pinned suites and require the committed tables
         env:
           OWL2_FIXTURES: ${{ github.workspace }}/fixtures
