@@ -105,6 +105,15 @@ validator crate was found besides horned-owl/horned-bin profile tooling (?).
 ## rdfxml
 
 <!-- compliance:rdfxml -->
+| Implementation | Version | RDF/XML 1.1 eval | RDF/XML 1.1 negative syntax | RDF/XML 1.1 round trip | RDF/XML 1.2 eval | RDF/XML 1.2 negative syntax | RDF/XML 1.2 round trip |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **rdf-xml-codec** (ours) | 0.0.9 | 126 / 126 | 40 / 40 | 126 / 126 | 29 / 29 | 2 / 2 | 3 / 29 |
+| oxrdfxml | 0.2.6 | 124 / 126 | 40 / 40 | 126 / 126 | 27 / 29 | 2 / 2 | 29 / 29 |
+| rio_xml | 0.8.6 | 126 / 126 | 40 / 40 | 126 / 126 | 3 / 29 | 0 / 2 | 3 / 29 |
+| sophia_xml | 0.10.0 | 124 / 126 | 40 / 40 | 126 / 126 | 27 / 29 | 2 / 2 | 29 / 29 |
+| oxixml-rdfxml | 0.1.3 | 124 / 126 | 40 / 40 | 126 / 126 | 2 / 29 | 0 / 2 | 3 / 29 |
+| rdf-reader-rdfxml | 0.5.0 | 105 / 126 | 40 / 40 | n/a | 27 / 29 | 2 / 2 | n/a |
+| rdftk_io | 0.3.4 | 57 / 126 | 0 / 40 | n/a | 1 / 29 | 0 / 2 | n/a |
 <!-- /compliance:rdfxml -->
 
 ## jsonld
@@ -115,6 +124,12 @@ validator crate was found besides horned-owl/horned-bin profile tooling (?).
 ## rdfa
 
 <!-- compliance:rdfa -->
+| Implementation | Version | XML+RDFa 1.1 | HTML5+RDFa 1.1 | XHTML5+RDFa 1.1 | XHTML1+RDFa 1.1 | RDFa inlist (0218-0227, XML wrapper) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **rdf-rdfa-codec** (ours) | 0.0.8 | 126 / 126 | 170 / 170 | 176 / 177 | 180 / 181 | 10 / 10 |
+| oxixml-rdfa | 0.1.3 | 126 / 126 | 170 / 170 | 177 / 177 | 181 / 181 | 10 / 10 |
+| rudof_rdfa | 0.3.49 | n/a | 170 / 170 | 174 / 177 | 171 / 181 | n/a |
+| graph-rdfa-processor | 0.4.0 | n/a | 46 / 170 | 46 / 177 | 54 / 181 | n/a |
 <!-- /compliance:rdfa -->
 
 ## functional
