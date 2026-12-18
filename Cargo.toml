@@ -11,15 +11,13 @@ description = "W3C OWL 2 Test Cases conformance harness for the Legra OWL 2 code
 [dependencies]
 # Pinned before the in-progress async re-architecture of the validator API.
 owl-profile-validator = { git = "https://github.com/legra-ai/owl-profile-validator", rev = "a0bc79375ad3f9fe2661a1a469a93605fdc736fe" }
-owl-functional-codec = "0.0.3"
-owl-xml-codec = "0.0.6"
-owl-manchester-codec = "0.0.4"
-# The Table 4 header judgement and typed property refusals (#71) are not
-# yet on crates.io: its publish waits out the crates.io daily version limit.
-owl-rdf-mapping = { git = "https://github.com/legra-ai/owl-rdf-mapping", rev = "0a4745b63c8d57096de37ab57c06c14dcd046ec9" }
-rdf-xml-codec = "0.0.9"
-rdf-turtle-codec = "0.0.5"
-rdf-line-codec = "0.0.13"
+owl-functional-codec = "0.0.7"
+owl-xml-codec = "0.0.7"
+owl-manchester-codec = "0.0.5"
+owl-rdf-mapping = "0.0.22"
+rdf-xml-codec = "0.0.11"
+rdf-turtle-codec = "0.0.9"
+rdf-line-codec = "0.0.15"
 owl-structural-model = "2.3.31"
 rdf-structural-model = "0.7.33"
 iri-rfc3987 = "0.3.22"
@@ -35,8 +33,8 @@ path = "src/main.rs"
 # Competitor compliance harness (tests/competitors): every crate below is a
 # development dependency, so none of them reaches the conformance binary.
 [dev-dependencies]
-rdf-jsonld-codec = "0.0.1"
-rdf-rdfa-codec = "0.0.8"
+rdf-jsonld-codec = "0.0.3"
+rdf-rdfa-codec = "0.0.9"
 # the pinned RDFa suites decide each case with a SPARQL ASK query, as the codec's own tests do
 oxigraph = { version = "0.5", default-features = false }
 regex = "1"
@@ -88,6 +86,13 @@ tree-sitter-owl-ms = "1.5.1"
 # Drives the tree-sitter-owl-ms grammar; the grammar crate exports only its language function.
 tree-sitter = "0.25"
 snomed-owl = "0.62.0"
+purrdf-rdf = "5.1.2"
+turtle-syntax-next = "7.0.1"
+# turtle-syntax-next names its blank-node generator and base IRI from these versions
+rdf-types-022 = { package = "rdf-types", version = "0.22.5" }
+iref3 = { package = "iref", version = "3" }
+jsonld = "0.30.1"
+tree-sitter-owl-fn = "1.5.1"
 
 [[test]]
 name = "competitors"

@@ -9,8 +9,9 @@ use crate::line::runner::{
     EvalCase, SyntaxCase, doc, reference, rows, score_evaluation, score_round_trip, score_syntax,
 };
 use crate::line::{
-    ours::OurTurtle, oxixml_impl::Oxixml, oxttl_impl::Oxttl, rdftk_impl::Rdftk,
-    reader_impl::Reader, rio_impl::Rio, sophia_impl::Sophia, syntax_only::TurtleSyntax,
+    ours::OurTurtle, oxixml_impl::Oxixml, oxttl_impl::Oxttl, purrdf_impl::Purrdf,
+    rdftk_impl::Rdftk, reader_impl::Reader, rio_impl::Rio, sophia_impl::Sophia,
+    syntax_only::TurtleSyntax, turtle_next_impl::TurtleSyntaxNext,
 };
 
 /// One suite of the Turtle fixtures.
@@ -59,6 +60,8 @@ fn implementations() -> Vec<Impl> {
         Arc::new(Reader::Turtle),
         Arc::new(Reader::TriG),
         Arc::new(Rdftk),
+        Arc::new(Purrdf),
+        Arc::new(TurtleSyntaxNext),
     ]
 }
 

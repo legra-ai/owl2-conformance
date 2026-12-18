@@ -4,6 +4,7 @@ pub(crate) mod bounded;
 pub(crate) mod implementation;
 pub(crate) mod ours;
 mod oxigraph_family;
+mod purrdf_family;
 mod rdftk_family;
 mod rio_family;
 mod scoring;
@@ -25,6 +26,7 @@ fn implementations() -> Vec<&'static dyn Implementation> {
         &oxigraph_family::OxixmlRdfXml,
         &oxigraph_family::RdfReaderRdfXml,
         &rdftk_family::RdftkIo,
+        &purrdf_family::Purrdf,
     ]
 }
 

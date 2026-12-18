@@ -18,6 +18,8 @@ line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_numeric_escape
 line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_REVERSE_SOLIDUS.nt
 line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_REVERSE_SOLIDUS2.nt
 line	rdftk_io	N-Triples 1.1 round-trip	rdf11-triples/literal_with_UTF8_boundaries.nt
+line	purrdf-rdf	N-Triples 1.1 syntax	neg:rdf11-triples/nt-syntax-bad-string-04.nt
+line	purrdf-rdf	N-Triples 1.1 syntax	neg:rdf11-triples/nt-syntax-bad-string-05.nt
 line	nquads-syntax	N-Quads 1.1 syntax	neg:rdf11-quads/nt-syntax-bad-bnode-01.nq
 line	nquads-syntax	N-Quads 1.1 syntax	neg:rdf11-quads/nt-syntax-bad-bnode-02.nq
 line	nquads-syntax	N-Quads 1.1 syntax	pos:rdf11-quads/nt-syntax-subm-01.nq
@@ -98,6 +100,8 @@ line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/literal_with_UTF8_boundaries.nq
 line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/langtagged_string.nq
 line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/lantag_with_subtag.nq
 line	rdftk_io	N-Quads 1.1 round-trip	rdf11-quads/minimal_whitespace.nq
+line	purrdf-rdf	N-Quads 1.1 syntax	neg:rdf11-quads/nt-syntax-bad-string-04.nq
+line	purrdf-rdf	N-Quads 1.1 syntax	neg:rdf11-quads/nt-syntax-bad-string-05.nq
 line	oxttl	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-version-1.nt
 line	oxttl	N-Triples 1.2 round-trip	rdf12-triples/ntriples-version-1.nt
 line	rio_turtle	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples12-syntax-01.nt
@@ -158,6 +162,8 @@ line	rdftk_io	N-Triples 1.2 round-trip	rdf12-triples/ntriples12-nested-1.nt
 line	rdftk_io	N-Triples 1.2 round-trip	rdf12-triples/ntriples-langdir-1.nt
 line	rdftk_io	N-Triples 1.2 round-trip	rdf12-triples/ntriples-langdir-2.nt
 line	rdftk_io	N-Triples 1.2 round-trip	rdf12-triples/ntriples-version-1.nt
+line	purrdf-rdf	N-Triples 1.2 syntax	pos:rdf12-triples/ntriples-version-1.nt
+line	purrdf-rdf	N-Triples 1.2 round-trip	rdf12-triples/ntriples-version-1.nt
 line	rio_turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-01.nq
 line	rio_turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-02.nq
 line	rio_turtle	N-Quads 1.2 syntax	pos:rdf12-quads/nquads12-syntax-03.nq
@@ -266,6 +272,9 @@ line	rdftk_io	N-Triples 1.2 canonical	nt-syntax-str-esc-02
 line	rdftk_io	N-Triples 1.2 canonical	nt-syntax-str-esc-03
 line	rdftk_io	N-Triples 1.2 canonical	literal_needing_uchar_escaping-01
 line	rdftk_io	N-Triples 1.2 canonical	literal_needing_uchar_escaping-02
+line	purrdf-rdf	N-Triples 1.2 canonical	literal_with_numeric_escape4
+line	purrdf-rdf	N-Triples 1.2 canonical	literal_with_numeric_escape8
+line	purrdf-rdf	N-Triples 1.2 canonical	literal_with_UTF8_boundaries
 line	rio_turtle	N-Quads 1.2 canonical	dirlangtagged_string
 line	rio_turtle	N-Quads 1.2 canonical	literal_all_controls
 line	rio_turtle	N-Quads 1.2 canonical	literal_ascii_boundaries
@@ -312,6 +321,7 @@ line	rdftk_io	N-Quads 1.2 canonical	nq-syntax-str-esc-02
 line	rdftk_io	N-Quads 1.2 canonical	nq-syntax-str-esc-03
 line	rdftk_io	N-Quads 1.2 canonical	literal_needing_uchar_escaping-01
 line	rdftk_io	N-Quads 1.2 canonical	literal_needing_uchar_escaping-02
+line	purrdf-rdf	N-Quads 1.2 canonical	literal_with_UTF8_boundaries
 turtle	turtle-syntax	Turtle 1.1 syntax	neg:turtle11/turtle-syntax-bad-kw-01.ttl
 turtle	turtle-syntax	Turtle 1.1 syntax	neg:turtle11/turtle-syntax-bad-prefix-01.ttl
 turtle	turtle-syntax	Turtle 1.1 syntax	neg:turtle11/turtle-syntax-bad-prefix-02.ttl
@@ -320,6 +330,51 @@ turtle	turtle-syntax	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-ln-dots.ttl
 turtle	turtle-syntax	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-number-08.ttl
 turtle	turtle-syntax	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-struct-04.ttl
 turtle	turtle-syntax	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-struct-05.ttl
+turtle	purrdf-rdf	Turtle 1.1 syntax	neg:turtle11/turtle-syntax-bad-base-03.ttl
+turtle	purrdf-rdf	Turtle 1.1 syntax	neg:turtle11/turtle-syntax-bad-n3-extras-03.ttl
+turtle	purrdf-rdf	Turtle 1.1 syntax	neg:turtle11/turtle-syntax-bad-n3-extras-06.ttl
+turtle	purrdf-rdf	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-base-01.ttl
+turtle	purrdf-rdf	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-base-02.ttl
+turtle	purrdf-rdf	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-number-11.ttl
+turtle	turtle-syntax-next	Turtle 1.1 syntax	neg:turtle11/turtle-syntax-bad-prefix-05.ttl
+turtle	turtle-syntax-next	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-ln-dots.ttl
+turtle	turtle-syntax-next	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-number-08.ttl
+turtle	turtle-syntax-next	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-prefix-04.ttl
+turtle	turtle-syntax-next	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-prefix-09.ttl
+turtle	turtle-syntax-next	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-struct-04.ttl
+turtle	turtle-syntax-next	Turtle 1.1 syntax	pos:turtle11/turtle-syntax-struct-05.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/blankNodePropertyList_containing_collection.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/collection_object.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/collection_subject.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/first.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/last.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/localName_with_non_leading_extras.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/nested_collection.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/percent_escaped_localName.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/repeated_semis_at_end.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/repeated_semis_not_at_end.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/turtle-eval-lists-02.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/turtle-eval-lists-03.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/turtle-eval-lists-04.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/turtle-eval-lists-05.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/turtle-eval-lists-06.ttl
+turtle	turtle-syntax-next	Turtle 1.1 evaluation	turtle11/turtle-subm-08.ttl
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-bnodeplist-graph-bad-01.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-collection-graph-bad-01.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-collection-graph-bad-02.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-graph-bad-10.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-graph-bad-11.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-syntax-bad-base-03.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-syntax-bad-list-01.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-syntax-bad-list-02.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-syntax-bad-list-03.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-syntax-bad-list-04.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-syntax-bad-n3-extras-03.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-syntax-bad-n3-extras-06.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	neg:trig11/trig-syntax-bad-struct-12.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	pos:trig11/trig-syntax-base-01.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	pos:trig11/trig-syntax-base-02.trig
+turtle	purrdf-rdf	TriG 1.1 syntax	pos:trig11/trig-syntax-number-11.trig
 turtle	rio_turtle	Turtle 1.2 syntax	neg:turtle12/nt-ttl12-langdir-bad-3.ttl
 turtle	rio_turtle	Turtle 1.2 syntax	neg:turtle12/nt-ttl12-langdir-bad-5.ttl
 turtle	rio_turtle	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-bnode-1.ttl
@@ -562,6 +617,81 @@ turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-02.ttl
 turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-03.ttl
 turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-04.ttl
 turtle	oxixml-turtle	Turtle 1.2 round-trip	turtle12/turtle12-eval-tt-05.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	neg:turtle12/nt-ttl12-langdir-bad-3.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	neg:turtle12/nt-ttl12-langdir-bad-5.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-bnode-1.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-langdir-1.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-langdir-2.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-nested-1.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-syntax-1.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-syntax-2.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/nt-ttl12-syntax-3.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-1.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-2.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-3.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-4.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-5.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-6.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-7.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-annotation-8.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-01.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-02.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-03.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-04.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-05.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-06.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-07.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-basic-08.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-bnode-01.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-bnode-02.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-bnode-03.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-compound.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-01.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-02.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-03.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-inside-04.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-nested-01.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-syntax-nested-02.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-version-01.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-version-02.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-version-03.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-version-04.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-version-05.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-version-06.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-version-07.ttl
+turtle	turtle-syntax-next	Turtle 1.2 syntax	pos:turtle12/turtle12-version-08.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-01.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-02.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-03.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-04.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-05.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-06.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-07.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-08.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-09.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-10.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-11.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-12.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-annotation-13.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-bnode-01.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-bnode-02.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-reified-triples-annotation-01.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-reified-triples-annotation-02.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-reified-triples-annotation-03.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-01.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-02.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-03.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-04.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-05.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-06.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-07.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-08.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-rt-09.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-01.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-02.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-03.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-04.ttl
+turtle	turtle-syntax-next	Turtle 1.2 evaluation	turtle12/turtle12-eval-tt-05.ttl
 turtle	rio_turtle	TriG 1.2 syntax	neg:trig12/trig12-base-bad-3.trig
 turtle	rio_turtle	TriG 1.2 syntax	neg:trig12/trig12-base-bad-5.trig
 turtle	rio_turtle	TriG 1.2 syntax	pos:trig12/trig12-annotation-5.trig
@@ -839,6 +969,47 @@ rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error003
 rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error004
 rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error005
 rdfxml	rdftk_io	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error006
+rdfxml	purrdf-rdf	RDF/XML 1.1 eval	unrecognised-xml-attributes-test002
+rdfxml	purrdf-rdf	RDF/XML 1.1 eval	xml-canon-test001
+rdfxml	purrdf-rdf	RDF/XML 1.1 eval	xml-canon-test002
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdf-containers-syntax-vs-schema-error001
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdf-containers-syntax-vs-schema-error002
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-abouteach-error001
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-abouteach-error002
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-difference-between-ID-and-about-error1
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-empty-property-elements-error001
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-empty-property-elements-error002
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error001
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error002
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error003
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error004
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error005
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error006
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-id-error007
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-001
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-002
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-003
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-004
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-005
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-006
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-007
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-008
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-009
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-010
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-011
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-012
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-013
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-014
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-015
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-016
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-017
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-018
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-019
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-rdf-names-use-error-020
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error001
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error004
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error005
+rdfxml	purrdf-rdf	RDF/XML 1.1 negative syntax	rdfms-syntax-incomplete-error006
 rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-dir-01
 rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-dir-03
 rdfxml	rdf-xml-codec	RDF/XML 1.2 round trip	rdf12-xml-dir-04
@@ -1010,8 +1181,26 @@ rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-16
 rdfxml	rdftk_io	RDF/XML 1.2 eval	rdf12-xml-an-reif-01.rdf
 rdfxml	rdftk_io	RDF/XML 1.2 negative syntax	rdf12-xml-tt-07
 rdfxml	rdftk_io	RDF/XML 1.2 negative syntax	rdf12-xml-tt-08
+rdfxml	purrdf-rdf	RDF/XML 1.2 eval	rdf12-xml-an-13
+rdfxml	purrdf-rdf	RDF/XML 1.2 eval	rdf12-xml-an-14
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-01
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-02
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-03
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-04
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-05
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-06
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-07
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-08
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-09
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-10
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-11
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-12
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-13
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-14
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-15
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-16
+rdfxml	purrdf-rdf	RDF/XML 1.2 round trip	rdf12-xml-an-reif-01.rdf
 jsonld	rdf-jsonld-codec	fromRdf round trip	#t0016
-jsonld	rdf-jsonld-codec	fromRdf round trip	#t0027
 jsonld	oxjsonld	toRdf positive evaluation	#t0118
 jsonld	oxjsonld	toRdf positive evaluation	#t0122
 jsonld	oxjsonld	toRdf positive evaluation	#t0123
@@ -1217,6 +1406,12 @@ jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ter24
 jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ter32
 jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ter42
 jsonld	rdf-reader-jsonld	toRdf negative evaluation (rejected)	#ttn01
+jsonld	jsonld	toRdf positive evaluation	#tdi09
+jsonld	jsonld	toRdf positive evaluation	#tdi10
+jsonld	jsonld	toRdf positive evaluation	#tdi11
+jsonld	jsonld	toRdf positive evaluation	#tdi12
+jsonld	jsonld	toRdf positive evaluation	#te122
+jsonld	jsonld	toRdf positive evaluation	#tli12
 rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0001
 rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0006
 rdfa	graph-rdfa-processor	HTML5+RDFa 1.1	0007
@@ -1614,15 +1809,15 @@ rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0329
 rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0330
 rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0331
 rdfa	graph-rdfa-processor	XHTML1+RDFa 1.1	0332
-profile	owl-profile-validator	DL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	owl-profile-validator	EL verdict	Functionality-2Dclash
+profile	owl-profile-validator	EL verdict	Plus-2Dminus-2D0-2Dplus-2Ddisjointness
 profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI4.6-2D004
 profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI5.26-2D001
 profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI5.26-2D002
-profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DI5.26-2D010
 profile	owl-profile-validator	EL verdict	TestCase-3AWebOnt-2DbackwardCompatibleWith-2D002
-profile	owl-profile-validator	QL verdict	TestCase-3AWebOnt-2DI5.26-2D010
 profile	owl-profile-validator	QL verdict	TestCase-3AWebOnt-2DbackwardCompatibleWith-2D002
-profile	owl-profile-validator	RL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	owl-profile-validator	RL verdict	Consistent-2Dinteger-2Dfiller
+profile	owl-profile-validator	RL verdict	Inconsistent-2Dinteger-2Dfiller
 functional	horned-owl	Functional = reference	FS2RDF-2Dno-2Dbuiltin-2Dprefixes-2Dar/premise
 functional	horned-owl	Functional = reference	New-2DFeature-2DKeys-2D007/premise
 functional	horned-owl	Functional = reference	New-2DFeature-2DKeys-2D007/non-conclusion
