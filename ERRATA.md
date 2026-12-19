@@ -1,3 +1,9 @@
+---
+title: Errata
+nav_order: 2
+permalink: /errata/
+---
+
 # Errata: where a check cannot pass by design
 
 The harness reports these as `erratum`, not `fail`. Each is detected from the

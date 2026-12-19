@@ -1,3 +1,9 @@
+---
+title: Source of the test cases
+nav_order: 4
+permalink: /source/
+---
+
 # Source of the pinned W3C OWL 2 test cases
 
 | Field | Value |
@@ -25,5 +31,5 @@ parsed ontology with our writer and reading it back (check (c)).
 Verify the pin:
 
 ```sh
-shasum -a 256 conformance/corpus/owl2-testcases-all.rdf
+shasum -a 256 corpus/owl2-testcases-all.rdf
 ```

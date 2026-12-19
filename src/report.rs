@@ -100,43 +100,70 @@ impl Report {
         }
     }
 
+    /// Site front matter, title and introduction of the report page.
+    const PREAMBLE: &'static str = "---\n\
+title: Results\n\
+nav_order: 1\n\
+permalink: /report/\n\
+---\n\n\
+# Results on the W3C OWL 2 test cases\n\n\
+This page is written by the harness. CI runs the harness again and fails when\n\
+the page differs, so do not edit it by hand. The checks (a) to (d) are\n\
+described on the [home page](README.md#checks).\n\n";
+
+    /// What the columns of every table count.
+    const COLUMNS: &'static str = "Every table counts checks. **Pass / total** is the number that passed out of\n\
+those that ran. **Fail** is a defect in the crates under test. **Erratum** is a\n\
+check that cannot pass by design, for a documented reason\n\
+([Errata](ERRATA.md)). **Undecided** is a profile verdict the validator could\n\
+not finish. **Blocked** is a check the crates cannot run yet.\n\n";
+
+    /// The count columns shared by every table, after the row label.
+    const TABLE_HEAD: &'static str = "Pass / total | Fail | Erratum | Undecided | Blocked |\n\
+| --- | --- | --- | --- | --- | --- |";
+
     /// Render the report as Markdown.
     pub(crate) fn markdown(&self) -> String {
         let mut out = String::new();
+        out.push_str(Self::PREAMBLE);
         let _ = writeln!(out, "Approved test cases: {}\n", self.cases);
+        out.push_str(Self::COLUMNS);
         let _ = writeln!(
             out,
-            "Columns: pass / total | fail | erratum | undecided | blocked\n"
-        );
-        let _ = writeln!(
-            out,
-            "## (a) Parse, per syntax\n\n| Syntax | Result |\n| --- | --- |"
+            "## (a) Parse, per syntax\n\n| Syntax | {}",
+            Self::TABLE_HEAD
         );
         for (syntax, tally) in &self.parses {
             let _ = writeln!(out, "| {syntax} | {tally} |");
         }
         let _ = writeln!(
             out,
-            "\n## (b) Renderings agree with the reference, per syntax\n\n| Rendering | Result |\n| --- | --- |"
+            "\n## (b) Renderings agree with the reference, per syntax\n\n| Rendering | {}",
+            Self::TABLE_HEAD
         );
         for (syntax, tally) in &self.agreements {
             let _ = writeln!(out, "| {syntax} | {tally} |");
         }
         let _ = writeln!(
             out,
-            "\n## (c) Writer round trip, per syntax\n\n| Writer | Result |\n| --- | --- |"
+            "\n## (c) Writer round trip, per syntax\n\n| Writer | {}",
+            Self::TABLE_HEAD
         );
         for (syntax, tally) in &self.round_trips {
             let _ = writeln!(out, "| {syntax} | {tally} |");
         }
         let _ = writeln!(
             out,
-            "\n## (d) Profile verdicts, per label\n\n| Label | Result |\n| --- | --- |"
+            "\n## (d) Profile verdicts, per label\n\n| Label | {}",
+            Self::TABLE_HEAD
         );
         for (label, tally) in &self.verdicts {
             let _ = writeln!(out, "| {label} | {tally} |");
         }
-        let _ = writeln!(out, "\n## Errata (see ERRATA.md)\n");
+        let _ = writeln!(
+            out,
+            "\n## Errata\n\nEach line is explained in [Errata](ERRATA.md).\n"
+        );
         for (erratum, count) in &self.errata {
             let _ = writeln!(out, "- {count}: {erratum}");
         }
@@ -179,7 +206,18 @@ mod tests {
         let mut report = Report::default();
         report.add(&id, &outcome);
         let markdown = report.markdown();
-        // pass / total | fail | erratum | undecided | blocked
+        assert!(
+            markdown
+                .starts_with("---\ntitle: Results\nnav_order: 1\npermalink: /report/\n---\n\n# "),
+            "{markdown}"
+        );
+        assert!(
+            markdown.contains(
+                "| Label | Pass / total | Fail | Erratum | Undecided | Blocked |\n\
+                 | --- | --- | --- | --- | --- | --- |\n"
+            ),
+            "{markdown}"
+        );
         assert!(
             markdown.contains("| EL | 0 / 1 | 0 | 0 | 1 | 0 |"),
             "{markdown}"
