@@ -2,7 +2,7 @@
 //!
 //! Runs every Rust competitor in the codec repositories' competitor-watch
 //! benchmarks, and our own codec, over the same pinned W3C fixtures, and
-//! regenerates the compliance tables of `docs/competitors.md`.
+//! regenerates the compliance tables of the pages in `docs/competitors/`.
 //!
 //! ```sh
 //! OWL2_FIXTURES=<dir holding one checkout per codec repository> \
