@@ -1,4 +1,10 @@
-# Competitor survey: OWLAPI2 lane codecs
+---
+title: Comparison with other tools
+nav_order: 3
+permalink: /competitors/
+---
+
+# Comparison with other RDF and OWL tools
 
 Surveyed 2026-12-18 (supersedes the 2026-12-17 survey). Owner ruling 2026-12-18:
 competitors are compared on **features and standards compliance**, not on

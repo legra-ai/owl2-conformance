@@ -1,14 +1,47 @@
 # owl2-conformance
 
-End-to-end verification of the Legra OWL 2 crates against the approved
-[W3C OWL 2 Test Cases](https://www.w3.org/TR/owl2-conformance/): owl-functional-codec,
-owl-xml-codec, owl-manchester-codec, owl-rdf-mapping, rdf-xml-codec,
-rdf-turtle-codec and owl-profile-validator. Test-only; not published.
+**Runs the official W3C test cases for OWL 2 against the Legra OWL and RDF
+crates, and publishes the result: what passes, what fails, and where a test
+case itself is wrong.**
 
-The pinned corpus and its provenance are in [SOURCE.md](SOURCE.md); documented
-test-case and specification errata in [ERRATA.md](ERRATA.md); the current
-results in [REPORT.md](REPORT.md). CI regenerates the report and fails when it
-changes, so every improvement or regression is an explicit diff.
+OWL 2 is the W3C language for writing down knowledge as an *ontology*. One
+ontology can be written in several file formats (*syntaxes*): Functional-Style,
+OWL/XML, Manchester, RDF/XML and Turtle. The W3C published a set of
+[approved test cases](https://www.w3.org/TR/owl2-conformance/) so that every
+tool reads these formats the same way and agrees on which simpler subset of
+OWL (a *profile*: EL, QL or RL) an ontology fits.
+
+This repository is the test harness that runs those 355 approved cases. It is
+a test program, not a library: it is not published on crates.io. For each
+case it checks that our crates
+
+- read every file of the case,
+- get the same ontology from every format,
+- write the ontology and read it back unchanged, and
+- give the profile verdict the test case states.
+
+The crates under test are
+[owl-functional-codec](https://legra-ai.github.io/owl-functional-codec/),
+[owl-xml-codec](https://legra-ai.github.io/owl-xml-codec/),
+[owl-manchester-codec](https://legra-ai.github.io/owl-manchester-codec/),
+[owl-rdf-mapping](https://legra-ai.github.io/owl-rdf-mapping/),
+[rdf-xml-codec](https://legra-ai.github.io/rdf-xml-codec/),
+[rdf-turtle-codec](https://legra-ai.github.io/rdf-turtle-codec/) and
+[owl-profile-validator](https://legra-ai.github.io/owl-profile-validator/).
+
+## Where to start
+
+| If you want to… | Read |
+| --- | --- |
+| See the current pass counts | [Results](REPORT.md) |
+| Know why some checks are counted as an erratum, not a pass | [Errata](ERRATA.md) |
+| Compare features and W3C compliance with other RDF and OWL tools | [Comparison with other tools](docs/competitors.md) |
+| Know where the test cases come from and how the copy is verified | [Source of the test cases](SOURCE.md) |
+| Understand exactly what each check does | [Checks](#checks), below |
+
+CI runs the harness on every change and fails when the
+[results](REPORT.md) differ from the committed page, so every improvement or
+regression is an explicit diff.
 
 ## Checks
 
@@ -83,3 +116,15 @@ Each run is one process, so `/usr/bin/time` gives that engine's peak RSS;
 timed. OWL/XML documents are written by owl-xml-codec from the parsed
 Functional documents. For RDF/XML both engines parse the triples and map the
 whole graph to OWL (rdf-xml-codec and owl-rdf-mapping for Legra).
+
+## Related projects
+
+The harness tests the crates listed above. They build on
+[owl-structural-model](https://legra-ai.github.io/owl-structural-model/), the
+OWL 2 value types; its
+[ecosystem map](https://legra-ai.github.io/owl-structural-model/ECOSYSTEM/)
+lists the whole family.
+
+## License
+
+Apache-2.0.

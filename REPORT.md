@@ -1,18 +1,34 @@
+---
+title: Results
+nav_order: 1
+permalink: /report/
+---
+
+# Results on the W3C OWL 2 test cases
+
+This page is written by the harness. CI runs the harness again and fails when
+the page differs, so do not edit it by hand. The checks (a) to (d) are
+described on the [home page](README.md#checks).
+
 Approved test cases: 355
 
-Columns: pass / total | fail | erratum | undecided | blocked
+Every table counts checks. **Pass / total** is the number that passed out of
+those that ran. **Fail** is a defect in the crates under test. **Erratum** is a
+check that cannot pass by design, for a documented reason
+([Errata](ERRATA.md)). **Undecided** is a profile verdict the validator could
+not finish. **Blocked** is a check the crates cannot run yet.
 
 ## (a) Parse, per syntax
 
-| Syntax | Result |
-| --- | --- |
+| Syntax | Pass / total | Fail | Erratum | Undecided | Blocked |
+| --- | --- | --- | --- | --- | --- |
 | Functional | 77 / 78 | 0 | 1 | 0 | 0 |
 | RDF/XML | 486 / 486 | 0 | 0 | 0 | 0 |
 
 ## (b) Renderings agree with the reference, per syntax
 
-| Rendering | Result |
-| --- | --- |
+| Rendering | Pass / total | Fail | Erratum | Undecided | Blocked |
+| --- | --- | --- | --- | --- | --- |
 | Functional | 51 / 53 | 0 | 2 | 0 | 0 |
 | OWL/XML | 75 / 77 | 0 | 2 | 0 | 0 |
 | RDF/XML | 0 / 3 | 0 | 3 | 0 | 0 |
@@ -21,8 +37,8 @@ Columns: pass / total | fail | erratum | undecided | blocked
 
 ## (c) Writer round trip, per syntax
 
-| Writer | Result |
-| --- | --- |
+| Writer | Pass / total | Fail | Erratum | Undecided | Blocked |
+| --- | --- | --- | --- | --- | --- |
 | Functional | 348 / 348 | 0 | 0 | 0 | 0 |
 | OWL/XML | 348 / 348 | 0 | 0 | 0 | 0 |
 | RDF/XML | 507 / 507 | 0 | 0 | 0 | 0 |
@@ -31,14 +47,16 @@ Columns: pass / total | fail | erratum | undecided | blocked
 
 ## (d) Profile verdicts, per label
 
-| Label | Result |
-| --- | --- |
+| Label | Pass / total | Fail | Erratum | Undecided | Blocked |
+| --- | --- | --- | --- | --- | --- |
 | DL | 346 / 355 | 0 | 9 | 0 | 0 |
 | EL | 346 / 355 | 0 | 9 | 0 | 0 |
 | QL | 349 / 355 | 0 | 6 | 0 | 0 |
 | RL | 347 / 355 | 0 | 8 | 0 | 0 |
 
-## Errata (see ERRATA.md)
+## Errata
+
+Each line is explained in [Errata](ERRATA.md).
 
 - 1: test document redeclares a standard prefix (forbidden by OWL 2 Syntax 2012 §3.7)
 - 7: Manchester syntax cannot express a general class axiom (syntax limit)
