@@ -20,6 +20,7 @@ jobs:
           components: clippy, rustfmt
           rustflags: -D warnings
       - run: cargo fmt --all -- --check
+      - run: python3 scripts/test_documentation.py
       - run: cargo clippy --locked --bins -- -D warnings
       - name: Verify the corpus pin
         run: echo "446e9eae0488e7eb58a8bd7db92b5fb358316c63e3cad1749103cd912664bee4  corpus/owl2-testcases-all.rdf" | sha256sum --check

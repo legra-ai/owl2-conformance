@@ -35,7 +35,7 @@ The crates under test are
 | --- | --- |
 | See the current pass counts | [Results](REPORT.md) |
 | Know why some checks are counted as an erratum, not a pass | [Errata](ERRATA.md) |
-| Compare features and W3C compliance with other RDF and OWL tools | [Comparison with other tools](docs/competitors.md) |
+| Compare features and W3C compliance with other RDF and OWL tools | [Comparison with other tools](docs/competitors/index.md) |
 | Know where the test cases come from and how the copy is verified | [Source of the test cases](SOURCE.md) |
 | Understand exactly what each check does | [Checks](#checks), below |
 

@@ -3,12 +3,12 @@
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
-/// Where the generated tables live.
-const DOCUMENT: &str = "docs/competitors.md";
+/// The directory of the comparison pages; each format has its own page there.
+const DOCUMENTS: &str = "docs/competitors";
 /// Where every failed case id is listed (diff-able, not prose).
 const FAILURES: &str = "docs/competitors-failures.tsv";
 
-/// The format whose matrix a row belongs to; the marker name in the document.
+/// The format whose matrix a row belongs to; it names the page and the marker in it.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
 pub enum Format {
     /// N-Triples and N-Quads.
@@ -34,7 +34,7 @@ pub enum Format {
 }
 
 impl Format {
-    /// The marker name used in `docs/competitors.md`.
+    /// The marker name used in the format's page.
     pub fn marker(self) -> &'static str {
         match self {
             Self::Line => "line",
@@ -48,6 +48,23 @@ impl Format {
             Self::Mapping => "mapping",
             Self::Profile => "profile",
         }
+    }
+
+    /// The page that holds this format's generated table.
+    pub fn document(self) -> PathBuf {
+        let page = match self {
+            Self::Line => "n-triples-n-quads",
+            Self::Turtle => "turtle-trig",
+            Self::RdfXml => "rdf-xml",
+            Self::JsonLd => "json-ld",
+            Self::Rdfa => "rdfa",
+            Self::Functional => "owl-functional",
+            Self::OwlXml => "owl-xml",
+            Self::Manchester => "owl-manchester",
+            Self::Mapping => "owl-rdf-mapping",
+            Self::Profile => "owl-profiles",
+        };
+        Path::new(DOCUMENTS).join(format!("{page}.md"))
     }
 }
 
@@ -249,17 +266,44 @@ impl Report {
         out
     }
 
-    /// Replaces every `<!-- compliance:NAME -->` region and writes the failure list,
-    /// or, without `write`, fails when either differs from what is committed.
+    /// Replaces the `<!-- compliance:NAME -->` region of every format's page and
+    /// writes the failure list, or, without `write`, fails when any of them
+    /// differs from what is committed.
     pub fn publish(&self, write: bool) -> Result<(), String> {
-        let mut document =
-            std::fs::read_to_string(DOCUMENT).map_err(|e| format!("{DOCUMENT}: {e}"))?;
         let mut formats: Vec<Format> = self.rows.iter().map(|row| row.format).collect();
         formats.sort();
         formats.dedup();
+        let mut stale = false;
         for format in formats {
-            document = replace_region(&document, format.marker(), &self.table(format))?;
+            let path = format.document();
+            let name = path.display().to_string();
+            let committed = std::fs::read_to_string(&path).map_err(|e| format!("{name}: {e}"))?;
+            let document = replace_region(&committed, format.marker(), &self.table(format))
+                .map_err(|e| format!("{name}: {e}"))?;
+            if write {
+                std::fs::write(&path, document).map_err(|e| format!("{name}: {e}"))?;
+            } else if committed != document {
+                report_difference(&name, &committed, &document);
+                stale = true;
+            }
         }
+        let failures = self.failures();
+        if write {
+            return std::fs::write(FAILURES, failures).map_err(|e| format!("{FAILURES}: {e}"));
+        }
+        let committed_failures = std::fs::read_to_string(FAILURES).unwrap_or_default();
+        if committed_failures != failures {
+            report_difference(FAILURES, &committed_failures, &failures);
+            stale = true;
+        }
+        if stale {
+            return Err("compliance tables are stale: rerun with -- --write and commit".to_owned());
+        }
+        Ok(())
+    }
+
+    /// Every failed case id, one per line, as written to the failure list.
+    fn failures(&self) -> String {
         let mut failures = String::from("format\timplementation\tsuite\tcase\n");
         for row in &self.rows {
             for case in &row.failed {
@@ -272,19 +316,7 @@ impl Report {
                 );
             }
         }
-        if write {
-            std::fs::write(DOCUMENT, document).map_err(|e| e.to_string())?;
-            std::fs::write(FAILURES, failures).map_err(|e| e.to_string())?;
-            return Ok(());
-        }
-        let committed_document = std::fs::read_to_string(DOCUMENT).map_err(|e| e.to_string())?;
-        let committed_failures = std::fs::read_to_string(FAILURES).unwrap_or_default();
-        if committed_document != document || committed_failures != failures {
-            report_difference(DOCUMENT, &committed_document, &document);
-            report_difference(FAILURES, &committed_failures, &failures);
-            return Err("compliance tables are stale: rerun with -- --write and commit".to_owned());
-        }
-        Ok(())
+        failures
     }
 }
 
