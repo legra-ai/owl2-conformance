@@ -18,19 +18,19 @@ use crate::syntax::Syntax;
 /// The documents parsed from one role of a test case.
 #[derive(Default)]
 pub(crate) struct RoleDocuments {
-    ontologies: Vec<(Syntax, ParsedOntology)>, // bounded: at most five syntaxes
-    graphs: Vec<(Syntax, Graph)>,              // bounded: at most five syntaxes
+    ontologies: Vec<(Syntax, ParsedOntology)>, // bounded: at most seven syntaxes
+    graphs: Vec<(Syntax, Graph)>,              // bounded: at most seven syntaxes
     /// RDF renderings whose graph did not map to an ontology.
-    unmapped: Vec<(Syntax, MappingFailure)>, // bounded: at most five syntaxes
+    unmapped: Vec<(Syntax, MappingFailure)>, // bounded: at most seven syntaxes
     /// Errata that made a rendering unreadable.
-    pub(crate) errata: Vec<Erratum>, // bounded: at most five syntaxes
+    pub(crate) errata: Vec<Erratum>, // bounded: at most seven syntaxes
     /// Renderings the harness wrote from the Functional rendering and read
     /// back, for check (b); kept apart from the corpus renderings.
-    written: Vec<(Syntax, ParsedOntology)>, // bounded: at most five syntaxes
+    written: Vec<(Syntax, ParsedOntology)>, // bounded: at most seven syntaxes
     /// Renderings that could not be written or read back, with their check.
-    unwritten: Vec<(Syntax, Check)>, // bounded: at most five syntaxes
+    unwritten: Vec<(Syntax, Check)>, // bounded: at most seven syntaxes
     /// Written RDF renderings whose graph did not map back to OWL.
-    unmapped_written: Vec<(Syntax, MappingFailure)>, // bounded: at most five syntaxes
+    unmapped_written: Vec<(Syntax, MappingFailure)>, // bounded: at most seven syntaxes
 }
 
 impl RoleDocuments {

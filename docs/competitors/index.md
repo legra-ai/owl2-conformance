@@ -28,6 +28,7 @@ project does not state. Feature cells cite docs or source in the Evidence list o
 | [OWL Functional-Style Syntax](owl-functional.md) | `owl-functional-codec` |
 | [OWL/XML](owl-xml.md) | `owl-xml-codec` |
 | [OWL Manchester Syntax](owl-manchester.md) | `owl-manchester-codec` |
+| [OWL/JSON](owl-json.md) | `owl-json-codec`, no other implementation |
 | [OWL 2 to RDF mapping](owl-rdf-mapping.md) | `owl-rdf-mapping` |
 | [OWL 2 profile validation](owl-profiles.md) | `owl-profile-validator` |
 
@@ -72,7 +73,8 @@ For OWL formats the fixtures are this repository's pinned W3C OWL 2 corpus
 
 ## Benchmark watch
 
-Every codec repository (except owl-profile-validator, which has none yet) runs a
+Every codec repository (except owl-profile-validator, which has none yet, and
+owl-json-codec, whose format has no other implementation) runs a
 weekly `competitor-watch.yml` benchmarking the crate against its Rust competitors.
 Rule: a competitor that beats us by more than 10% on **both** median wall time
 **and** median peak heap over the runs fails the run and opens an issue. The
@@ -90,6 +92,7 @@ benchmark answers speed; the format pages answer features and compliance.
 | owl-functional-codec | 0.0.7 | 2026-12-17 | 7 | 0.0.7 |
 | owl-xml-codec | 0.0.7 | 2026-12-17 | 7 | 0.0.7 |
 | owl-manchester-codec | 0.0.5 | 2026-12-17 | 5 | 0.0.5 |
+| owl-json-codec | 0.0.1 | 2026-12-20 | 1 | 0.0.1 |
 | owl-rdf-mapping | 0.0.22 | 2026-12-17 | 22 | 0.0.22 |
 | owl-profile-validator | 0.0.14 | 2026-12-18 | 14 | git a0bc793 |
 

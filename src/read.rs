@@ -7,6 +7,7 @@ use std::sync::Arc;
 
 use iri_rfc3987::Iri;
 use owl_functional_codec::{Event, FunctionalReader, Limits as FunctionalLimits};
+use owl_json_codec::DocumentForm;
 use owl_manchester_codec::{
     DocumentEvent, DocumentLimits, Limits as ManchesterLimits, ManchesterReader, NameRole,
 };
@@ -19,6 +20,7 @@ use tokio::io::AsyncRead;
 
 use crate::graph::Graph;
 use crate::ontology::ParsedOntology;
+use crate::owl_json::OwlJson;
 use crate::syntax::Syntax;
 
 const MAX_DOCUMENT_BYTES: NonZeroUsize = NonZeroUsize::new(64 * 1024 * 1024).unwrap();
@@ -118,13 +120,21 @@ impl Syntax {
             Self::Manchester => read_manchester(source, scope, roles.clone())
                 .await
                 .map(|ontology| Parsed::Ontology(Box::new(ontology))),
+            Self::OwlJsonLines => OwlJson(DocumentForm::Lines)
+                .read(source, &scope.scope)
+                .await
+                .map(|ontology| Parsed::Ontology(Box::new(ontology))),
+            Self::OwlJsonPretty => OwlJson(DocumentForm::Pretty)
+                .read(source, &scope.scope)
+                .await
+                .map(|ontology| Parsed::Ontology(Box::new(ontology))),
             Self::RdfXml => read_rdf_xml(source, scope).await.map(Parsed::Graph),
             Self::Turtle => read_turtle(source, scope).await.map(Parsed::Graph),
         }
     }
 }
 
-fn failure(error: impl std::fmt::Debug) -> ReadFailure {
+pub(crate) fn failure(error: impl std::fmt::Debug) -> ReadFailure {
     ReadFailure(format!("{error:?}"))
 }
 

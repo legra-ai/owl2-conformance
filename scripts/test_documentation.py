@@ -18,6 +18,7 @@ FORMATS = {
     "owl-functional": "functional",
     "owl-xml": "owlxml",
     "owl-manchester": "manchester",
+    "owl-json": "owljson",
     "owl-rdf-mapping": "mapping",
     "owl-profiles": "profile",
 }

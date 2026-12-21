@@ -150,7 +150,9 @@ impl BenchCorpus {
                 )
                 .is_ok()
             }
-            Syntax::Turtle | Syntax::Manchester => false,
+            Syntax::Turtle | Syntax::Manchester | Syntax::OwlJsonLines | Syntax::OwlJsonPretty => {
+                false
+            }
         }
     }
 }
