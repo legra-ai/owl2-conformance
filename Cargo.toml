@@ -1,12 +1,37 @@
 [package]
 name = "owl2-conformance"
-version = "0.0.0"
+version = "0.0.1"
 edition = "2024"
 rust-version = "1.99.1"
-publish = false
-license = "Apache-2.0"
+description = "Runs the approved W3C OWL 2 test cases against the Legra OWL 2 codecs, RDF mapping and profile validator, and reports the results"
 repository = "https://github.com/legra-ai/owl2-conformance"
-description = "W3C OWL 2 Test Cases conformance harness for the Legra OWL 2 codecs and profile validator"
+homepage = "https://legra-ai.github.io/owl2-conformance/"
+documentation = "https://legra-ai.github.io/owl2-conformance/"
+# The harness is Apache-2.0 (LICENSE). The package and the binary also hold
+# W3C's archive of the approved OWL 2 test cases, unmodified, under the W3C
+# Document License, which SPDX does not list: its text and the required
+# notice are in corpus/LICENSE.
+license = "Apache-2.0 AND LicenseRef-W3C-Document-License-2023"
+readme = "README.md"
+keywords = ["owl", "owl2", "ontology", "conformance", "w3c"]
+categories = ["command-line-utilities", "science", "development-tools::testing"]
+# The competitor comparison (tests/competitors, docs/) needs the codec
+# repositories' fixtures and is not part of the installable harness.
+include = [
+    "/src",
+    "/corpus",
+    "/Cargo.toml",
+    "/Cargo.lock",
+    "/README.md",
+    "/REPORT.md",
+    "/ERRATA.md",
+    "/SOURCE.md",
+    "/LICENSE",
+]
+
+[features]
+# The `bench` subcommand, which compares parsing speed with horned-owl.
+bench = ["dep:horned-owl"]
 
 [dependencies]
 owl-profile-validator = "0.0.19"
@@ -14,7 +39,7 @@ owl-functional-codec = "0.0.9"
 owl-xml-codec = "0.0.8"
 owl-manchester-codec = "0.0.6"
 owl-json-codec = "0.0.1"
-owl-rdf-mapping = "0.0.23"
+owl-rdf-mapping = "0.0.24"
 rdf-xml-codec = "0.0.11"
 rdf-turtle-codec = "0.0.9"
 rdf-line-codec = "0.0.15"
@@ -23,7 +48,7 @@ rdf-structural-model = "0.7.33"
 iri-rfc3987 = "0.3.22"
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
 tokio = { version = "1", features = ["fs", "io-util", "macros", "rt", "time"] }
-horned-owl = "7.1.0"
+horned-owl = { version = "7.1.0", optional = true }
 thiserror = "2"
 
 [[bin]]
@@ -33,6 +58,8 @@ path = "src/main.rs"
 # Competitor compliance harness (tests/competitors): every crate below is a
 # development dependency, so none of them reaches the conformance binary.
 [dev-dependencies]
+# the competitor harness measures horned-owl whether or not `bench` is on
+horned-owl = "7.1.0"
 rdf-jsonld-codec = "0.0.4"
 rdf-rdfa-codec = "0.0.9"
 # the pinned RDFa suites decide each case with a SPARQL ASK query, as the codec's own tests do

@@ -17,6 +17,17 @@ pub(crate) enum HarnessError {
     Manifest(#[from] rdf_xml_codec::Error),
     #[error("usage: owl2-conformance {0}")]
     Usage(&'static str),
+    #[error("unknown option {0} (see --help)")]
+    UnknownOption(String),
+    #[error(
+        "this binary was built without the `bench` feature; \
+         install it with: cargo install owl2-conformance --features bench"
+    )]
+    #[cfg_attr(
+        feature = "bench",
+        expect(dead_code, reason = "only a build without bench refuses")
+    )]
+    BenchNotBuilt,
     #[error("cannot write the report: {0}")]
     Report(io::Error),
     #[error("the membership scan refused the harness's closure stream: {0}")]

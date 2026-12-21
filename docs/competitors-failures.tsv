@@ -2285,7 +2285,6 @@ profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D002
 profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D003
 profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D004
 profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D005
-profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DI5.26-2D010
 profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DInverseFunctionalProperty-2D001
 profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DSymmetricProperty-2D003
 profile	horned-profile	DL verdict	TestCase-3AWebOnt-2Dcardinality-2D004
@@ -2298,6 +2297,7 @@ profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D008
 profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DdisjointWith-2D009
 profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DequivalentClass-2D004
 profile	horned-profile	DL verdict	TestCase-3AWebOnt-2DequivalentClass-2D009
+profile	horned-profile	EL verdict	Bnode2somevaluesfrom
 profile	horned-profile	EL verdict	Functionality-2Dclash
 profile	horned-profile	EL verdict	Plus-2Dminus-2D0-2Dplus-2Ddisjointness
 profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Dchar-2Dfunctional-2Dinst
@@ -2349,11 +2349,12 @@ profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dcond
 profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Drdfs-2Dsubprop-2Dtrans
 profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Drdfsext-2Ddomain-2Dsubprop
 profile	horned-profile	EL verdict	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsubprop
+profile	horned-profile	EL verdict	Somevaluesfrom2bnode
 profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI4.6-2D004
 profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI5.26-2D001
 profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI5.26-2D002
 profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI5.26-2D005
-profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DNothing-2D001
 profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D003
 profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D004
 profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D005
@@ -2361,6 +2362,7 @@ profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D006
 profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D007
 profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D008
 profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DdisjointWith-2D009
+profile	horned-profile	EL verdict	TestCase-3AWebOnt-2DsomeValuesFrom-2D003
 profile	horned-profile	QL verdict	New-2DFeature-2DIrreflexiveProperty-2D001
 profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dchar-2Dasymmetric-2Dterm
 profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Dchar-2Dsymmetric-2Dinst
@@ -2407,7 +2409,7 @@ profile	horned-profile	QL verdict	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsubprop
 profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DI5.26-2D001
 profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DI5.26-2D002
 profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DI5.26-2D005
-profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DI5.26-2D010
+profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DNothing-2D001
 profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DSymmetricProperty-2D003
 profile	horned-profile	QL verdict	TestCase-3AWebOnt-2Ddescription-2Dlogic-2D104
 profile	horned-profile	QL verdict	TestCase-3AWebOnt-2DdisjointWith-2D003
@@ -2476,7 +2478,6 @@ profile	horned-profile	RL verdict	Rdfbased-2Dsem-2Drdfsext-2Drange-2Dsubprop
 profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.26-2D001
 profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.26-2D002
 profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.26-2D005
-profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.26-2D010
 profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DI5.8-2D008
 profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D003
 profile	horned-profile	RL verdict	TestCase-3AWebOnt-2DdisjointWith-2D004

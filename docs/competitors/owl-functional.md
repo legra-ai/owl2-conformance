@@ -44,7 +44,7 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 <!-- compliance:functional -->
 | Implementation | Version | Functional parse | Functional = reference | Functional writer round trip |
 | --- | --- | --- | --- | --- |
-| **owl-functional-codec** (ours) | 0.0.9 | 77 / 78 | 51 / 53 | 348 / 348 |
+| **owl-functional-codec** (ours) | 0.0.9 | 77 / 78 | 51 / 53 | 349 / 349 |
 | horned-owl | 7.1.0 | 78 / 78 | 50 / 57 | 470 / 485 |
 | horned-pest | 0.2.0 | 78 / 78 | 50 / 57 | n/a |
 | tree-sitter-owl-fn | 1.5.1 | 78 / 78 | n/a | n/a |

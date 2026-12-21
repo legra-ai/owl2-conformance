@@ -35,7 +35,7 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 <!-- compliance:owlxml -->
 | Implementation | Version | OWL/XML = reference | OWL/XML writer round trip | OWL/XML parse (written documents) |
 | --- | --- | --- | --- | --- |
-| **owl-xml-codec** (ours) | 0.0.8 | 75 / 77 | 348 / 348 | n/a |
+| **owl-xml-codec** (ours) | 0.0.8 | 75 / 77 | 349 / 349 | n/a |
 | horned-owl | 7.1.0 | 50 / 57 | 485 / 485 | 77 / 77 |
 <!-- /compliance:owlxml -->
 

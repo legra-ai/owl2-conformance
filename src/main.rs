@@ -1,11 +1,14 @@
 //! W3C OWL 2 Test Cases conformance harness.
 //!
-//! Usage: `owl2-conformance [MANIFEST] [REPORT]`.
+//! Usage: `owl2-conformance [--output <FILE>] [--corpus <FILE>]`; see `cli::HELP`.
 
 mod anonymous;
 mod axiom_text;
+#[cfg(feature = "bench")]
 mod bench;
+mod cli;
 mod closure;
+mod corpus;
 mod erratum;
 mod error;
 mod frame_order;
@@ -35,17 +38,13 @@ mod verdict;
 mod vocabulary;
 mod write;
 
-use std::path::PathBuf;
 use std::process::ExitCode;
 
-use crate::bench::{BenchCorpus, Engine};
+use crate::cli::Command;
+use crate::corpus::ManifestSource;
 use crate::error::HarnessError;
 use crate::manifest::Manifest;
 use crate::report::Report;
-use crate::syntax::Syntax;
-
-const DEFAULT_MANIFEST: &str =
-    concat!(env!("CARGO_MANIFEST_DIR"), "/corpus/owl2-testcases-all.rdf");
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> ExitCode {
@@ -59,16 +58,22 @@ async fn main() -> ExitCode {
 }
 
 async fn run() -> Result<(), HarnessError> {
-    let args: Vec<String> = std::env::args().skip(1).collect(); // bounded: command line
-    if args.first().map(String::as_str) == Some("bench") {
-        return bench(&args[1..]).await;
+    match Command::parse(std::env::args_os().skip(1))? {
+        Command::Help => println!("{}", cli::HELP),
+        Command::Version => println!("owl2-conformance {}", env!("CARGO_PKG_VERSION")),
+        Command::Notice => print!("{}", ManifestSource::notice()),
+        Command::Run { source, report } => conformance(&source, report.as_deref()).await?,
+        Command::Bench(run) => run.measure().await?,
     }
-    let mut args = std::env::args_os().skip(1);
-    let manifest_path = args
-        .next()
-        .map_or_else(|| PathBuf::from(DEFAULT_MANIFEST), PathBuf::from);
-    let report_path = args.next().map(PathBuf::from);
-    let manifest = Manifest::load(&manifest_path).await?;
+    Ok(())
+}
+
+/// Run every approved case of `source` and write the report.
+async fn conformance(
+    source: &ManifestSource,
+    report_path: Option<&std::path::Path>,
+) -> Result<(), HarnessError> {
+    let manifest = Manifest::load(source).await?;
     eprintln!("manifest: {} test cases", manifest.len());
     let catalog = manifest.catalog();
     let mut report = Report::default();
@@ -87,7 +92,7 @@ async fn run() -> Result<(), HarnessError> {
     }
     let markdown = report.markdown();
     match report_path {
-        Some(path) => tokio::fs::write(&path, markdown)
+        Some(path) => tokio::fs::write(path, markdown)
             .await
             .map_err(HarnessError::Report)?,
         None => println!("{markdown}"),
@@ -95,27 +100,10 @@ async fn run() -> Result<(), HarnessError> {
     Ok(())
 }
 
-/// `bench <baseline|legra|horned-owl> <functional|owl-xml|rdf-xml> <iterations>`
-async fn bench(args: &[String]) -> Result<(), HarnessError> {
-    let usage = || {
-        HarnessError::Usage(
-            "bench <baseline|legra|horned-owl> <functional|owl-xml|rdf-xml> <iterations>",
-        )
-    };
-    let engine = args
-        .first()
-        .and_then(|name| Engine::parse(name))
-        .ok_or_else(usage)?;
-    let syntax = match args.get(1).map(String::as_str) {
-        Some("functional") => Syntax::Functional,
-        Some("owl-xml") => Syntax::OwlXml,
-        Some("rdf-xml") => Syntax::RdfXml,
-        _ => return Err(usage()),
-    };
-    let iterations = args.get(2).and_then(|n| n.parse().ok()).ok_or_else(usage)?;
-    let manifest = Manifest::load(&PathBuf::from(DEFAULT_MANIFEST)).await?;
-    let corpus = BenchCorpus::load(&manifest, syntax).await?;
-    let measurement = corpus.measure(engine, iterations).await?;
-    println!("{engine:?} {syntax} {measurement}");
-    Ok(())
+#[cfg(not(feature = "bench"))]
+impl cli::BenchRun {
+    /// `bench` links horned-owl, which only the `bench` feature compiles.
+    async fn measure(self) -> Result<(), HarnessError> {
+        Err(HarnessError::BenchNotBuilt)
+    }
 }

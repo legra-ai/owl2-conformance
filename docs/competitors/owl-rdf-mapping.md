@@ -40,7 +40,7 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 <!-- compliance:mapping -->
 | Implementation | Version | RDF/XML read | RDF/XML writer round trip |
 | --- | --- | --- | --- |
-| **owl-rdf-mapping** (ours) | 0.0.23 | 486 / 486 | 507 / 507 |
+| **owl-rdf-mapping** (ours) | 0.0.24 | 486 / 486 | 507 / 507 |
 | horned-owl | 7.1.0 | 464 / 486 | 479 / 485 |
 <!-- /compliance:mapping -->
 

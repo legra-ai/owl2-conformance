@@ -14,33 +14,31 @@ use horned_owl::ontology::set::SetOntology;
 use iri_rfc3987::Iri;
 use tokio::io::duplex;
 
+use crate::cli::{BenchEngine, BenchRun, BenchSyntax};
+use crate::corpus::ManifestSource;
 use crate::error::HarnessError;
 use crate::manifest::Manifest;
 use crate::read::{DocumentScope, Parsed, PropertyRoles};
 use crate::syntax::Syntax;
 
-/// The engine under measurement.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum Engine {
-    /// Load the corpus only: the memory baseline of every run.
-    Baseline,
-    Legra,
-    HornedOwl,
-}
-
-impl Engine {
-    pub(crate) fn parse(name: &str) -> Option<Self> {
-        match name {
-            "baseline" => Some(Self::Baseline),
-            "legra" => Some(Self::Legra),
-            "horned-owl" => Some(Self::HornedOwl),
-            _ => None,
-        }
+impl BenchRun {
+    /// Measure this run over the built-in test cases and print the result.
+    pub(crate) async fn measure(self) -> Result<(), HarnessError> {
+        let syntax = match self.syntax {
+            BenchSyntax::Functional => Syntax::Functional,
+            BenchSyntax::OwlXml => Syntax::OwlXml,
+            BenchSyntax::RdfXml => Syntax::RdfXml,
+        };
+        let manifest = Manifest::load(&ManifestSource::Embedded).await?;
+        let corpus = BenchCorpus::load(&manifest, syntax).await?;
+        let measurement = corpus.measure(self.engine, self.iterations).await?;
+        println!("{:?} {syntax} {measurement}", self.engine);
+        Ok(())
     }
 }
 
 /// The documents of one syntax, as read from the manifest or derived from it.
-pub(crate) struct BenchCorpus {
+struct BenchCorpus {
     syntax: Syntax,
     documents: Vec<String>, // bounded: the fixed W3C corpus
 }
@@ -48,7 +46,7 @@ pub(crate) struct BenchCorpus {
 impl BenchCorpus {
     /// Functional and RDF/XML documents come from the manifest. OWL/XML
     /// documents are written by owl-xml-codec from the parsed Functional ones.
-    pub(crate) async fn load(manifest: &Manifest, syntax: Syntax) -> Result<Self, HarnessError> {
+    async fn load(manifest: &Manifest, syntax: Syntax) -> Result<Self, HarnessError> {
         let source = match syntax {
             Syntax::OwlXml => Syntax::Functional,
             other => other,
@@ -92,9 +90,9 @@ impl BenchCorpus {
     }
 
     /// Parse every document `iterations` times; count accepted documents.
-    pub(crate) async fn measure(
+    async fn measure(
         &self,
-        engine: Engine,
+        engine: BenchEngine,
         iterations: usize,
     ) -> Result<Measurement, HarnessError> {
         let scope = bench_scope()?;
@@ -104,9 +102,9 @@ impl BenchCorpus {
         for _ in 0..iterations {
             for text in &self.documents {
                 let ok = match engine {
-                    Engine::Baseline => true,
-                    Engine::Legra => self.legra(text, &scope, &roles).await,
-                    Engine::HornedOwl => self.horned(text),
+                    BenchEngine::Baseline => true,
+                    BenchEngine::Legra => self.legra(text, &scope, &roles).await,
+                    BenchEngine::HornedOwl => self.horned(text),
                 };
                 accepted += usize::from(ok);
             }
@@ -193,7 +191,7 @@ async fn owl_xml_of(text: &str) -> Result<Option<String>, HarnessError> {
 }
 
 /// The outcome of one measured run.
-pub(crate) struct Measurement {
+struct Measurement {
     documents: usize,
     accepted: usize,
     bytes: usize,
