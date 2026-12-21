@@ -34,12 +34,12 @@ include = [
 bench = ["dep:horned-owl"]
 
 [dependencies]
-owl-profile-validator = "0.0.19"
+owl-profile-validator = "0.0.25"
 owl-functional-codec = "0.0.9"
 owl-xml-codec = "0.0.8"
 owl-manchester-codec = "0.0.6"
 owl-json-codec = "0.0.1"
-owl-rdf-mapping = "0.0.24"
+owl-rdf-mapping = "0.0.26"
 rdf-xml-codec = "0.0.11"
 rdf-turtle-codec = "0.0.9"
 rdf-line-codec = "0.0.15"

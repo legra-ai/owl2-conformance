@@ -4,7 +4,7 @@ use crate::closure::OntologyClosure;
 use crate::erratum::Erratum;
 use crate::error::HarnessError;
 use crate::imports::ImportClosure;
-use crate::label::Label;
+use crate::label_verdicts::{LabelVerdicts, RoleVerdicts};
 use crate::mapping::MappingFailure;
 use crate::ontology::ParsedOntology;
 use crate::verdict::Verdict;
@@ -33,16 +33,24 @@ pub(crate) enum Normative {
 }
 
 impl Normative {
-    /// The verdict for `label`. A graph outside the reverse mapping is in
-    /// no OWL 2 DL profile (OWL 2 Conformance §2.2).
-    pub(crate) async fn verdict(&self, label: Label) -> Result<Verdict, HarnessError> {
-        Ok(match self {
-            Self::Ontology(closure) => closure.verdict(label).await?,
-            Self::NotDl(failure) | Self::Explained { failure, .. } => {
-                Verdict::Excluded(format!("not an OWL 2 DL ontology document: {failure}"))
-            }
-            Self::Unread | Self::Erratum(_) => Verdict::Unread,
-        })
+    /// The verdict for every label, and for the repaired ontology when an
+    /// erratum was repaired: one scan per ontology. A graph outside the
+    /// reverse mapping is in no OWL 2 DL profile (OWL 2 Conformance §2.2).
+    pub(crate) async fn verdicts(&self) -> Result<RoleVerdicts, HarnessError> {
+        let own = match self {
+            Self::Ontology(closure) => closure.verdicts().await?,
+            Self::NotDl(failure) | Self::Explained { failure, .. } => LabelVerdicts::uniform(
+                &Verdict::Excluded(format!("not an OWL 2 DL ontology document: {failure}")),
+            ),
+            Self::Unread | Self::Erratum(_) => LabelVerdicts::uniform(&Verdict::Unread),
+        };
+        let explained = match self {
+            Self::Explained {
+                ontology, erratum, ..
+            } => Some((ontology.verdicts().await?, *erratum)),
+            _ => None,
+        };
+        Ok(RoleVerdicts::new(own, explained))
     }
 
     /// This role's ontology with every document it imports.
@@ -66,20 +74,6 @@ impl Normative {
             Self::Ontology(closure) => Some(closure),
             _ => None,
         }
-    }
-
-    /// The verdict and erratum once the erratum is repaired; `None` when
-    /// nothing needed repair.
-    pub(crate) async fn explained_verdict(
-        &self,
-        label: Label,
-    ) -> Result<Option<(Verdict, Erratum)>, HarnessError> {
-        Ok(match self {
-            Self::Explained {
-                ontology, erratum, ..
-            } => Some((ontology.verdict(label).await?, *erratum)),
-            _ => None,
-        })
     }
 
     /// The erratum that left this role without a readable rendering.

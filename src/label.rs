@@ -26,6 +26,11 @@ impl Label {
         }
     }
 
+    /// This label's position in [`Self::ALL`].
+    pub(crate) const fn index(self) -> usize {
+        self as usize
+    }
+
     const fn bit(self) -> u8 {
         1 << self as u8
     }

@@ -3,9 +3,9 @@
 use owl_structural_model::Axiom;
 
 use crate::error::HarnessError;
-use crate::label::Label;
+use crate::label_verdicts::LabelVerdicts;
 use crate::ontology::ParsedOntology;
-use crate::verdict::{Membership, Verdict};
+use crate::verdict::Membership;
 
 /// The imports closure of one role (OWL 2 Structural Specification §3.4):
 /// the role's own document and each imported document, kept apart because
@@ -49,10 +49,10 @@ impl OntologyClosure {
         self.documents().flat_map(|document| document.axioms())
     }
 
-    /// The verdict for `label` on the whole closure.
-    pub(crate) async fn verdict(&self, label: Label) -> Result<Verdict, HarnessError> {
-        Membership::of(label, self.axioms().count())
-            .verdict(self.documents())
+    /// The verdict for every label on the whole closure, from one scan.
+    pub(crate) async fn verdicts(&self) -> Result<LabelVerdicts, HarnessError> {
+        Membership::of(self.axioms().count())
+            .verdicts(self.documents())
             .await
     }
 }

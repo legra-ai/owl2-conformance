@@ -21,6 +21,9 @@ pub(crate) enum MappingFailure {
     Backend(String),
     /// The graph has no ontology header, which Mapping §3.1.2 requires.
     MissingOntologyHeader,
+    /// The graph types two nodes `owl:Ontology`; Mapping §3.1.2 requires
+    /// that exactly one header matches. The two least header nodes.
+    MultipleOntologyHeaders { first: String, second: String },
     /// Main triples the mapping refused: the first refusal and the count.
     Refused {
         root: String,
@@ -34,6 +37,12 @@ impl fmt::Display for MappingFailure {
         match self {
             Self::Backend(error) => write!(formatter, "mapping backend: {error}"),
             Self::MissingOntologyHeader => formatter.write_str("no ontology header"),
+            Self::MultipleOntologyHeaders { first, second } => {
+                write!(
+                    formatter,
+                    "more than one ontology header: {first} and {second}"
+                )
+            }
             Self::Refused { root, error, count } => {
                 write!(formatter, "{count} root(s) refused; first {root}: {error}")
             }
@@ -132,6 +141,12 @@ impl Graph {
             ReadError::Mapping(MappingError::MissingOntologyHeader) => {
                 MappingFailure::MissingOntologyHeader
             }
+            ReadError::Mapping(MappingError::MultipleOntologyHeaders { first, second }) => {
+                MappingFailure::MultipleOntologyHeaders {
+                    first: first.to_string(),
+                    second: second.to_string(),
+                }
+            }
             error => backend(&error),
         })? {
             match entry.into_parts() {
@@ -140,5 +155,38 @@ impl Graph {
             }
         }
         Ok((ontology, refusals))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use iri_rfc3987::Iri;
+    use rdf_structural_model::{Subject, Term};
+
+    use super::*;
+
+    fn iri(text: &str) -> Iri<String> {
+        Iri::parse_owned(text.to_owned()).expect("a valid IRI")
+    }
+
+    /// Mapping §3.1.2: "It MUST be possible to match exactly one such
+    /// pattern to G in exactly one way." A graph with two headers does not
+    /// map, whichever header a reader meets first.
+    #[tokio::test]
+    async fn a_graph_with_two_ontology_headers_does_not_map() {
+        let mut graph = Graph::default().with_ontology_header();
+        graph.insert(Triple::new(
+            Subject::Iri(iri("http://example.org/ontology")),
+            iri("http://www.w3.org/1999/02/22-rdf-syntax-ns#type"),
+            Term::Iri(iri("http://www.w3.org/2002/07/owl#Ontology")),
+        ));
+        let failure = graph.to_ontology().await.expect_err("two headers");
+        assert_eq!(
+            failure,
+            MappingFailure::MultipleOntologyHeaders {
+                first: "<http://example.org/ontology>".to_owned(),
+                second: "_:header".to_owned(),
+            }
+        );
     }
 }

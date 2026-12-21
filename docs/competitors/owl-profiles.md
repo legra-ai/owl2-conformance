@@ -42,7 +42,7 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 <!-- compliance:profile -->
 | Implementation | Version | DL verdict | EL verdict | QL verdict | RL verdict |
 | --- | --- | --- | --- | --- | --- |
-| **owl-profile-validator** (ours) | 0.0.19 | 346 / 355 | 342 / 355 | 348 / 355 | 347 / 355 |
+| **owl-profile-validator** (ours) | 0.0.25 | 346 / 355 | 342 / 355 | 348 / 355 | 347 / 355 |
 | horned-profile | 7.1.0 | 286 / 355 | 289 / 355 | 299 / 355 | 288 / 355 |
 <!-- /compliance:profile -->
 
