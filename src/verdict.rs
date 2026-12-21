@@ -1,5 +1,6 @@
-//! A profile membership verdict: owl-profile-validator's `MembershipScan`
-//! over an imports closure, streamed one ontology document after another.
+//! Profile membership verdicts: one owl-profile-validator `MembershipScan`
+//! over an imports closure, streamed one ontology document after another,
+//! answers OWL 2 DL and the three profiles together.
 
 use std::convert::Infallible;
 use std::fmt::Write as _;
@@ -7,11 +8,12 @@ use std::fmt::Write as _;
 use futures_util::stream::{self, Stream, StreamExt as _};
 use owl_profile_validator::{
     CheckBudget, ClosureItem, DocumentId, MembershipReport, MembershipScan, Profile, SinkFlow,
-    Target, Verdict as ScanVerdict, Violation, ViolationSink,
+    Target, TargetSet, Verdict as ScanVerdict, Violation, ViolationSink,
 };
 
 use crate::error::HarnessError;
 use crate::label::Label;
+use crate::label_verdicts::LabelVerdicts;
 use crate::ontology::ParsedOntology;
 
 /// Work budget per closure-wide check, scaled by closure size.
@@ -99,25 +101,24 @@ impl ParsedOntology {
         header.chain(annotations).chain(axioms)
     }
 
-    /// The verdict for `label` on this document alone.
-    pub(crate) async fn verdict(&self, label: Label) -> Result<Verdict, HarnessError> {
-        Membership::of(label, self.axioms().len())
-            .verdict(std::iter::once(self))
+    /// The verdict for every label on this document alone.
+    pub(crate) async fn verdicts(&self) -> Result<LabelVerdicts, HarnessError> {
+        Membership::of(self.axioms().len())
+            .verdicts(std::iter::once(self))
             .await
     }
 }
 
-/// One membership question about one imports closure.
+/// The membership questions about one imports closure: every label, asked
+/// in one scan.
 pub(crate) struct Membership {
-    target: Target,
     budget: CheckBudget,
 }
 
 impl Membership {
-    /// The question for `label` about a closure of `axioms` axioms.
-    pub(crate) fn of(label: Label, axioms: usize) -> Self {
+    /// The questions about a closure of `axioms` axioms.
+    pub(crate) fn of(axioms: usize) -> Self {
         Self {
-            target: label.target(),
             budget: CheckBudget::new(WORK_PER_AXIOM.saturating_mul(axioms.max(1))),
         }
     }
@@ -135,52 +136,70 @@ impl Membership {
         .map(Ok)
     }
 
-    /// Scan `documents`, the root ontology first, then everything it
-    /// imports.
-    pub(crate) async fn verdict<'a>(
+    /// Scan `documents` once, the root ontology first, then everything it
+    /// imports, for all four targets.
+    pub(crate) async fn verdicts<'a>(
         &self,
         documents: impl Iterator<Item = &'a ParsedOntology> + Send + 'a,
-    ) -> Result<Verdict, HarnessError> {
-        let mut first = FirstViolation::default();
-        let scanned = MembershipScan::new(self.target, self.budget)
+    ) -> Result<LabelVerdicts, HarnessError> {
+        let mut first = FirstViolations::default();
+        let scanned = MembershipScan::new(TargetSet::ALL, self.budget)
             .scan(Self::items(documents), &mut first)
             .await
             .map_err(|error| HarnessError::Membership(error.to_string()))?;
-        Ok(match scanned {
-            ScanVerdict::Member(_) => Verdict::Member,
-            ScanVerdict::NonMember(report) => Verdict::Excluded(first.excluded(&report)),
-            ScanVerdict::Undecided(report) => Verdict::Undecided(undecided(&report)),
-        })
+        let mut missing = None;
+        let verdicts = LabelVerdicts::each(|label| match scanned.verdict(label.target()) {
+            Some(ScanVerdict::Member(_)) => Verdict::Member,
+            Some(ScanVerdict::NonMember(report)) => {
+                Verdict::Excluded(first.excluded(label, report))
+            }
+            Some(ScanVerdict::Undecided(report)) => Verdict::Undecided(undecided(report)),
+            None => {
+                missing.get_or_insert(label);
+                Verdict::Unread
+            }
+        });
+        match missing {
+            Some(label) => Err(HarnessError::Membership(format!(
+                "the scan returned no verdict for {label}"
+            ))),
+            None => Ok(verdicts),
+        }
     }
 }
 
-/// Keeps where the first violation is; the report has the counts.
+/// Keeps where the first violation against each label is; the reports have
+/// the counts.
 #[derive(Default)]
-struct FirstViolation {
-    site: Option<String>,
+struct FirstViolations {
+    sites: [Option<String>; Label::ALL.len()],
 }
 
-impl FirstViolation {
-    /// Every check that reported, with its count, and the first site.
-    fn excluded(&self, report: &MembershipReport) -> String {
+impl FirstViolations {
+    /// Every check that reported against `label`, with its count, and the
+    /// first site.
+    fn excluded(&self, label: Label, report: &MembershipReport) -> String {
         let mut text = String::new();
         for (check, count) in report.violated() {
             let separator = if text.is_empty() { "" } else { ", " };
             let _ = write!(text, "{separator}{} x{count}", check.name());
         }
-        if let Some(site) = &self.site {
+        if let Some(site) = &self.sites[label.index()] {
             let _ = write!(text, "; first at {site}");
         }
         text
     }
 }
 
-impl ViolationSink for FirstViolation {
+impl ViolationSink for FirstViolations {
     type Error = Infallible;
 
     async fn report(&mut self, violation: Violation<'_>) -> Result<SinkFlow, Self::Error> {
-        if self.site.is_none() {
-            self.site = Some(format!("{} ({})", violation.site, violation.check().name()));
+        for label in Label::ALL {
+            let site = &mut self.sites[label.index()];
+            if site.is_none() && violation.targets.contains(label.target()) {
+                *site = Some(format!("{} ({})", violation.site, violation.check().name()));
+            }
         }
         Ok(SinkFlow::Continue)
     }
@@ -199,7 +218,7 @@ fn undecided(report: &MembershipReport) -> String {
 #[cfg(test)]
 mod tests {
     use iri_rfc3987::Iri;
-    use owl_structural_model::{Axiom, ClassExpression, Entity};
+    use owl_structural_model::{Axiom, ClassExpression, Entity, ObjectPropertyExpression};
 
     use super::*;
 
@@ -221,27 +240,46 @@ mod tests {
 
     #[tokio::test]
     async fn a_taxonomy_is_a_member_of_every_label() {
-        let ontology = taxonomy();
-        for label in Label::ALL {
-            let verdict = ontology.verdict(label).await.expect("the scan runs");
-            assert_eq!(verdict, Verdict::Member, "{label}");
+        let verdicts = taxonomy().verdicts().await.expect("the scan runs");
+        assert_eq!(verdicts, LabelVerdicts::uniform(&Verdict::Member));
+    }
+
+    /// `ReflexiveObjectProperty(:p)` is outside RL only (OWL 2 Profiles
+    /// §4.2.5): one scan gives each label its own verdict and its own
+    /// first site.
+    #[tokio::test]
+    async fn one_scan_gives_each_label_its_own_verdict() {
+        let mut ontology = taxonomy();
+        let property = class("p");
+        ontology.add_axiom(Axiom::declaration(Entity::object_property(
+            property.clone(),
+        )));
+        ontology.add_axiom(Axiom::reflexive_object_property(
+            ObjectPropertyExpression::named(property),
+        ));
+        let verdicts = ontology.verdicts().await.expect("the scan runs");
+        for label in [Label::Dl, Label::El, Label::Ql] {
+            assert_eq!(verdicts.of(label), &Verdict::Member, "{label}");
         }
+        let Verdict::Excluded(reason) = verdicts.of(Label::Rl) else {
+            panic!("expected RL to exclude the ontology, got {verdicts:?}");
+        };
+        assert!(reason.contains("; first at "), "{reason}");
     }
 
     #[tokio::test]
     async fn an_exhausted_budget_is_undecided_not_a_member_and_not_excluded() {
         let ontology = taxonomy();
+        let membership = Membership {
+            budget: CheckBudget::new(1),
+        };
+        let verdicts = membership
+            .verdicts(std::iter::once(&ontology))
+            .await
+            .expect("the scan runs");
         for label in Label::ALL {
-            let membership = Membership {
-                target: label.target(),
-                budget: CheckBudget::new(1),
-            };
-            let verdict = membership
-                .verdict(std::iter::once(&ontology))
-                .await
-                .expect("the scan runs");
-            let Verdict::Undecided(reason) = verdict else {
-                panic!("{label}: expected undecided, got {verdict:?}");
+            let Verdict::Undecided(reason) = verdicts.of(label) else {
+                panic!("{label}: expected undecided, got {verdicts:?}");
             };
             assert!(reason.contains("gave up after 1 work units"), "{reason}");
         }

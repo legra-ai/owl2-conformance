@@ -115,9 +115,10 @@ non-conclusion, input):
   blank-node labels;
 - **(d)** owl-profile-validator's DL, EL, QL and RL verdicts, taken over all
   ontologies of the case, match the case's `test:species` / `test:profile`.
-  Each verdict is one `MembershipScan` of the validator: the harness asks
-  "is this closure in OWL 2 DL / EL / QL / RL" and the validator runs every
-  check of that target, the OWL 2 DL restrictions included for a profile.
+  The four verdicts of an ontology come from one `MembershipScan` of the
+  validator: the harness asks "is this closure in OWL 2 DL, EL, QL, RL" once,
+  and the validator reads the closure once and runs every check of each
+  target, the OWL 2 DL restrictions included for a profile.
   The harness assembles no verdict from single checks. Verdicts are taken on
   the normative RDF/XML rendering. An RDF graph that the reverse mapping
   refuses is not an OWL 2 DL ontology document, so it is outside every

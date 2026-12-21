@@ -6,6 +6,7 @@ use crate::erratum::Erratum;
 use crate::error::HarnessError;
 use crate::imports::{ImportCatalog, ImportClosure, ImportFailure, ImportedDeclarations};
 use crate::label::Label;
+use crate::label_verdicts::RoleVerdicts;
 use crate::normative::Normative;
 use crate::outcome::{CaseOutcome, Check, IMPORTS_UNRESOLVED};
 use crate::read::{DocumentScope, Parsed, PropertyRoles};
@@ -79,11 +80,21 @@ impl TestCase {
             // The axiom closure includes a graph that is not OWL 2 DL.
             structural.push(Normative::NotDl(failure.clone()));
         }
+        // bounded: at most five entries, one scan each
+        let mut scanned: Vec<RoleVerdicts> = Vec::with_capacity(structural.len());
+        for normative in &structural {
+            scanned.push(normative.verdicts().await?);
+        }
         for label in Label::ALL {
             outcome.verdicts.push((
                 label,
-                self.verdict_check(&structural, imports.as_ref().err(), owl1_typing, label)
-                    .await?,
+                self.verdict_check(
+                    &structural,
+                    &scanned,
+                    imports.as_ref().err(),
+                    owl1_typing,
+                    label,
+                ),
             ));
         }
         Ok(outcome)
@@ -94,28 +105,28 @@ impl TestCase {
     ///
     /// An undecided or unread role explains nothing: the repaired verdict
     /// is then unknown.
-    async fn explained_erratum(
-        ontologies: &[Normative],
+    fn explained_erratum(
+        scanned: &[RoleVerdicts],
         label: Label,
         expected: bool,
-    ) -> Result<Option<Erratum>, HarnessError> {
+    ) -> Option<Erratum> {
         let mut erratum = None;
         let mut all_members = true;
-        for role in ontologies {
-            let verdict = match role.explained_verdict(label).await? {
+        for role in scanned {
+            let verdict = match role.explained(label) {
                 Some((verdict, explained)) => {
                     erratum.get_or_insert(explained);
                     verdict
                 }
-                None => role.verdict(label).await?,
+                None => role.own(label),
             };
             match verdict {
                 Verdict::Member => {}
                 Verdict::Excluded(_) => all_members = false,
-                Verdict::Undecided(_) | Verdict::Unread => return Ok(None),
+                Verdict::Undecided(_) | Verdict::Unread => return None,
             }
         }
-        Ok(erratum.filter(|_| all_members == expected))
+        erratum.filter(|_| all_members == expected)
     }
 
     fn scope(&self, role: OntologyRole) -> Result<DocumentScope, HarnessError> {
@@ -191,52 +202,49 @@ impl TestCase {
     /// Conformance §3.1.1.1: premise, conclusion and non-conclusion alike).
     /// One excluded ontology settles the case; without one, an undecided
     /// ontology leaves the case undecided.
-    async fn verdict_check(
+    fn verdict_check(
         &self,
         ontologies: &[Normative],
+        scanned: &[RoleVerdicts],
         imports: Option<&ImportFailure>,
         owl1_typing: bool,
         label: Label,
-    ) -> Result<Check, HarnessError> {
+    ) -> Check {
         if ontologies.is_empty() {
-            return Ok(Check::Fail(format!(
-                "{label}: the case has no ontology to validate"
-            )));
+            return Check::Fail(format!("{label}: the case has no ontology to validate"));
         }
         if imports == Some(&ImportFailure::Missing) {
-            return Ok(Check::Blocked(IMPORTS_UNRESOLVED));
+            return Check::Blocked(IMPORTS_UNRESOLVED);
         }
         let expected = self.expects(label);
         if let Some(erratum) = ontologies.iter().find_map(Normative::erratum) {
-            return Ok(Check::Erratum(erratum));
+            return Check::Erratum(erratum);
         }
-        let mut verdicts: Vec<Verdict> = Vec::new(); // bounded: at most four roles
-        for ontology in ontologies {
-            verdicts.push(ontology.verdict(label).await?);
-        }
+        let verdicts: Vec<Verdict> = scanned // bounded: at most four roles
+            .iter()
+            .map(|role| role.own(label).clone())
+            .collect();
         let actual = match CaseVerdict::of(&verdicts) {
             CaseVerdict::Member => true,
             CaseVerdict::Excluded => false,
             CaseVerdict::Undecided(reason) => {
-                return Ok(Check::Undecided(format!("{label}: {reason}")));
+                return Check::Undecided(format!("{label}: {reason}"));
             }
             CaseVerdict::Unread => {
-                return Ok(Check::Fail(format!(
-                    "{label}: no rendering of a role could be read"
-                )));
+                return Check::Fail(format!("{label}: no rendering of a role could be read"));
             }
         };
         if actual == expected {
-            return Ok(Check::Pass);
+            return Check::Pass;
         }
-        if let Some(erratum) = Self::explained_erratum(ontologies, label, expected).await? {
-            return Ok(Check::Erratum(erratum));
+        if let Some(erratum) = Self::explained_erratum(scanned, label, expected) {
+            return Check::Erratum(erratum);
         }
         if !expected && owl1_typing {
-            return Ok(Check::Erratum(Erratum::Owl1SpeciesLabel));
+            return Check::Erratum(Erratum::Owl1SpeciesLabel);
         }
         if let Some(erratum) = Erratum::of_label(self.id(), ontologies, label, expected) {
-            return Ok(Check::Erratum(erratum));
+            return Check::Erratum(erratum);
         }
         let reasons: Vec<String> = verdicts // bounded: at most four roles
             .iter()
@@ -247,10 +255,10 @@ impl TestCase {
                 Verdict::Unread => "unread".to_owned(),
             })
             .collect();
-        Ok(Check::Fail(format!(
+        Check::Fail(format!(
             "{label}: expected {expected}, validator says {actual} ({})",
             reasons.join("; ")
-        )))
+        ))
     }
 }
 
