@@ -2,6 +2,7 @@
 //! §3.4), from the imported ontologies the manifest embeds.
 
 use std::collections::{BTreeMap, HashMap};
+use std::convert::Infallible;
 
 use iri_rfc3987::Iri;
 use owl_rdf_mapping::{DeclarationLookup, DeclaredKinds};
@@ -179,8 +180,10 @@ impl ImportedDeclarations {
     }
 }
 
-impl<E> DeclarationLookup<E> for ImportedDeclarations {
-    async fn declared_kinds(&self, entity: &Iri<String>) -> Result<DeclaredKinds, E> {
+impl DeclarationLookup for ImportedDeclarations {
+    type Error = Infallible;
+
+    async fn declared_kinds(&self, entity: &Iri<String>) -> Result<DeclaredKinds, Infallible> {
         Ok(self
             .kinds
             .get(entity.as_str())
