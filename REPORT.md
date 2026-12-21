@@ -34,6 +34,8 @@ not finish. **Blocked** is a check the crates cannot run yet.
 | RDF/XML | 0 / 3 | 0 | 3 | 0 | 0 |
 | Turtle | 75 / 77 | 0 | 2 | 0 | 0 |
 | Manchester | 74 / 77 | 0 | 3 | 0 | 0 |
+| OWL/JSON (.owjl) | 75 / 77 | 0 | 2 | 0 | 0 |
+| OWL/JSON (.owj) | 75 / 77 | 0 | 2 | 0 | 0 |
 
 ## (c) Writer round trip, per syntax
 
@@ -44,6 +46,8 @@ not finish. **Blocked** is a check the crates cannot run yet.
 | RDF/XML | 507 / 507 | 0 | 0 | 0 | 0 |
 | Turtle | 507 / 507 | 0 | 0 | 0 | 0 |
 | Manchester | 341 / 348 | 0 | 7 | 0 | 0 |
+| OWL/JSON (.owjl) | 348 / 348 | 0 | 0 | 0 | 0 |
+| OWL/JSON (.owj) | 348 / 348 | 0 | 0 | 0 | 0 |
 
 ## (d) Profile verdicts, per label
 
@@ -70,11 +74,11 @@ Each line is explained in [Errata](ERRATA.md).
 - 1: test labels not EL but EL has SameIndividual (OWL 2 Profiles 2012 §2.2.5, §6.1)
 - 2: test labels not RL but RL class assertions take DataAllValuesFrom, DataHasValue and ObjectComplementOf (OWL 2 Profiles 2012 §4.2.3, §4.2.5)
 - 1: test labels not EL but EL has DataHasValue and FunctionalDataProperty (OWL 2 Profiles 2012 §2.2.3, §2.2.5)
-- 5: two renderings of one ontology disagree on its declarations
+- 7: two renderings of one ontology disagree on its declarations
 - 4: test labels DL but an RDF/XML graph has no ontology header (Mapping §3.1.2)
 - 3: test labels not DL by OWL 1 typing; OWL 2 Mapping Table 6 types the property
 - 6: an RDF/XML rendering needs declarations of its premise or another rendering to be OWL 2 DL
-- 4: a rendering has an axiom its normative RDF/XML rendering lacks
+- 6: a rendering has an axiom its normative RDF/XML rendering lacks
 - 4: test labels DL but an RDF/XML list ends in an IRI, not rdf:nil (Mapping §3 Table 3)
 - 2: test labels DL but types a blank node owl:NamedIndividual (Mapping §3.1.2 Table 7)
 - 2: test labels DL but a blank owl:oneOf lacks rdf:type owl:Class (Mapping §3.2.4 Table 13)

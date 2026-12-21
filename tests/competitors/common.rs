@@ -27,6 +27,8 @@ pub enum Format {
     OwlXml,
     /// OWL Manchester Syntax.
     Manchester,
+    /// OWL/JSON, in both forms.
+    OwlJson,
     /// The OWL 2 to RDF mapping.
     Mapping,
     /// OWL 2 profile validation.
@@ -45,6 +47,7 @@ impl Format {
             Self::Functional => "functional",
             Self::OwlXml => "owlxml",
             Self::Manchester => "manchester",
+            Self::OwlJson => "owljson",
             Self::Mapping => "mapping",
             Self::Profile => "profile",
         }
@@ -61,6 +64,7 @@ impl Format {
             Self::Functional => "owl-functional",
             Self::OwlXml => "owl-xml",
             Self::Manchester => "owl-manchester",
+            Self::OwlJson => "owl-json",
             Self::Mapping => "owl-rdf-mapping",
             Self::Profile => "owl-profiles",
         };

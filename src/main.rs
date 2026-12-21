@@ -22,6 +22,7 @@ mod normative;
 mod ontology;
 mod outcome;
 mod owl1_typing;
+mod owl_json;
 mod rdf_write;
 mod read;
 mod rendering_erratum;

@@ -15,6 +15,7 @@ const MANIFEST: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/corpus/owl2-testcas
 const FUNCTIONAL: &str = "owl-functional-codec";
 const OWL_XML: &str = "owl-xml-codec";
 const MANCHESTER: &str = "owl-manchester-codec";
+const OWL_JSON: &str = "owl-json-codec";
 const MAPPING: &str = "owl-rdf-mapping";
 const PROFILE: &str = "owl-profile-validator";
 
@@ -180,6 +181,21 @@ pub fn push(report: &mut Report) {
         "Manchester",
         "(c) Manchester",
     );
+    for (suite, heading, check) in [
+        ("= reference", agree, "(b)"),
+        ("writer round trip", trip, "(c)"),
+    ] {
+        for form in ["OWL/JSON (.owjl)", "OWL/JSON (.owj)"] {
+            add(
+                Format::OwlJson,
+                OWL_JSON,
+                &format!("{form} {suite}"),
+                heading,
+                form,
+                &format!("{check} {form}"),
+            );
+        }
+    }
     add(
         Format::Mapping,
         MAPPING,

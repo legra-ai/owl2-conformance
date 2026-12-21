@@ -1,7 +1,7 @@
 ---
 title: OWL 2 to RDF mapping
 parent: Comparison with other tools
-nav_order: 9
+nav_order: 10
 permalink: /competitors/owl-rdf-mapping/
 ---
 

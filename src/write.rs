@@ -6,6 +6,7 @@ use std::num::NonZeroUsize;
 
 use iri_rfc3987::Iri;
 use owl_functional_codec::{Event, FunctionalWriter, WriteLimits as FunctionalWriteLimits};
+use owl_json_codec::DocumentForm;
 use owl_manchester_codec::{DocumentEvent, ManchesterWriter, RenderLimits};
 use owl_rdf_mapping::TripleSink;
 use owl_xml_codec::{OntologyEvent, OwlXmlWriter, WriteLimits as OwlXmlWriteLimits};
@@ -19,6 +20,7 @@ use crate::graph::Graph;
 use crate::imports::ImportedDeclarations;
 use crate::mapping::MappingFailure;
 use crate::ontology::ParsedOntology;
+use crate::owl_json::OwlJson;
 use crate::rdf_write::{RdfSink, RecordingSink};
 use crate::read::{DocumentScope, Parsed, PropertyRoles, ReadFailure};
 use crate::syntax::Syntax;
@@ -192,6 +194,16 @@ impl Syntax {
             Self::Functional => write_functional(ontology, &mut sink).await,
             Self::OwlXml => write_owl_xml(ontology, &mut sink).await,
             Self::Manchester => write_manchester(ontology, &mut sink, blank_scope).await,
+            Self::OwlJsonLines => {
+                OwlJson(DocumentForm::Lines)
+                    .write(ontology, &mut sink)
+                    .await
+            }
+            Self::OwlJsonPretty => {
+                OwlJson(DocumentForm::Pretty)
+                    .write(ontology, &mut sink)
+                    .await
+            }
             Self::RdfXml => {
                 let writer = RdfXmlWriter::new(&mut sink, EVENT_BYTES);
                 RecordingSink::new(RdfSink::Xml(Box::new(writer)))

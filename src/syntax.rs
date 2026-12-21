@@ -10,16 +10,20 @@ pub(crate) enum Syntax {
     RdfXml,
     Turtle,
     Manchester,
+    OwlJsonLines,
+    OwlJsonPretty,
 }
 
 impl Syntax {
     /// Every syntax, in report order.
-    pub(crate) const ALL: [Self; 5] = [
+    pub(crate) const ALL: [Self; 7] = [
         Self::Functional,
         Self::OwlXml,
         Self::RdfXml,
         Self::Turtle,
         Self::Manchester,
+        Self::OwlJsonLines,
+        Self::OwlJsonPretty,
     ];
 
     /// The syntax named by a manifest property prefix (`fs`, `owlXml`, ...).
@@ -43,6 +47,8 @@ impl fmt::Display for Syntax {
             Self::RdfXml => "RDF/XML",
             Self::Turtle => "Turtle",
             Self::Manchester => "Manchester",
+            Self::OwlJsonLines => "OWL/JSON (.owjl)",
+            Self::OwlJsonPretty => "OWL/JSON (.owj)",
         })
     }
 }

@@ -1,7 +1,7 @@
 ---
 title: OWL 2 profile validation
 parent: Comparison with other tools
-nav_order: 10
+nav_order: 11
 permalink: /competitors/owl-profiles/
 ---
 

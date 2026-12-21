@@ -1,7 +1,7 @@
 //! Check (b): every rendering of a role gives the structural ontology of
 //! its reference. Besides the corpus renderings, the role's Functional
-//! ontology is written in OWL/XML, Manchester and Turtle and read back, so
-//! every syntax is compared with the normative RDF/XML mapping.
+//! ontology is written in OWL/XML, Manchester, Turtle and both forms of
+//! OWL/JSON and read back, so every syntax is compared with the normative RDF/XML mapping.
 
 use iri_rfc3987::Iri;
 
@@ -19,7 +19,13 @@ const SINGLE: Check = Check::NotApplicable("single rendering, nothing to compare
 impl RoleDocuments {
     /// The syntaxes written from the Functional rendering; the corpus
     /// gives Functional and RDF/XML.
-    const WRITTEN: [Syntax; 3] = [Syntax::OwlXml, Syntax::Manchester, Syntax::Turtle];
+    const WRITTEN: [Syntax; 5] = [
+        Syntax::OwlXml,
+        Syntax::Manchester,
+        Syntax::Turtle,
+        Syntax::OwlJsonLines,
+        Syntax::OwlJsonPretty,
+    ];
 
     /// Write the role's Functional ontology in every syntax the corpus does
     /// not render it in, and read each back (a Turtle graph is
@@ -71,7 +77,7 @@ impl RoleDocuments {
 
     /// (b): one check per rendering other than the reference.
     pub(crate) async fn agreements(&self) -> Vec<(Syntax, Check)> {
-        // bounded: at most five syntaxes per role
+        // bounded: at most seven syntaxes per role
         let mut checks: Vec<(Syntax, Check)> = Vec::new();
         let corpus = self.ontologies.len() + self.unmapped.len();
         let renderings =

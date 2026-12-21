@@ -6,7 +6,8 @@ case itself is wrong.**
 
 OWL 2 is the W3C language for writing down knowledge as an *ontology*. One
 ontology can be written in several file formats (*syntaxes*): Functional-Style,
-OWL/XML, Manchester, RDF/XML and Turtle. The W3C published a set of
+OWL/XML, Manchester, RDF/XML and Turtle, and the newer
+[OWL/JSON](https://legra-ai.github.io/owl-json-codec/spec/owl-json/). The W3C published a set of
 [approved test cases](https://www.w3.org/TR/owl2-conformance/) so that every
 tool reads these formats the same way and agrees on which simpler subset of
 OWL (a *profile*: EL, QL or RL) an ontology fits.
@@ -24,6 +25,7 @@ The crates under test are
 [owl-functional-codec](https://legra-ai.github.io/owl-functional-codec/),
 [owl-xml-codec](https://legra-ai.github.io/owl-xml-codec/),
 [owl-manchester-codec](https://legra-ai.github.io/owl-manchester-codec/),
+[owl-json-codec](https://legra-ai.github.io/owl-json-codec/),
 [owl-rdf-mapping](https://legra-ai.github.io/owl-rdf-mapping/),
 [rdf-xml-codec](https://legra-ai.github.io/rdf-xml-codec/),
 [rdf-turtle-codec](https://legra-ai.github.io/rdf-turtle-codec/) and
@@ -54,8 +56,9 @@ non-conclusion, input):
   (OWL 2 Mapping §3) by owl-rdf-mapping's indexed `DocumentReader`, and the
   other renderings are compared with the normative RDF/XML one. The corpus
   renders ontologies only in Functional-Style and RDF/XML, so each Functional
-  ontology is also written in OWL/XML, Manchester and Turtle and read back
-  (the Turtle graph reverse-mapped): every syntax is compared with the
+  ontology is also written in OWL/XML, Manchester, Turtle and both forms of
+  OWL/JSON (`.owjl` lines and `.owj` pretty) and read back (the Turtle graph
+  reverse-mapped): every syntax is compared with the
   normative mapping. A written rendering that reproduces its Functional
   source inherits that source's documented erratum. Anonymous individuals
   are local to their document, so axiom sets are compared modulo a bijective
@@ -64,8 +67,8 @@ non-conclusion, input):
   [ERRATA.md](ERRATA.md)). A role with a single rendering has nothing to compare and
   is listed as not applicable;
 - **(c)** each writer round-trips the role's reference ontology (the mapped
-  RDF/XML rendering, or else the first rendering read): Functional, OWL/XML
-  and Manchester write it and must read back the same axioms; RDF/XML and
+  RDF/XML rendering, or else the first rendering read): Functional, OWL/XML,
+  Manchester and both forms of OWL/JSON write it and must read back the same axioms; RDF/XML and
   Turtle write the owl-rdf-mapping forward mapping, and the triples read back
   are reverse-mapped and must give the same axioms. A role whose RDF graph
   does not map to OWL round-trips its triples instead, compared modulo

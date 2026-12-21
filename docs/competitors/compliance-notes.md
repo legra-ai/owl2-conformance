@@ -1,7 +1,7 @@
 ---
 title: Compliance notes
 parent: Comparison with other tools
-nav_order: 11
+nav_order: 12
 permalink: /competitors/compliance-notes/
 ---
 
