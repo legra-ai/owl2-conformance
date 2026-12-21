@@ -2,14 +2,14 @@
 
 use std::collections::BTreeMap;
 use std::num::NonZeroUsize;
-use std::path::Path;
 
 use iri_rfc3987::Iri;
 use rdf_structural_model::{Subject, Term, Triple};
 use rdf_xml_codec::{Config, RdfXmlReader};
 use tokio::fs::File;
-use tokio::io::BufReader;
+use tokio::io::{AsyncBufRead, BufReader};
 
+use crate::corpus::ManifestSource;
 use crate::error::HarnessError;
 use crate::imports::ImportCatalog;
 use crate::label::Label;
@@ -17,20 +17,31 @@ use crate::syntax::{OntologyRole, Syntax};
 use crate::test_case::{Status, TestCase, TestCaseId};
 use crate::vocabulary::{RDF_TYPE, TestTerm};
 
-const MANIFEST_BASE: &str = "http://owl.semanticweb.org/exports/all.rdf";
+/// The IRI W3C serves its archive of the approved cases from.
+const MANIFEST_BASE: &str = "https://www.w3.org/2009/11/owl-test/approved/all.rdf";
 const MANIFEST_SCOPE: &str = "urn:owl2-conformance:manifest";
 const MAX_MANIFEST_BYTES: usize = 64 * 1024 * 1024;
 const MAX_LITERAL_BYTES: NonZeroUsize = NonZeroUsize::new(4 * 1024 * 1024).unwrap();
 
 /// The test cases of the manifest, keyed by test case IRI.
 pub(crate) struct Manifest {
-    cases: BTreeMap<TestCaseId, TestCase>, // bounded: the pinned W3C corpus (493 cases)
+    cases: BTreeMap<TestCaseId, TestCase>, // bounded: one test-case manifest (W3C: 355 cases)
 }
 
 impl Manifest {
-    /// Stream the manifest from `path`, one triple at a time.
-    pub(crate) async fn load(path: &Path) -> Result<Self, HarnessError> {
-        let file = File::open(path).await.map_err(HarnessError::io(path))?;
+    /// Stream the manifest from `source`, one triple at a time.
+    pub(crate) async fn load(source: &ManifestSource) -> Result<Self, HarnessError> {
+        match source {
+            ManifestSource::Embedded => Self::read(ManifestSource::embedded()).await,
+            ManifestSource::File(path) => {
+                let file = File::open(path).await.map_err(HarnessError::io(path))?;
+                Self::read(BufReader::new(file)).await
+            }
+        }
+    }
+
+    /// Stream the manifest document `input`, one triple at a time.
+    async fn read(input: impl AsyncBufRead + Unpin) -> Result<Self, HarnessError> {
         let config = Config::new(
             Iri::parse_owned(MANIFEST_SCOPE.to_owned())?,
             Iri::parse_owned(MANIFEST_BASE.to_owned())?,
@@ -38,7 +49,7 @@ impl Manifest {
         )
         // The manifest embeds whole ontologies as string literals.
         .with_state_limits(MAX_LITERAL_BYTES, MAX_LITERAL_BYTES);
-        let mut reader = RdfXmlReader::new(BufReader::new(file), config);
+        let mut reader = RdfXmlReader::new(input, config);
         let mut manifest = Self {
             cases: BTreeMap::new(),
         };

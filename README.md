@@ -13,7 +13,8 @@ tool reads these formats the same way and agrees on which simpler subset of
 OWL (a *profile*: EL, QL or RL) an ontology fits.
 
 This repository is the test harness that runs those 355 approved cases. It is
-a test program, not a library: it is not published on crates.io. For each
+a program, not a library: [install it](#install-and-run) with
+`cargo install owl2-conformance` and run the same cases yourself. For each
 case it checks that our crates
 
 - read every file of the case,
@@ -39,11 +40,50 @@ The crates under test are
 | Know why some checks are counted as an erratum, not a pass | [Errata](ERRATA.md) |
 | Compare features and W3C compliance with other RDF and OWL tools | [Comparison with other tools](docs/competitors/index.md) |
 | Know where the test cases come from and how the copy is verified | [Source of the test cases](SOURCE.md) |
+| Run the test cases on your own machine | [Install and run](#install-and-run), below |
 | Understand exactly what each check does | [Checks](#checks), below |
 
 CI runs the harness on every change and fails when the
 [results](REPORT.md) differ from the committed page, so every improvement or
 regression is an explicit diff.
+
+## Install and run
+
+The harness is one command-line program. It needs
+[Rust](https://www.rust-lang.org/tools/install) 1.99.1 or later.
+
+```sh
+cargo install owl2-conformance --locked
+owl2-conformance --output report.md
+```
+
+The first line builds the program from
+[crates.io](https://crates.io/crates/owl2-conformance); `--locked` builds it
+with the versions of our crates that produced the published
+[results](REPORT.md). The second line runs the 355 approved test cases, which
+takes a few seconds, and writes the results to `report.md`. Without
+`--output` the results are printed on the screen.
+
+The test cases are built into the program, so it needs no other file and no
+network. They are W3C's own archive of the approved cases, unchanged
+([Source of the test cases](SOURCE.md)).
+
+The report is the same page as [Results](REPORT.md). It has one table for each
+of the four checks described [below](#checks). Each row counts how many
+checks **passed**, how many **failed** (a defect in our crates), how many are
+an **erratum** (the test case itself contradicts the W3C specification; each
+one is explained in [Errata](ERRATA.md)), how many are **undecided** and how
+many are **blocked**. After the tables the report lists every failure by test
+case. If your report differs from the published one, the crates changed
+between the two runs.
+
+| Command | What it does |
+| --- | --- |
+| `owl2-conformance` | Runs the built-in test cases and prints the report |
+| `owl2-conformance --output report.md` | The same, written to `report.md` (`-o` for short) |
+| `owl2-conformance --corpus cases.rdf` | Runs the test cases of another manifest in the [OWL 2 test-case format](https://www.w3.org/TR/owl2-conformance/#Test_Case_Format) |
+| `owl2-conformance --notice` | Prints the source, copyright and licence of the built-in test cases |
+| `owl2-conformance --help` | Lists every option |
 
 ## Checks
 
@@ -101,14 +141,21 @@ Every reader and writer is Tokio-async; each round trip runs writer and reader
 concurrently over an 8 KiB `tokio::io::duplex` pipe, so the writer is
 back-pressured by the reader and no intermediate document exists.
 
+In a checkout of this repository, this regenerates the committed results:
+
 ```sh
-cargo run --release -- corpus/owl2-testcases-all.rdf REPORT.md
+cargo run --locked --release -- --output REPORT.md
 ```
 
 ## Benchmark against horned-owl
 
+The `bench` command links horned-owl, so it is compiled only with the Cargo
+feature `bench`, which is off by default: an installed harness does not
+depend on horned-owl unless you ask for it
+(`cargo install owl2-conformance --locked --features bench`).
+
 ```sh
-cargo build --release
+cargo build --release --features bench
 for engine in baseline legra horned-owl; do
   /usr/bin/time -l target/release/owl2-conformance bench $engine functional 3000
 done   # also: owl-xml 3000, rdf-xml 100
@@ -130,4 +177,12 @@ lists the whole family.
 
 ## License
 
-Apache-2.0.
+The harness is licensed under Apache-2.0.
+
+The test cases in `corpus/owl2-testcases-all.rdf`, which are also built into
+the program, are a W3C document: Copyright © 2009 World Wide Web Consortium,
+distributed unchanged under the
+[W3C Document License](https://www.w3.org/copyright/document-license-2023/).
+The original is <https://www.w3.org/2009/11/owl-test/approved/all.rdf>; the
+full notice is in `corpus/LICENSE` and on the
+[Source of the test cases](SOURCE.md) page.

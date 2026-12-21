@@ -171,6 +171,7 @@ impl Syntax {
     }
 
     /// Write `ontology` in this syntax into `sink`, then close it.
+    #[cfg(feature = "bench")]
     pub(crate) async fn write_to(
         self,
         ontology: &ParsedOntology,

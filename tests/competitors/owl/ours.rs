@@ -9,7 +9,6 @@ use crate::common::{Format, Outcomes, Report, Row};
 /// test target: the target's dev-dependencies unify features across the
 /// dependency graph and would change the codecs the binary links.
 const BINARY: &str = "cargo run --locked --release --quiet --bin owl2-conformance";
-const MANIFEST: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/corpus/owl2-testcases-all.rdf");
 
 /// The package names of our codecs, for the row labels.
 const FUNCTIONAL: &str = "owl-functional-codec";
@@ -41,9 +40,7 @@ impl Conformance {
                 "--quiet",
                 "--bin",
                 "owl2-conformance",
-                "--",
             ])
-            .arg(MANIFEST)
             .current_dir(env!("CARGO_MANIFEST_DIR"))
             .output()
             .map_err(|e| format!("cannot run {BINARY}: {e}"))?;

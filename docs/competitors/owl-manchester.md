@@ -40,7 +40,7 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 <!-- compliance:manchester -->
 | Implementation | Version | Manchester = reference | Manchester writer round trip | Manchester parse (written documents) |
 | --- | --- | --- | --- | --- |
-| **owl-manchester-codec** (ours) | 0.0.6 | 74 / 77 | 341 / 348 | n/a |
+| **owl-manchester-codec** (ours) | 0.0.6 | 74 / 77 | 342 / 349 | n/a |
 | horned-owl | 7.1.0 | 6 / 57 | 259 / 485 | 76 / 76 |
 | horned-pest | 0.2.0 | - | n/a | 76 / 76 |
 | tree-sitter-owl-ms | 1.5.1 | n/a | n/a | 76 / 76 |

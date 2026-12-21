@@ -43,7 +43,7 @@ rendering ([Errata](../../ERRATA.md)). OWL/XML and Turtle have the same two.
 <!-- compliance:owljson -->
 | Implementation | Version | OWL/JSON (.owjl) = reference | OWL/JSON (.owj) = reference | OWL/JSON (.owjl) writer round trip | OWL/JSON (.owj) writer round trip |
 | --- | --- | --- | --- | --- | --- |
-| **owl-json-codec** (ours) | 0.0.1 | 75 / 77 | 75 / 77 | 348 / 348 | 348 / 348 |
+| **owl-json-codec** (ours) | 0.0.1 | 75 / 77 | 75 / 77 | 349 / 349 | 349 / 349 |
 <!-- /compliance:owljson -->
 
 ### Evidence

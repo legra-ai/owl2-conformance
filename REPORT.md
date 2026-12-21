@@ -41,21 +41,21 @@ not finish. **Blocked** is a check the crates cannot run yet.
 
 | Writer | Pass / total | Fail | Erratum | Undecided | Blocked |
 | --- | --- | --- | --- | --- | --- |
-| Functional | 348 / 348 | 0 | 0 | 0 | 0 |
-| OWL/XML | 348 / 348 | 0 | 0 | 0 | 0 |
+| Functional | 349 / 349 | 0 | 0 | 0 | 0 |
+| OWL/XML | 349 / 349 | 0 | 0 | 0 | 0 |
 | RDF/XML | 507 / 507 | 0 | 0 | 0 | 0 |
 | Turtle | 507 / 507 | 0 | 0 | 0 | 0 |
-| Manchester | 341 / 348 | 0 | 7 | 0 | 0 |
-| OWL/JSON (.owjl) | 348 / 348 | 0 | 0 | 0 | 0 |
-| OWL/JSON (.owj) | 348 / 348 | 0 | 0 | 0 | 0 |
+| Manchester | 342 / 349 | 0 | 7 | 0 | 0 |
+| OWL/JSON (.owjl) | 349 / 349 | 0 | 0 | 0 | 0 |
+| OWL/JSON (.owj) | 349 / 349 | 0 | 0 | 0 | 0 |
 
 ## (d) Profile verdicts, per label
 
 | Label | Pass / total | Fail | Erratum | Undecided | Blocked |
 | --- | --- | --- | --- | --- | --- |
 | DL | 346 / 355 | 0 | 9 | 0 | 0 |
-| EL | 346 / 355 | 0 | 9 | 0 | 0 |
-| QL | 349 / 355 | 0 | 6 | 0 | 0 |
+| EL | 342 / 355 | 0 | 13 | 0 | 0 |
+| QL | 348 / 355 | 0 | 7 | 0 | 0 |
 | RL | 347 / 355 | 0 | 8 | 0 | 0 |
 
 ## Errata
@@ -66,8 +66,8 @@ Each line is explained in [Errata](ERRATA.md).
 - 7: Manchester syntax cannot express a general class axiom (syntax limit)
 - 1: Manchester syntax cannot frame an annotation about an IRI of unknown kind (syntax limit)
 - 1: test labels RL but uses ReflexiveObjectProperty (excluded by OWL 2 Profiles 2012 §4.2.5)
-- 2: test labels EL but asserts an anonymous individual (excluded by OWL 2 Profiles 2012 §2.2.1)
-- 3: test labels QL but asserts an anonymous individual (excluded by OWL 2 Profiles 2012 §3.2.1)
+- 6: test labels EL but asserts an anonymous individual (excluded by OWL 2 Profiles 2012 §2.2.1)
+- 4: test labels QL but asserts an anonymous individual (excluded by OWL 2 Profiles 2012 §3.2.1)
 - 1: test labels EL but annotates an anonymous individual (excluded by OWL 2 Profiles 2012 §2.2.1, §6.1)
 - 1: test labels QL but annotates an anonymous individual (excluded by OWL 2 Profiles 2012 §3.2.1, §6.2)
 - 1: test labels EL but asserts a value of a datatype that MUST NOT be used in EL (OWL 2 Profiles 2012 §2.2.1)

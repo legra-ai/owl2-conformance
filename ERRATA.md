@@ -39,11 +39,22 @@ says it is outside, and an ontology of the case has that construct.
 
 | Case | Label | Construct | Normative text |
 | --- | --- | --- | --- |
-| `WebOnt-description-logic-104`, `WebOnt-I5.26-001`, `WebOnt-I5.26-002` | QL | an assertion about an anonymous individual, such as `ClassAssertion(:B _:x)` | [§3.2.1](https://www.w3.org/TR/owl2-profiles/#Entities_2): "OWL 2 QL does not support anonymous individuals", `Individual := NamedIndividual` |
-| `WebOnt-I5.26-001`, `WebOnt-I5.26-002` | EL | the same assertion | [§2.2.1](https://www.w3.org/TR/owl2-profiles/#Entities): "OWL 2 EL does not support anonymous individuals", `Individual := NamedIndividual` |
+| `WebOnt-description-logic-104`, `WebOnt-I5.26-001`, `WebOnt-I5.26-002`, `WebOnt-Nothing-001` | QL | an assertion about an anonymous individual, such as `ClassAssertion(:B _:x)`; in `WebOnt-Nothing-001` it is `ClassAssertion(owl:Nothing _:x)` | [§3.2.1](https://www.w3.org/TR/owl2-profiles/#Entities_2): "OWL 2 QL does not support anonymous individuals", `Individual := NamedIndividual` |
+| `WebOnt-I5.26-001`, `WebOnt-I5.26-002`, `WebOnt-Nothing-001` | EL | the same assertion | [§2.2.1](https://www.w3.org/TR/owl2-profiles/#Entities): "OWL 2 EL does not support anonymous individuals", `Individual := NamedIndividual` |
+| `bnode2somevaluesfrom`, `somevaluesfrom2bnode`, `WebOnt-someValuesFrom-003` | EL | a property assertion whose target is an anonymous individual, `ObjectPropertyAssertion(:p :a _:x)`: in the premise of the first case and in the conclusion of the other two | §2.2.1 as above |
 | `WebOnt-backwardCompatibleWith-002` | EL, QL | an annotation assertion whose subject is an anonymous individual: `AnnotationAssertion(owl:backwardCompatibleWith _:x <http://www.example.org/>)` | §2.2.1 and §3.2.1 as above. The complete grammars §6.1 (EL) and §6.2 (QL) keep `AnnotationSubject := IRI \| AnonymousIndividual` but, unlike §6.3 (RL), have no `AnonymousIndividual := nodeID` production, so no anonymous individual can be written |
 | `Plus-minus-0-plus-disjointness` | EL | a data property assertion with an `xsd:float` value | §2.2.1: "the following datatypes MUST NOT be used in OWL 2 EL: xsd:double, xsd:float, […]" |
 | `New-Feature-ReflexiveProperty-001` | RL | `ReflexiveObjectProperty` | [§4.2.5](https://www.w3.org/TR/owl2-profiles/#Axioms_3): the RL `ObjectPropertyAxiom` production does not contain it |
+
+The EL labels of `bnode2somevaluesfrom`, `somevaluesfrom2bnode` and
+`WebOnt-someValuesFrom-003` and the EL and QL labels of `WebOnt-Nothing-001`
+were later removed on the test-case wiki, after the cases had been approved;
+the [archived page of `bnode2somevaluesfrom`](http://web.archive.org/web/20131123212106/http://owl.semanticweb.org/page/Bnode2somevaluesfrom) says "This test is not in OWL EL since it
+has a bnode. An earlier misclassification has been corrected after the test
+had already been approved." W3C's archive, which the harness runs
+([Source](SOURCE.md)), still has them. The authority for each erratum is the
+grammar cited in the table; the wiki edit only shows that the test authors
+came to the same reading.
 
 A label that **denies** a profile cannot be refuted by one construct: every
 axiom of the case must be derivable. These errata are therefore pinned to
