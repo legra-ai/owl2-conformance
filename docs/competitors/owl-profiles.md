@@ -42,9 +42,33 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 <!-- compliance:profile -->
 | Implementation | Version | DL verdict | EL verdict | QL verdict | RL verdict |
 | --- | --- | --- | --- | --- | --- |
-| **owl-profile-validator** (ours) | 0.0.25 | 346 / 355 | 342 / 355 | 348 / 355 | 347 / 355 |
+| **owl-profile-validator** (ours) | 0.0.30 | 346 / 355 | 342 / 355 | 348 / 355 | 347 / 355 |
 | horned-profile | 7.1.0 | 286 / 355 | 289 / 355 | 299 / 355 | 288 / 355 |
 <!-- /compliance:profile -->
+
+### Where the two validators disagree
+
+The table counts how often each validator agrees with the test case's label.
+This section compares the two validators with each other, owl-profile-validator
+0.0.30 and horned-profile 7.1.0, and checks every difference against the W3C
+text. Each of the 355 cases asks four questions (DL, EL, QL, RL), 1,420 in all.
+The two answer 1,163 of them the same way and differ on 185, in 61 cases.
+For 72 questions (18 cases) there is no answer to compare, because
+horned-owl's RDF/XML reader stops with an error before horned-profile runs.
+
+In all 185 differences the W3C text supports our answer. Most come from how
+the file is turned into an ontology, not from the profile rules themselves:
+
+| Questions | Our answer | horned-profile | W3C text |
+| ---: | --- | --- | --- |
+| 126 (35 cases) | outside: the file does not say which ontology it is (it has no *ontology header*) | inside | [Mapping §3.1.2](https://www.w3.org/TR/owl2-mapping-to-rdf/#Parsing_of_the_Ontology_Header_and_Declarations), on the header patterns: "It MUST be possible to match exactly one such pattern to G in exactly one way." horned-profile judges the axioms and does not report a missing header |
+| 41 (15 cases) | inside | outside: "too few operands" | An `owl:intersectionOf` or `owl:unionOf` list with one member, as OWL 1 files may have. [Mapping §3.2.4, Table 15](https://www.w3.org/TR/owl2-mapping-to-rdf/#Parsing_of_Expressions) reads it as that one member, `CE(y)`, so no intersection with one operand is left |
+| 12 (6 cases) | outside: some statements cannot be read as OWL 2 DL | inside | Mapping §3.2.5: "At the end of this process, the graph G MUST be empty." Each case is explained in [Errata](../../ERRATA.md): `New-Feature-ObjectPropertyChain-001` and `-BJP-003`, `New-Feature-Rational-002` and `-003`, `owl2-rl-anonymous-individual`, `owl2-rl-valid-oneof` |
+| 2 (`WebOnt-backwardCompatibleWith-002`: EL, QL) | outside | inside | An annotation on an individual without a name. [Profiles §2.2.1](https://www.w3.org/TR/owl2-profiles/#Entities) and [§3.2.1](https://www.w3.org/TR/owl2-profiles/#Entities_2): EL and QL do "not support anonymous individuals" |
+| 1 (`New-Feature-IrreflexiveProperty-001`: QL) | outside | inside | The QL grammar ([Profiles §3.2.5](https://www.w3.org/TR/owl2-profiles/#Axioms_2)) has no `IrreflexiveObjectProperty`. The overview in §3.1 does list it; the grammar and the test label decide |
+| 1 (`New-Feature-TopObjectProperty-001`: RL) | outside | inside | [Profiles §4.2.1](https://www.w3.org/TR/owl2-profiles/#Entities_3): "OWL 2 RL does not support the predefined object and data properties owl:topObjectProperty, […]" |
+| 1 (`owl2-rl-invalid-owlreal`: RL) | outside | inside | Profiles §4.2.1: "The owl:real and owl:rational datatypes MUST NOT be used in OWL 2 RL." |
+| 1 (`WebOnt-I5.8-008`: RL) | inside | outside: "not a legal RL data range" | Profiles §4.2.1 lists `xsd:unsignedInt` among the RL datatypes |
 
 ### Evidence
 
