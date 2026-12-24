@@ -42,7 +42,7 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 <!-- compliance:profile -->
 | Implementation | Version | DL verdict | EL verdict | QL verdict | RL verdict |
 | --- | --- | --- | --- | --- | --- |
-| **owl-profile-validator** (ours) | 0.0.30 | 346 / 355 | 342 / 355 | 348 / 355 | 347 / 355 |
+| **owl-profile-validator** (ours) | 0.0.32 | 346 / 355 | 342 / 355 | 348 / 355 | 347 / 355 |
 | horned-profile | 7.1.0 | 286 / 355 | 289 / 355 | 299 / 355 | 288 / 355 |
 <!-- /compliance:profile -->
 
@@ -50,7 +50,7 @@ Run by `tests/competitors` on the same pinned W3C fixtures for every row.
 
 The table counts how often each validator agrees with the test case's label.
 This section compares the two validators with each other, owl-profile-validator
-0.0.30 and horned-profile 7.1.0, and checks every difference against the W3C
+0.0.32 and horned-profile 7.1.0, and checks every difference against the W3C
 text. Each of the 355 cases asks four questions (DL, EL, QL, RL), 1,420 in all.
 The two answer 1,163 of them the same way and differ on 185, in 61 cases.
 For 72 questions (18 cases) there is no answer to compare, because
