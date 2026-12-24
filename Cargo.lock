@@ -3089,9 +3089,9 @@ dependencies = [
 
 [[package]]
 name = "owl-profile-validator"
-version = "0.0.30"
+version = "0.0.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d287df8bb72424fcfc3e9efd2983b8f2f4364922f6550f2a5c7e79226c94b5b5"
+checksum = "2e6b961df47cedb76818e477c2da591dc868e9a9910666c5e4907517e8a5148d"
 dependencies = [
  "futures-core",
  "iri-rfc3987",

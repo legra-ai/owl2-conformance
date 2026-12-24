@@ -34,7 +34,7 @@ include = [
 bench = ["dep:horned-owl"]
 
 [dependencies]
-owl-profile-validator = "0.0.30"
+owl-profile-validator = "0.0.32"
 owl-functional-codec = "0.0.9"
 owl-xml-codec = "0.0.8"
 owl-manchester-codec = "0.0.6"
